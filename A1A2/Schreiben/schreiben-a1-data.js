@@ -6,9 +6,9 @@
 window.SCHREIBEN_CONFIG = {
   level: 'A1',
   storageKey: 'dl_schreiben_a1_v1',
-  guideHeading: 'Von der Aufgabe zum eigenen A1-Satz',
+  guideHeading: 'Goethe & telc A1 (Start Deutsch 1): Von der Aufgabe zum eigenen A1-Satz',
   guides: [
-    ['1 · Aufgabe verstehen', 'Wer schreibt? An wen? Warum? du, Sie oder ihr? Markiere die <strong>3–4 Inhaltspunkte</strong>. (Đọc đề: ai viết cho ai, vì sao.)'],
+    ['1 · Goethe A1 & telc A1 = Start Deutsch 1', 'Gute Nachricht: <strong>Goethe-Zertifikat A1</strong> und <strong>telc Deutsch A1</strong> haben genau dasselbe Format (<em>Start Deutsch 1</em>): <strong>Teil 1 Formular (5 Angaben)</strong> + <strong>Teil 2 kurze E-Mail (ca. 30 Wörter, 3 Punkte)</strong>.'],
     ['2 · Ideen sammeln', 'Zu jedem Inhaltspunkt ein bis zwei kurze Sätze planen. <strong>Ein Punkt = eine Information.</strong> (Mỗi ý một thông tin rõ ràng.)'],
     ['3 · Satz bauen (Position 2)', 'Das konjugierte Verb steht auf Position 2: <strong>Ich komme am Montag. / Am Montag komme ich.</strong> Mit <strong>denn</strong> bleibt die Reihenfolge: …, denn ich habe Fieber. Mit <strong>deshalb</strong> steht das Verb vor ich: …, deshalb bleibe ich zu Hause.'],
     ['4 · Zeitform: Gegenwart oder Vergangenheit', 'Frage dich: Wann passiert es?<br><strong>Gegenwart</strong> (hiện tại): heute, jetzt, morgen → <em>Ich habe Fieber.</em><br><strong>Vergangenheit</strong> (quá khứ): gestern, letzte Woche → Perfekt (<em>Ich bin zum Arzt gegangen</em>) oder <strong>war / hatte</strong> (<em>Gestern war ich beim Arzt.</em>).'],
@@ -29,6 +29,7 @@ window.SCHREIBEN_CONFIG = {
       id: 'form',
       label: 'Teil 1 · Formular',
       shortLabel: 'Formular',
+      examBadge: 'Goethe & telc A1',
       icon: '📄',
       type: 'form',
       items: [
@@ -141,8 +142,9 @@ window.SCHREIBEN_CONFIG = {
     },
     {
       id: 'email',
-      label: 'Teil 2 · E-Mail',
+      label: 'Teil 2 · E-Mail / Mitteilung',
       shortLabel: 'E-Mail',
+      examBadge: 'Goethe & telc A1',
       icon: '✉️',
       type: 'writing',
       examMinutes: 20,

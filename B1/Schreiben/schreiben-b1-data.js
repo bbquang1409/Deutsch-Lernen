@@ -1,21 +1,22 @@
 /* ============================================================
    DEUTSCH-LERNEN · Schreibwerkstatt B1 — Aufgabendaten
-   15 Goethe/telc B1-Aufgaben (5 × Teil 1, 5 × Teil 2, 5 × Teil 3)
-   120 Ideen-Sätze mit Leitpunkt-Tags, Grammatik-Hints & 🔑 Wort-Hilfe
+   Goethe / ÖSD B1: Teil 1 (5 E-Mails), Teil 2 (5 Forum), Teil 3 (5 Formell) = 120 Sätze
+   telc Deutsch B1: Schriftlicher Ausdruck (5 Antwort-E-Mails · 4 Leitpunkte · 30 Min.) = 40 Sätze
+   Gesamt: 20 Aufgaben · 160 Ideen-Sätze mit Leitpunkt-Tags & 🔑 Wort-Hilfe + 20 Mustertexte
    ============================================================ */
 window.SCHREIBEN_CONFIG = {
   level: 'B1',
-  storageKey: 'dl_schreiben_b1_v1',
-  guideHeading: 'Von der Aufgabe zum eigenen B1-Text',
+  storageKey: 'dl_schreiben_b1_v2',
+  guideHeading: 'Goethe / ÖSD B1 & telc B1: Von der Aufgabe zum eigenen B1-Text',
   guides: [
-    ['1 · Aufgabe genau analysieren', 'Lies die Situation zweimal: <strong>Wer schreibt? An wen? Warum?</strong> Welches Register passt (<em>du</em>, <em>Sie</em> oder sachlich im Forum)? Markiere alle <strong>3–4 Inhaltspunkte</strong> – jeder Punkt muss im Text vorkommen.'],
+    ['1 · Goethe/ÖSD B1 vs. telc B1 im Vergleich', '<strong>Goethe &amp; ÖSD B1</strong> (gemeinsame Prüfung, 60 Min.) hat <strong>3 Teile</strong>: persönliche E-Mail (80 W.), Forumsbeitrag (80 W.) und formelle E-Mail (40 W.).<br><strong>telc B1</strong> (30 Min.) besteht aus <strong>1 Antwort-E-Mail (100–120 W.)</strong> auf eine vorgegebene E-Mail mit genau <strong>4 Leitpunkten</strong>.'],
     ['2 · Erst Ideen sammeln, dann schreiben', 'Plane zu jedem Leitpunkt <strong>2 konkrete Ideen</strong>, übersetze sie Schritt für Schritt (nutze bei Bedarf <strong>🔑 Wort-Hilfe</strong>) und verbinde sie danach zu einem zusammenhängenden B1-Text.'],
     ['3 · Nebensätze auf B1-Niveau (Verb am Ende)', 'Nach <strong>weil, dass, obwohl, wenn, ob, damit</strong> steht das konjugierte Verb am Ende:<br><em>Ich kann nicht kommen, <strong>weil</strong> meine Eltern zu Besuch <strong>sind</strong>.</em><br><em><strong>Obwohl</strong> das Essen gut <strong>ist</strong>, sind die Preise fair.</em>'],
     ['4 · Satzverbindungen mit Position 2 (Inversion)', 'Nach <strong>deshalb, deswegen, trotzdem, außerdem</strong> steht sofort das konjugierte Verb:<br><em>Ich habe viel Arbeit, <strong>deshalb bleibe</strong> ich zu Hause.</em><br><em>Das Auto ist bequem, <strong>trotzdem fahre</strong> ich lieber mit der Bahn.</em>'],
     ['5 · Zeitformen & Konjunktiv II gezielt nutzen', 'Vergangenes erzählst du im <strong>Perfekt</strong> oder mit <em>war / hatte / konnte</em>. Für höfliche Bitten und Vorschläge nutzt du <strong>Konjunktiv II</strong>:<br><em><strong>Könnten</strong> Sie mir bitte mitteilen …? · Wir <strong>könnten</strong> zusammen … · Ich <strong>würde</strong> dich gern einladen.</em>'],
-    ['6 · Teil 1 · Persönliche E-Mail (ca. 80 Wörter)', 'Du schreibst an eine Freundin oder einen Freund (<strong>du / ihr</strong>). Lockere Anrede → alle Leitpunkte mit Begründungen und Gefühlen → freundlicher Schluss.'],
-    ['7 · Teil 2 · Forumsbeitrag / Meinung (ca. 80 Wörter)', 'Keine Brief-Anrede nötig! Aufbau: <strong>klare eigene Meinung</strong> → <strong>Pro- & Kontra-Argumente</strong> (<em>Erstens …, Außerdem …, Einerseits … andererseits …</em>) → <strong>Alltagsbeispiel</strong> → <strong>Fazit</strong>.'],
-    ['8 · Teil 3 · Formelle E-Mail & Prüfungsmodus', 'Formell mit <strong>Sie / Ihr / Ihnen groß</strong> (<em>Sehr geehrte(r) … / Mit freundlichen Grüßen</em>). Wenn die Bausteine sitzen, aktiviere oben den <strong>⏱ Prüfungsmodus</strong> und schreibe den Text frei mit Timer!']
+    ['6 · Goethe/ÖSD · Teil 1 & Teil 3 (E-Mail)', '<strong>Teil 1 (du, ca. 80 W.):</strong> Locker, persönlich, Gefühle & Begründungen.<br><strong>Teil 3 (Sie, ca. 40 W.):</strong> Kurz, höflich, klarer Grund & Bitte (<em>Sehr geehrte(r) … / Mit freundlichen Grüßen</em>).'],
+    ['7 · Goethe/ÖSD · Teil 2 (Forumsbeitrag)', 'Keine Brief-Anrede nötig! Aufbau: <strong>klare eigene Meinung</strong> → <strong>Pro- &amp; Kontra-Argumente</strong> (<em>Erstens …, Außerdem …, Einerseits … andererseits …</em>) → <strong>Alltagsbeispiel</strong> → <strong>Fazit</strong>.'],
+    ['8 · telc B1 · Antwort-E-Mail (30 Min. · 4 Punkte)', 'Lies die eingehende E-Mail genau! Gehe zwingend auf <strong>alle 4 Leitpunkte</strong> ein (Reihenfolge flexibel), schreibe flüssige Übergänge, vergiss <strong>Betreff, Anrede und Gruß</strong> nicht und teste dich im <strong>⏱ Prüfungsmodus</strong>!']
   ],
   redemittel: {
     teil1: {
@@ -32,13 +33,19 @@ window.SCHREIBEN_CONFIG = {
       'Einstieg': ['Sehr geehrte Damen und Herren,', 'Sehr geehrter Herr / Sehr geehrte Frau …,', 'mit großem Interesse habe ich … gelesen.', 'ich schreibe Ihnen, weil …'],
       'Anliegen & Bitte': ['Leider muss ich Ihnen mitteilen, dass …', 'Könnten Sie mir bitte mitteilen, …?', 'Ich wäre Ihnen sehr dankbar, wenn Sie … könnten.', 'Deshalb bitte ich Sie, …', 'Ich entschuldige mich für die Unannehmlichkeiten.'],
       'Schluss': ['Ich freue mich auf Ihre baldige Rückmeldung.', 'Für Rückfragen stehe ich Ihnen gerne zur Verfügung.', 'Mit freundlichen Grüßen']
+    },
+    telc_b1: {
+      'Reaktion auf E-Mail': ['Vielen Dank für deine/Ihre liebe E-Mail!', 'Ich habe mich sehr gefreut, wieder von dir zu hören.', 'Vielen Dank für Ihre schnelle Rückmeldung und die Kursbestätigung.'],
+      '4 Leitpunkte verknüpfen': ['Was … betrifft, …', 'Außerdem möchte ich dir/Ihnen noch sagen, dass …', 'Ich würde dir/Ihnen empfehlen, …', 'Wenn es dir passt, könnten wir …', 'Obwohl …, finde ich es toll, dass …'],
+      'Schluss (telc)': ['Melde dich doch bald wieder!', 'Ich freue mich auf deine/Ihre Antwort.', 'Herzliche Grüße', 'Mit freundlichen Grüßen']
     }
   },
   parts: [
     {
       id: 'teil1',
-      label: 'Teil 1 · Persönliche E-Mail',
-      shortLabel: 'Teil 1 · E-Mail',
+      label: 'Goethe/ÖSD T1 · E-Mail',
+      shortLabel: 'G/Ö · T1',
+      examBadge: 'Goethe / ÖSD B1',
       icon: '💬',
       type: 'writing',
       examMinutes: 20,
@@ -139,11 +146,12 @@ window.SCHREIBEN_CONFIG = {
     },
     {
       id: 'teil2',
-      label: 'Teil 2 · Forumsbeitrag / Meinung',
-      shortLabel: 'Teil 2 · Forum',
+      label: 'Goethe/ÖSD T2 · Forum',
+      shortLabel: 'G/Ö · Forum',
+      examBadge: 'Goethe / ÖSD B1',
       icon: '🗣️',
       type: 'writing',
-      examMinutes: 20,
+      examMinutes: 25,
       minWords: 75,
       wordTarget: 'ca. 80 Wörter',
       items: [
@@ -241,13 +249,14 @@ window.SCHREIBEN_CONFIG = {
     },
     {
       id: 'teil3',
-      label: 'Teil 3 · Formelle E-Mail',
-      shortLabel: 'Teil 3 · Formell',
+      label: 'Goethe/ÖSD T3 · Formell',
+      shortLabel: 'G/Ö · Formell',
+      examBadge: 'Goethe / ÖSD B1',
       icon: '📧',
       type: 'writing',
-      examMinutes: 20,
+      examMinutes: 15,
       minWords: 45,
-      wordTarget: 'ca. 60–80 Wörter',
+      wordTarget: 'ca. 40–60 Wörter',
       items: [
         {
           title: 'Bewerbung um eine Stelle als Küchenhilfe', theme: 'Arbeit & Bewerbung', register: 'formell (Sie)', wordTarget: 'ca. 80 Wörter',
@@ -338,6 +347,135 @@ window.SCHREIBEN_CONFIG = {
             { pointTag: 'Schluss', hint: 'Vielen Dank für Ihr Verständnis', keywords: ['Vielen Dank', 'Verständnis', 'gute Woche wünschen'], vi: 'Xin cảm ơn bà đã thông cảm và chúc bà một tuần làm việc tốt lành.', answers: ['Vielen Dank für Ihr Verständnis. Ich wünsche Ihnen eine gute Woche.', 'Ich danke Ihnen für Ihr Verständnis und freue mich auf Ihre Antwort.'] }
           ],
           muster: 'Sehr geehrte Frau Weber,\n\nam Donnerstag um 14 Uhr habe ich einen Beratungstermin bei Ihnen. Ich entschuldige mich sehr, aber leider kann ich diesen Termin nicht wahrnehmen. Ein Kollege ist krank geworden, deshalb muss ich am Donnerstagnachmittag kurzfristig seine Schicht übernehmen.\n\nKönnten wir das Gespräch bitte auf nächste Woche verschieben? Am Dienstag oder Mittwoch habe ich von 10 bis 16 Uhr Zeit. Bitte teilen Sie mir kurz mit, welcher Termin Ihnen passt.\n\nVielen Dank für Ihr Verständnis!\n\nMit freundlichen Grüßen\n[Ihr Name]'
+        }
+      ]
+    },
+    {
+      id: 'telc_b1',
+      label: 'telc B1 · Schriftlicher Ausdruck',
+      shortLabel: 'telc B1',
+      examBadge: 'telc B1',
+      icon: '✉️',
+      type: 'writing',
+      examMinutes: 30,
+      minWords: 100,
+      wordTarget: 'ca. 100–120 Wörter',
+      pointsHeader: 'telc B1 (30 Min.) — Antworte auf die E-Mail und bearbeite alle 4 Leitpunkte:',
+      items: [
+        {
+          title: 'Wochenende in Berlin planen', theme: 'Reisen & Freunde', register: 'informell (du)', wordTarget: 'ca. 100–120 Wörter',
+          scenario: 'Du hast folgende E-Mail von deiner Freundin Anna erhalten, die vor Kurzem nach Berlin gezogen ist. Antworte Anna.',
+          inputEmail: {
+            from: 'Anna Becker <anna.becker@mail.de>',
+            subject: 'Kommst du mich endlich in Berlin besuchen?',
+            body: 'Hallo!\nwie geht es dir? Seit drei Monaten wohne ich jetzt in Berlin und habe mich schon richtig gut eingelebt. Ich würde mich riesig freuen, wenn du mich im nächsten Monat über ein verlängertes Wochenende besuchen kommst! Platz auf meinem Schlafsofa gibt es genug. Schreib mir doch, wann es dir passt und was du in Berlin gern sehen möchtest.\nLiebe Grüße\nAnna'
+          },
+          points: ['Bedanke dich und sage, wann du kommen kannst.', 'Erkläre, wie du anreist und wie lange du bleibst.', 'Nenne zwei Dinge, die du in Berlin gern erleben möchtest.', 'Frage, was du aus deiner Stadt mitbringen sollst.'],
+          analysis: ['telc B1: Gehe auf die eingegangene E-Mail ein und arbeite alle 4 Leitpunkte flüssig ab.', 'Vergiss Betreff, Anrede, logische Übergänge (außerdem, deshalb, obwohl) und Gruß nicht!'],
+          anrede: 'Liebe Anna,', gruss: 'Liebe Grüße',
+          sentences: [
+            { pointTag: 'Punkt 1 · Reaktion', hint: 'sich freuen + dass', keywords: ['Vielen Dank', 'liebe E-Mail', 'sich freuen', 'dass', 'gut eingelebt'], vi: 'Cảm ơn email dễ thương của bạn! Mình rất vui khi biết bạn đã quen với cuộc sống ở Berlin.', answers: ['Vielen Dank für deine liebe E-Mail! Ich freue mich sehr, dass du dich in Berlin schon gut eingelebt hast.', 'Danke für deine Nachricht! Es freut mich sehr, dass es dir in Berlin gut gefällt.'] },
+            { pointTag: 'Punkt 1 · Termin', hint: 'im nächsten Monat + frei nehmen', keywords: ['gern besuchen kommen', '15. bis 18. nächsten Monats', 'frei nehmen'], vi: 'Mình rất muốn sang thăm bạn và có thể xin nghỉ từ ngày 15 đến 18 tháng tới.', answers: ['Ich komme dich sehr gern besuchen und kann mir vom 15. bis 18. nächsten Monats frei nehmen.', 'Ich würde dich gern vom 15. bis 18. nächsten Monats besuchen kommen.'] },
+            { pointTag: 'Punkt 2 · Anreise', hint: 'weil + bequemer', keywords: ['mit dem ICE fahren', 'weil', 'Zug', 'bequem und schnell'], vi: 'Mình dự định đi bằng tàu ICE vì đi tàu vừa nhanh vừa thoải mái.', answers: ['Ich plane, mit dem ICE zu fahren, weil der Zug schnell und bequem ist.', 'Ich fahre mit dem ICE, weil die Zugfahrt bequem und schnell ist.'] },
+            { pointTag: 'Punkt 2 · Dauer', hint: 'Donnerstagabend ankommen + Sonntag', keywords: ['Donnerstagabend', 'ankommen', 'bis Sonntagabend bleiben'], vi: 'Mình sẽ đến vào tối thứ Năm và ở lại đến tối Chủ Nhật, nếu bạn thấy tiện.', answers: ['Ich komme am Donnerstagabend an und bleibe bis Sonntagabend, wenn es dir passt.', 'Ich wäre von Donnerstagabend bis Sonntagabend bei dir, wenn das für dich passt.'] },
+            { pointTag: 'Punkt 3 · Programm 1', hint: 'Besonders gern möchte ich …', keywords: ['besonders gern', 'Brandenburger Tor', 'Museumsinsel', 'besichtigen'], vi: 'Ở Berlin mình đặc biệt muốn tham quan Cổng Brandenburg và Đảo Bảo tàng.', answers: ['In Berlin möchte ich besonders gern das Brandenburger Tor und die Museumsinsel besichtigen.', 'Ich würde in Berlin sehr gern das Brandenburger Tor und die Museumsinsel sehen.'] },
+            { pointTag: 'Punkt 3 · Programm 2', hint: 'Außerdem + zusammen', keywords: ['außerdem', 'nett', 'Café sitzen', 'über alte Zeiten sprechen'], vi: 'Ngoài ra chúng ta có thể ngồi ở một quán cà phê ấm cúng và trò chuyện thật nhiều.', answers: ['Außerdem könnten wir in einem gemütlichen Café sitzen und viel miteinander reden.', 'Außerdem würde ich gern mit dir in ein schönes Café gehen und lange plaudern.'] },
+            { pointTag: 'Punkt 4 · Mitbringsel', hint: 'soll ich … mitbringen?', keywords: ['mitbringen sollen', 'Spezialität', 'Heimatstadt'], vi: 'Bạn muốn mình mang đặc sản hay món gì từ thành phố mình sang không?', answers: ['Soll ich dir eine Spezialität oder etwas Bestimmtes aus meiner Stadt mitbringen?', 'Was soll ich dir aus meiner Stadt mitbringen?'] },
+            { pointTag: 'Schluss', hint: 'Gib mir kurz Bescheid', keywords: ['kurz Bescheid geben', 'Termin passen', 'Ticket buchen'], vi: 'Hãy báo sớm cho mình biết lịch đó có phù hợp không để mình đặt vé tàu nhé!', answers: ['Gib mir bitte kurz Bescheid, ob dir der Termin passt, damit ich das Ticket buchen kann!', 'Schreib mir bald, ob dir das Wochenende passt, dann buche ich sofort die Fahrkarte.'] }
+          ],
+          muster: 'Betreff: Besuch in Berlin – ich freue mich riesig!\n\nLiebe Anna,\n\nvielen Dank für deine liebe E-Mail! Ich freue mich sehr, dass du dich in Berlin schon so gut eingelebt hast. Natürlich komme ich dich sehr gern besuchen!\n\nIch habe meinen Kalender geprüft und könnte mir vom 15. bis 18. nächsten Monats frei nehmen. Ich würde am Donnerstagabend mit dem ICE ankommen und bis Sonntagabend bleiben, weil die Zugfahrt sehr bequem ist. Danke auch für das Angebot mit dem Schlafsofa!\n\nIn Berlin möchte ich besonders gern das Brandenburger Tor und die Museumsinsel besichtigen. Außerdem könnten wir abends in ein gemütliches Café gehen und endlich wieder lange plaudern. Sag mir doch bitte, was ich dir aus meiner Stadt mitbringen soll!\n\nGib mir kurz Bescheid, ob dir das Wochenende passt, damit ich das Ticket buchen kann.\n\nLiebe Grüße\n[Dein Name]'
+        },
+        {
+          title: 'Hilfe beim Umzug anbieten', theme: 'Wohnen & Freundschaft', register: 'informell (du)', wordTarget: 'ca. 100–120 Wörter',
+          scenario: 'Dein Freund Lukas zieht bald in eine größere Wohnung und schreibt dir folgende E-Mail. Antworte ihm.',
+          inputEmail: {
+            from: 'Lukas Schneider <lukas.s@mail.de>',
+            subject: 'Hilfe beim Umzug am Samstag?',
+            body: 'Hey!\nEndlich habe ich eine schöne 2-Zimmer-Wohnung mit Balkon gefunden! Nächsten Samstag ab 9 Uhr möchte ich umziehen, aber ich habe ziemlich viele Möbel und Bücherkartons. Hast du Zeit, mir zu helfen? Danach bestelle ich natürlich Pizza für alle Helfer. Sag mir bitte bald Bescheid!\nViele Grüße\nLukas'
+          },
+          points: ['Gratuliere Lukas zur neuen Wohnung und sage zu.', 'Sage, ab wann du helfen kannst und was du mitbringst (z. B. Werkzeug/Auto).', 'Stelle zwei Fragen zur neuen Wohnung.', 'Mache einen Vorschlag für die Feier nach dem Umzug.'],
+          analysis: ['telc B1: Reagiere herzlich auf die gute Nachricht.', 'Verbinde alle 4 Punkte mit „obwohl“, „weil“, „deshalb“ oder „außerdem“.'],
+          anrede: 'Lieber Lukas,', gruss: 'Viele Grüße',
+          sentences: [
+            { pointTag: 'Punkt 1 · Gratulation', hint: 'Herzlichen Glückwunsch zu …', keywords: ['Herzlichen Glückwunsch', 'neue Wohnung', 'Balkon'], vi: 'Chúc mừng bạn đã tìm được căn hộ mới có ban công nhé! Mình thực sự vui thay cho bạn.', answers: ['Herzlichen Glückwunsch zu deiner neuen Wohnung mit Balkon! Ich freue mich wirklich sehr für dich.', 'Super Nachrichten! Herzlichen Glückwunsch zur neuen Wohnung mit Balkon.'] },
+            { pointTag: 'Punkt 1 · Zusage', hint: 'selbstverständlich + gern', keywords: ['natürlich', 'nächsten Samstag', 'beim Umzug helfen'], vi: 'Tất nhiên là thứ Bảy tới mình sẽ rất vui lòng đến giúp bạn chuyển nhà.', answers: ['Natürlich helfe ich dir nächsten Samstag sehr gern beim Umzug.', 'Selbstverständlich komme ich am Samstag und helfe dir beim Umzug!'] },
+            { pointTag: 'Punkt 2 · Uhrzeit', hint: 'pünktlich um 9 Uhr', keywords: ['pünktlich', '9 Uhr', 'da sein', 'ganzer Nachmittag Zeit'], vi: 'Mình sẽ có mặt đúng 9 giờ sáng và mình rảnh suốt buổi chiều.', answers: ['Ich bin pünktlich um 9 Uhr da und habe den ganzen Nachmittag Zeit.', 'Um 9 Uhr bin ich bei dir und ich kann den ganzen Tag helfen.'] },
+            { pointTag: 'Punkt 2 · Mitbringen', hint: 'mitbringen können', keywords: ['Werkzeug', 'Sackkarre', 'Auto', 'mitbringen'], vi: 'Mình có thể mang theo bộ dụng cụ sửa chữa để lắp đồ nội thất và xe hơi của mình.', answers: ['Ich kann mein Werkzeug für die Möbel und auch mein Auto mitbringen.', 'Wenn du möchtest, bringe ich Werkzeug und mein Auto mit.'] },
+            { pointTag: 'Punkt 3 · Frage 1', hint: 'In welchem Stadtteil …?', keywords: ['welcher Stadtteil', 'neue Wohnung liegen', 'Stockwerk'], vi: 'Căn hộ mới nằm ở khu phố nào và ở tầng mấy, có thang máy không?', answers: ['In welchem Stadtteil liegt die neue Wohnung und gibt es dort einen Aufzug?', 'Wo genau liegt deine neue Wohnung und in welchem Stock ist sie?'] },
+            { pointTag: 'Punkt 3 · Frage 2', hint: 'ob + in der Nähe', keywords: ['fragen', 'ob', 'U-Bahn', 'Supermarkt in der Nähe'], vi: 'Mình cũng muốn hỏi xem gần đó có ga tàu điện ngầm hay siêu thị không.', answers: ['Außerdem möchte ich fragen, ob eine U-Bahn und ein Supermarkt in der Nähe sind.', 'Gibt es in der Nähe gute Einkaufsmöglichkeiten und eine U-Bahn?'] },
+            { pointTag: 'Punkt 4 · Feier', hint: 'Idee mit Pizza + Getränke', keywords: ['Pizza', 'tolle Idee', 'Getränke mitbringen'], vi: 'Ý tưởng gọi pizza sau khi chuyển nhà thật tuyệt; mình sẽ mang thêm đồ uống mát đến nhé.', answers: ['Die Idee mit der Pizza ist super; ich bringe gern kühle Getränke für alle mit.', 'Pizza danach klingt toll! Ich kann gern ein paar Getränke mitbringen.'] },
+            { pointTag: 'Schluss', hint: 'Schick mir noch …', keywords: ['neue Adresse schicken', 'bis Samstag'], vi: 'Gửi sớm cho mình địa chỉ mới để mình biết đường nhé. Hẹn gặp thứ Bảy!', answers: ['Schick mir bitte noch die neue Adresse. Bis Samstag!', 'Vergiss nicht, mir die neue Adresse zu schicken. Bis Samstag!'] }
+          ],
+          muster: 'Betreff: Umzug am Samstag – ich bin dabei!\n\nLieber Lukas,\n\nherzlichen Glückwunsch zu deiner neuen 2-Zimmer-Wohnung mit Balkon! Ich freue mich wirklich sehr für dich, weil die Wohnungssuche ja gar nicht einfach ist. Natürlich helfe ich dir am Samstag sehr gern beim Umzug.\n\nIch bin pünktlich um 9 Uhr bei dir und habe den ganzen Tag Zeit. Außerdem bringe ich mein Werkzeug für die Möbel und mein Auto mit, damit wir schneller fertig werden. In welchem Stadtteil liegt die Wohnung eigentlich und gibt es dort einen Aufzug?\n\nDie Idee mit der Pizza am Ende finde ich super! Ich bringe gern ein paar kühle Getränke für alle Helfer mit. Schick mir bitte noch die neue Adresse!\n\nViele Grüße\n[Dein Name]'
+        },
+        {
+          title: 'Kursbestätigung prüfen & ändern', theme: 'Lernen & Verwaltung', register: 'halbformell (Sie)', wordTarget: 'ca. 100–120 Wörter',
+          scenario: 'Sie haben sich für einen B1-Deutschkurs angemeldet und erhalten folgende E-Mail von der Sprachschule. Leider gibt es einen Fehler bei der Kurszeit. Schreiben Sie eine Antwort.',
+          inputEmail: {
+            from: 'Sprachschule Dialog <buero@sprachschule-dialog.de>',
+            subject: 'Ihre Kursbestätigung: Deutsch B1 Vormittag',
+            body: 'Sehr geehrte Teilnehmerin, sehr geehrter Teilnehmer,\nvielen Dank für Ihre Anmeldung! Hiermit bestätigen wir Ihren Platz im Kurs „Deutsch B1 Vormittag“ (Montag bis Donnerstag, 09:00–12:15 Uhr, Start: 04.05.). Das Lehrbuch erhalten Sie am ersten Kurstag im Sekretariat. Bei Fragen oder Änderungswünschen antworten Sie uns bitte bis Freitag.\nMit freundlichen Grüßen\nIhr Team der Sprachschule Dialog'
+          },
+          points: ['Bedanken Sie sich für die Bestätigung und nennen Sie das Problem.', 'Erklären Sie, warum Sie den Vormittagskurs nicht besuchen können.', 'Bitten Sie um einen Wechsel in einen Abend- oder Wochenendkurs.', 'Fragen Sie nach den genauen Kosten und dem Lehrbuch.'],
+          analysis: ['telc B1 halbformell: „Sehr geehrte Damen und Herren,“ + konsequent „Sie“.', 'Höflich, sachlich und alle 4 Leitpunkte klar abdecken!'],
+          anrede: 'Sehr geehrte Damen und Herren,', gruss: 'Mit freundlichen Grüßen',
+          sentences: [
+            { pointTag: 'Punkt 1 · Dank', hint: 'Vielen Dank für …', keywords: ['Vielen Dank', 'schnelle Antwort', 'Kursbestätigung'], vi: 'Cảm ơn quý vị vì phản hồi nhanh chóng và thư xác nhận khóa học.', answers: ['Vielen Dank für Ihre schnelle Antwort und die Kursbestätigung.', 'Herzlichen Dank für die Bestätigung meines Kursplatzes.'] },
+            { pointTag: 'Punkt 1 · Problem', hint: 'Leider + Fehler', keywords: ['leider', 'Missverständnis geben', 'Vormittagskurs'], vi: 'Tuy nhiên rất tiếc đã có một sự nhầm lẫn vì tôi được xếp vào lớp buổi sáng.', answers: ['Leider gibt es jedoch ein kleines Missverständnis, da ich für den Vormittagskurs eingetragen wurde.', 'Allerdings habe ich gesehen, dass ich im Vormittagskurs angemeldet bin.'] },
+            { pointTag: 'Punkt 2 · Grund', hint: 'weil + Vollzeit arbeiten', keywords: ['nicht besuchen können', 'weil', 'Montag bis Freitag', 'Vollzeit arbeiten'], vi: 'Tôi không thể học lớp buổi sáng vì tôi làm việc toàn thời gian từ thứ Hai đến thứ Sáu.', answers: ['Ich kann den Vormittagskurs leider nicht besuchen, weil ich von Montag bis Freitag Vollzeit arbeite.', 'Da ich tagsüber Vollzeit arbeite, kann ich morgens nicht am Unterricht teilnehmen.'] },
+            { pointTag: 'Punkt 2 · Zeit', hint: 'erst ab 18 Uhr', keywords: ['deshalb', 'erst ab 18 Uhr', 'Zeit haben'], vi: 'Vì vậy vào các ngày trong tuần tôi chỉ có thời gian từ 18 giờ trở đi.', answers: ['Deshalb habe ich unter der Woche erst ab 18 Uhr Zeit.', 'Aus diesem Grund kann ich nur ab 18 Uhr oder am Wochenende lernen.'] },
+            { pointTag: 'Punkt 3 · Bitte', hint: 'Konjunktiv II: Wäre es möglich …?', keywords: ['wäre es möglich', 'Abendkurs wechseln', 'Wochenendkurs'], vi: 'Liệu tôi có thể chuyển sang lớp buổi tối hoặc lớp cuối tuần B1 được không?', answers: ['Wäre es möglich, in einen B1-Abendkurs oder einen Wochenendkurs zu wechseln?', 'Könnten Sie mich bitte in einen Abend- oder Wochenendkurs umbuchen?'] },
+            { pointTag: 'Punkt 3 · Termin', hint: 'wann + noch Plätze frei', keywords: ['fragen', 'ob', 'noch Plätze frei', 'wann beginnen'], vi: 'Tôi muốn hỏi xem các lớp đó còn chỗ trống không và khi nào khai giảng.', answers: ['Ich möchte fragen, ob dort noch Plätze frei sind und wann dieser Kurs beginnt.', 'Könnten Sie mir mitteilen, ob noch ein Platz frei ist und wann der Kurs startet?'] },
+            { pointTag: 'Punkt 4 · Kosten & Buch', hint: 'bleibt der Preis gleich?', keywords: ['Kursgebühr', 'gleich bleiben', 'Lehrbuch im Preis enthalten'], vi: 'Học phí của lớp buổi tối có giữ nguyên không và giáo trình đã bao gồm trong học phí chưa?', answers: ['Bleibt die Kursgebühr gleich und ist das Lehrbuch bereits im Preis enthalten?', 'Wie hoch sind die Kosten für den Abendkurs und muss ich das Lehrbuch extra bezahlen?'] },
+            { pointTag: 'Schluss', hint: 'Für Ihre Mühe + Rückmeldung', keywords: ['Vielen Dank', 'Hilfe', 'baldige Rückmeldung freuen'], vi: 'Xin chân thành cảm ơn sự hỗ trợ của quý vị và tôi mong sớm nhận được phản hồi.', answers: ['Vielen Dank für Ihre Hilfe und Mühe. Ich freue mich auf Ihre baldige Rückmeldung.', 'Ich danke Ihnen im Voraus und freue mich auf eine kurze Antwort.'] }
+          ],
+          muster: 'Betreff: Bitte um Kurswechsel – Deutsch B1 Abendkurs\n\nSehr geehrte Damen und Herren,\n\nvielen Dank für Ihre schnelle Antwort und die Bestätigung meines Kursplatzes. Leider gibt es ein kleines Missverständnis, weil ich für den Vormittagskurs eingetragen wurde.\n\nDiesen Kurs kann ich leider nicht besuchen, da ich von Montag bis Freitag Vollzeit arbeite. Deshalb habe ich unter der Woche erst ab 18 Uhr Zeit. Wäre es möglich, mich in einen B1-Abendkurs oder einen Wochenendkurs umzubuchen? Ich möchte auch fragen, ob dort noch Plätze frei sind und wann der Kurs beginnt.\n\nAußerdem wüsste ich gern, ob die Kursgebühr gleich bleibt und ob das Lehrbuch im Preis enthalten ist.\n\nVielen Dank für Ihre Hilfe. Ich freue mich auf Ihre baldige Rückmeldung.\n\nMit freundlichen Grüßen\n[Ihr Name]'
+        },
+        {
+          title: 'Kurstreffen nach der Prüfung organisieren', theme: 'Freunde & Deutschkurs', register: 'informell (du)', wordTarget: 'ca. 100–120 Wörter',
+          scenario: 'Deine frühere Kurskollegin Sara schlägt ein Wiedersehen des alten Deutschkurses vor. Lies ihre E-Mail und antworte ihr.',
+          inputEmail: {
+            from: 'Sara Kaya <sara.kaya@mail.de>',
+            subject: 'Wiedersehen unseres alten Deutschkurses!',
+            body: 'Hallo zusammen, hallo du!\nEs ist schon ein halbes Jahr her, seit unser Deutschkurs zu Ende war. Ich vermisse unsere tolle Gruppe total! Was hältst du davon, wenn wir uns alle mal wieder treffen? Hast du eine Idee, wo und wann wir uns treffen könnten? Wie geht es dir eigentlich gerade? Schreib mir bald!\nHerzliche Grüße\nSara'
+          },
+          points: ['Sage, wie du Saras Idee findest.', 'Erzähle kurz, was du seit dem Kurs gemacht hast.', 'Schlage einen konkreten Ort und Termin für das Treffen vor.', 'Biete deine Hilfe bei der Organisation an.'],
+          analysis: ['telc B1: Herzlicher, lebendiger Ton + Perfekt für vergangene Monate + Vorschlag mit Konjunktiv II.'],
+          anrede: 'Liebe Sara,', gruss: 'Herzliche Grüße',
+          sentences: [
+            { pointTag: 'Punkt 1 · Reaktion', hint: 'fantastische Idee!', keywords: ['E-Mail', 'wunderbare Idee', 'alle wiedersehen'], vi: 'Cảm ơn email của bạn! Mình thấy ý tưởng gặp lại cả lớp thật là tuyệt vời.', answers: ['Vielen Dank für deine E-Mail! Ich finde deine Idee, uns alle wiederzusehen, einfach wunderbar.', 'Danke für deine Nachricht! Das ist eine tolle Idee, ich vermisse unsere Gruppe auch sehr.'] },
+            { pointTag: 'Punkt 1 · Freude', hint: 'weil + schöne Zeit', keywords: ['sehr freuen', 'weil', 'schöne Zeit zusammen'], vi: 'Mình rất mong được gặp lại mọi người vì chúng ta đã có quãng thời gian học tập rất vui.', answers: ['Ich freue mich schon sehr auf alle, weil wir eine so schöne Zeit zusammen hatten.', 'Es wird sicher schön, weil wir zusammen so viel gelacht und gelernt haben.'] },
+            { pointTag: 'Punkt 2 · Neuigkeiten', hint: 'Perfekt: angefangen / bestanden', keywords: ['seit dem Kurs', 'Prüfung bestehen', 'neue Arbeit anfangen'], vi: 'Từ sau khóa học mình đã đỗ kỳ thi và bắt đầu một công việc mới ở một công ty nhỏ.', answers: ['Seit dem Kurs habe ich meine Prüfung bestanden und eine neue Arbeit angefangen.', 'In den letzten Monaten habe ich die Prüfung bestanden und einen neuen Job gefunden.'] },
+            { pointTag: 'Punkt 2 · Alltag', hint: 'Obwohl + gefällt es mir', keywords: ['obwohl', 'Arbeit anstrengend sein', 'Kollegen nett'], vi: 'Mặc dù công việc đôi khi hơi vất vả, nhưng các đồng nghiệp rất thân thiện nên mình rất thích.', answers: ['Obwohl die Arbeit manchmal anstrengend ist, sind meine Kollegen sehr nett und es gefällt mir gut.', 'Obwohl ich viel zu tun habe, macht mir der neue Job großen Spaß.'] },
+            { pointTag: 'Punkt 3 · Termin', hint: 'Wie wäre es mit …?', keywords: ['wie wäre es', 'nächster Samstag', '18 Uhr'], vi: 'Thứ Bảy tuần sau lúc 18 giờ thì sao, khi đó hầu hết mọi người đều không phải đi làm?', answers: ['Wie wäre es mit nächstem Samstag um 18 Uhr, weil dann die meisten nicht arbeiten müssen?', 'Ich schlage nächsten Samstag um 18 Uhr vor, da am Wochenende fast alle Zeit haben.'] },
+            { pointTag: 'Punkt 3 · Ort', hint: 'zentral + gut erreichbar', keywords: ['italienisches Restaurant', 'Bahnhof', 'gut erreichbar'], vi: 'Chúng ta có thể gặp nhau ở nhà hàng Ý gần nhà ga vì nơi đó ai cũng đi lại thuận tiện.', answers: ['Wir könnten uns im italienischen Restaurant am Bahnhof treffen, weil es für alle gut erreichbar ist.', 'Als Ort schlage ich das Café beim Bahnhof vor, weil es sehr zentral liegt.'] },
+            { pointTag: 'Punkt 4 · Hilfe', hint: 'Wenn du möchtest, kann ich …', keywords: ['gern helfen', 'Tisch reservieren', 'Nachricht schreiben'], vi: 'Nếu bạn muốn, mình có thể giúp bạn đặt bàn và nhắn tin cho thầy giáo cũ của lớp.', answers: ['Wenn du möchtest, kann ich gern den Tisch reservieren und unserem alten Lehrer schreiben.', 'Ich helfe dir gern bei der Organisation und kann den Tisch reservieren.'] },
+            { pointTag: 'Schluss', hint: 'Sag mir, was du denkst!', keywords: ['schreib mir', 'Vorschlag gefallen', 'bis bald'], vi: 'Nhắn lại cho mình biết bạn thấy gợi ý này thế nào nhé. Hẹn sớm gặp lại!', answers: ['Schreib mir bitte, wie dir mein Vorschlag gefällt. Bis bald!', 'Sag mir kurz Bescheid, was du davon hältst. Bis ganz bald!'] }
+          ],
+          muster: 'Betreff: AW: Wiedersehen unseres alten Deutschkurses!\n\nLiebe Sara,\n\nvielen Dank für deine E-Mail! Ich finde deine Idee, uns alle wiederzusehen, einfach wunderbar, weil wir im Kurs wirklich eine tolle Zeit hatten.\n\nMir geht es sehr gut. Seit unserem Kurs habe ich die Prüfung bestanden und vor zwei Monaten eine neue Arbeit angefangen. Obwohl der Job manchmal anstrengend ist, sind die Kollegen sehr nett und es macht mir großen Spaß.\n\nFür das Treffen schlage ich nächsten Samstag um 18 Uhr vor, weil dann fast alle frei haben. Wir könnten uns im italienischen Restaurant am Bahnhof treffen, da es sehr zentral liegt. Wenn du möchtest, helfe ich dir gern bei der Organisation, reserviere den Tisch und schreibe unserem ehemaligen Lehrer.\n\nSag mir kurz Bescheid, wie dir mein Vorschlag gefällt!\n\nHerzliche Grüße\n[Dein Name]'
+        },
+        {
+          title: 'Reisetipps für Vietnam geben', theme: 'Reisen & Kultur', register: 'informell (du)', wordTarget: 'ca. 100–120 Wörter',
+          scenario: 'Dein deutscher Bekannter Stefan möchte zum ersten Mal nach Vietnam reisen und bittet dich in einer E-Mail um Tipps. Antworte ihm.',
+          inputEmail: {
+            from: 'Stefan Hofmann <stefan.h@mail.de>',
+            subject: 'Meine erste Reise nach Vietnam – hast du Tipps?',
+            body: 'Hallo!\nIch habe endlich drei Wochen Urlaub bekommen und möchte im nächsten Winter zum ersten Mal nach Vietnam fliegen! Da du das Land so gut kennst, wollte ich dich um ein paar Tipps bitten: Wann ist das Wetter am besten? Welche Orte darf ich nicht verpassen? Und worauf sollte ich beim Essen oder Reisen achten?\nVielen Dank schon mal und liebe Grüße\nStefan'
+          },
+          points: ['Freue dich über seinen Plan und empfiehl eine gute Reisezeit.', 'Schlage zwei besonders schöne Orte in Vietnam vor und begründe warum.', 'Gib praktische Tipps zum Essen oder zum Verkehr.', 'Biete an, vor der Reise zusammen zu telefonieren oder einen Kaffee zu trinken.'],
+          analysis: ['telc B1: Persönliche Erfahrungen + Ratschläge mit „Ich würde dir empfehlen … / Du solltest …“.', 'Alle 4 Leitpunkte vollständig und natürlich verbinden.'],
+          anrede: 'Lieber Stefan,', gruss: 'Liebe Grüße',
+          sentences: [
+            { pointTag: 'Punkt 1 · Reaktion', hint: 'wie toll, dass …', keywords: ['toll', 'dass', 'Vietnam reisen', 'gern Tipps geben'], vi: 'Thật tuyệt vời khi bạn sắp đi du lịch Việt Nam! Mình rất vui lòng chia sẻ với bạn vài kinh nghiệm.', answers: ['Wie toll, dass du nach Vietnam reisen möchtest! Ich gebe dir sehr gern ein paar Tipps.', 'Ich freue mich sehr, dass du nach Vietnam fliegst, und helfe dir gern bei der Planung.'] },
+            { pointTag: 'Punkt 1 · Reisezeit', hint: 'von Dezember bis März', keywords: ['beste Reisezeit', 'Dezember bis März', 'nicht zu heiß', 'wenig regnen'], vi: 'Mùa đông từ tháng 12 đến tháng 3 là thời điểm rất đẹp vì trời không quá nóng và ít mưa ở miền Nam.', answers: ['Die Zeit von Dezember bis März ist ideal, weil es im Süden nicht zu heiß ist und wenig regnet.', 'Der Winter ist eine sehr gute Reisezeit, da das Wetter im Süden angenehm warm und trocken ist.'] },
+            { pointTag: 'Punkt 2 · Ort 1', hint: 'Auf jeden Fall solltest du …', keywords: ['auf jeden Fall', 'Hoi An', 'besuchen', 'Altstadt', 'Laternen'], vi: 'Nhất định bạn nên ghé thăm Hội An vì khu phố cổ với đèn lồng vào buổi tối vô cùng đẹp.', answers: ['Auf jeden Fall solltest du Hoi An besuchen, weil die Altstadt mit den bunten Laternen abends wunderschön ist.', 'Ich empfehle dir unbedingt Hoi An, weil die Altstadt und die vielen Laternen sehr romantisch sind.'] },
+            { pointTag: 'Punkt 2 · Ort 2', hint: 'Außerdem + empfehlen', keywords: ['außerdem', 'Ho-Chi-Minh-Stadt', 'Mekong-Delta', 'empfehlen'], vi: 'Ngoài ra mình khuyên bạn đi Thành phố Hồ Chí Minh và đồng bằng sông Cửu Long để khám phá cuộc sống sông nước.', answers: ['Außerdem empfehle ich dir Ho-Chi-Minh-Stadt und das Mekong-Delta, damit du das lebendige Leben dort erlebst.', 'Außerdem lohnt sich ein Ausflug von Ho-Chi-Minh-Stadt ins Mekong-Delta sehr.'] },
+            { pointTag: 'Punkt 3 · Essen', hint: 'unbedingt probieren', keywords: ['vietnamesisches Essen', 'Pho', 'Banh Mi', 'frisch und lecker'], vi: 'Bạn nhất định phải thử phở và bánh mì trên phố vì đồ ăn rất tươi ngon và giá lại rẻ.', answers: ['Du solltest unbedingt Pho und Banh Mi probieren, weil das Straßenessen sehr frisch und günstig ist.', 'Beim Essen empfehle ich dir Pho und Banh Mi, da alles frisch zubereitet und sehr lecker ist.'] },
+            { pointTag: 'Punkt 3 · Verkehr', hint: 'Vorsicht + langsam über die Straße', keywords: ['Verkehr', 'viele Motorräder', 'langsam über die Straße gehen'], vi: 'Giao thông có rất nhiều xe máy, vì vậy khi sang đường bạn hãy đi chậm và giữ nhịp đều nhé.', answers: ['Im Verkehr gibt es viele Motorräder, deshalb solltest du langsam und gleichmäßig über die Straße gehen.', 'Wegen der vielen Motorräder solltest du beim Überqueren der Straße ruhig und langsam gehen.'] },
+            { pointTag: 'Punkt 4 · Treffen', hint: 'Wenn du Lust hast, können wir …', keywords: ['wenn', 'Lust haben', 'vor der Reise', 'Kaffee trinken', 'telefonieren'], vi: 'Nếu bạn có hứng thú, trước chuyến đi chúng ta có thể gặp uống cà phê hoặc gọi điện để mình chỉ thêm trên bản đồ.', answers: ['Wenn du Lust hast, können wir vor deiner Reise gern einen Kaffee trinken oder telefonieren.', 'Wir können vor deinem Flug gern telefonieren oder uns auf einen Kaffee treffen, dann zeige ich dir alles auf der Karte.'] },
+            { pointTag: 'Schluss', hint: 'Viel Spaß bei der Planung!', keywords: ['viel Spaß', 'Reiseplanung', 'meld dich'], vi: 'Chúc bạn lên kế hoạch chuyến đi thật vui và nhớ nhắn cho mình nhé!', answers: ['Ich wünsche dir schon jetzt viel Spaß bei der Reiseplanung! Meld dich einfach.', 'Viel Spaß beim Planen und schreib mir, wann du Zeit hast!'] }
+          ],
+          muster: 'Betreff: Reisetipps für Vietnam – das wird eine tolle Reise!\n\nLieber Stefan,\n\nwie toll, dass du im Winter nach Vietnam fliegen möchtest! Ich gebe dir natürlich sehr gern ein paar Tipps. Die Reisezeit von Dezember bis März ist ideal, weil es besonders im Süden angenehm warm ist und kaum regnet.\n\nAuf jeden Fall solltest du Hoi An besuchen, da die Altstadt mit den vielen bunten Laternen abends wunderschön ist. Außerdem empfehle ich dir Ho-Chi-Minh-Stadt und einen Ausflug ins Mekong-Delta, damit du sowohl das moderne Stadtleben als auch die Natur erleben kannst.\n\nBeim Essen musst du unbedingt Pho und Banh Mi probieren – das Straßenessen ist frisch, lecker und günstig. Im Verkehr gibt es allerdings sehr viele Motorräder, deshalb solltest du beim Überqueren der Straße immer ruhig und langsam gehen. Wenn du Lust hast, können wir vor deinem Flug gern einen Kaffee trinken oder telefonieren, dann plane ich gern ein bisschen mit dir.\n\nViel Spaß bei der Vorbereitung!\n\nLiebe Grüße\n[Dein Name]'
         }
       ]
     }

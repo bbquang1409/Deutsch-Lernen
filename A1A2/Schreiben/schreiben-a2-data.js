@@ -1,20 +1,21 @@
 /* ============================================================
    DEUTSCH-LERNEN · Schreibwerkstatt A2 — Aufgabendaten
    Goethe-Zertifikat A2: Teil 1 (6 SMS, 36 Sätze) + Teil 2 (6 E-Mails, 48 Sätze)
-   Gesamt: 12 Aufgaben · 84 Ideen-Sätze (Việt → Đức) + 12 Mustertexte
+   telc Deutsch A2 (Start Deutsch 2): Teil 1 (6 Formulare, 30 Felder) + Teil 2 (6 Mitteilungen 3 aus 4, 36 Sätze)
+   Gesamt: 24 Aufgaben · 150 geprüfte Einheiten + 18 Mustertexte
    ============================================================ */
 window.SCHREIBEN_CONFIG = {
   level: 'A2',
-  storageKey: 'dl_schreiben_a2_v1',
-  guideHeading: 'Von A1 zu A2: Sätze verbinden und flüssig schreiben',
+  storageKey: 'dl_schreiben_a2_v2',
+  guideHeading: 'Goethe A2 & telc A2 (Start Deutsch 2): Alle Prüfungsformate im Griff',
   guides: [
-    ['1 · Was ist neu auf A2?', 'Auf A1 hast du einfache Hauptsätze gebaut. Auf <strong>A2</strong> verbindest du deine Ideen mit <strong>weil, dass, wenn</strong> und <strong>deshalb</strong> und erzählst ausführlicher über Erfahrungen und Pläne.'],
+    ['1 · Goethe A2 vs. telc A2 im Vergleich', '<strong>Goethe A2</strong> hat <em>Teil 1 SMS (20–30 Wörter)</em> + <em>Teil 2 E-Mail (30–40 Wörter)</em>.<br><strong>telc A2 (Start Deutsch 2)</strong> hat <em>Teil 1 Formular (5 Angaben)</em> + <em>Teil 2 Mitteilung (ca. 40 Wörter, 3 aus 4 Punkten wählen)</em>.'],
     ['2 · Nebensätze mit weil, dass, wenn', 'Nach <strong>weil, dass, wenn</strong> steht das konjugierte Verb immer am <strong>Ende</strong>:<br><em>Ich komme später, <strong>weil</strong> der Zug Verspätung <strong>hat</strong>.</em><br><em>Ich hoffe, <strong>dass</strong> du Zeit <strong>hast</strong>.</em>'],
     ['3 · Grund und Folge mit deshalb', 'Mit <strong>deshalb</strong> folgt sofort das Verb (Inversion):<br><em>Mein Bus ist ausgefallen, <strong>deshalb komme</strong> ich 20 Minuten später.</em>'],
     ['4 · Vergangenheit sicher erzählen', 'Auf A2 nutzt du <strong>Perfekt</strong> (<em>habe gefunden, bin gefahren</em>) kombiniert mit Präteritum bei <strong>sein, haben</strong> und Modalverben (<em>war, hatte, konnte, musste</em>).'],
     ['5 · Höfliche Bitten & Vorschläge', 'Für Bitten an Kolleginnen, Nachbarn oder Firmen klingt <strong>Könnten Sie …?</strong> höflicher als <em>Können Sie …?</em>. Unter Freunden passt: <em>Wir könnten … / Wollen wir …?</em>'],
-    ['6 · Teil 1 · Kurze Nachricht / SMS (ca. 20–30 Wörter)', 'Eine schnelle Nachricht im Alltag (Verspätung, Termin, Bitte). Kurz, direkt und alle <strong>3 Leitpunkte</strong> klar beantworten – keine langen Einleitungen nötig!'],
-    ['7 · Teil 2 · E-Mail (ca. 35–50 Wörter)', 'Ausführlicher als die SMS: passende Anrede (<em>Liebe/r …</em> oder <em>Sehr geehrte(r) …</em>), alle 3–4 Punkte mit Gründen/Details, freundlicher Gruß am Ende.'],
+    ['6 · Goethe A2: SMS & E-Mail', 'In der <strong>SMS</strong> alle 3 Punkte kurz und direkt beantworten. In der <strong>E-Mail</strong> ausführlicher schreiben mit Anrede, Grund/Detail und Gruß.'],
+    ['7 · telc A2: Formular & „3 aus 4“-Regel', 'Bei <strong>telc Teil 1</strong> Daten exakt aus dem Dokument ins Formular übertragen. Bei <strong>telc Teil 2</strong> bekommst du <strong>4 Inhaltspunkte</strong> – wähle genau <strong>3 Punkte</strong> aus und bearbeite sie sicher!'],
     ['8 · Erst üben, dann im Prüfungsmodus testen', 'Übersetze in Schritt 02 zuerst die Ideen mit <strong>🔑 Wort-Hilfe</strong>. Wenn du sicher bist, aktiviere oben <strong>⏱ Prüfungsmodus</strong> und schreibe den Text frei mit Timer!']
   ],
   redemittel: {
@@ -27,13 +28,19 @@ window.SCHREIBEN_CONFIG = {
       'Anrede': ['Liebe(r) …,', 'Hallo …,', 'Sehr geehrte Frau … / Sehr geehrter Herr …,', 'Sehr geehrte Damen und Herren,'],
       'Satzbausteine A2': ['Ich freue mich sehr, dass …', 'Ich schreibe dir/Ihnen, weil …', 'Besonders gut gefällt mir, dass …', 'Wenn du Zeit hast, können wir …', 'Könnten Sie mir bitte mitteilen, …?'],
       'Schluss': ['Ich freue mich auf deine/Ihre Antwort.', 'Bis bald!', 'Liebe Grüße', 'Mit freundlichen Grüßen']
+    },
+    telc_mitteilung: {
+      'Anrede': ['Liebe(r) …,', 'Hallo …,', 'Sehr geehrte Damen und Herren,', 'Sehr geehrte Frau … / Sehr geehrter Herr …,'],
+      '3 Punkte verbinden': ['Vielen Dank für deine/Ihre Nachricht.', 'Ich schreibe dir/Ihnen, weil …', 'Außerdem möchte ich fragen, ob …', 'Wann könnten wir …?', 'Ich helfe dir sehr gern!'],
+      'Schluss': ['Bitte schreib mir bald!', 'Ich freue mich auf Ihre Antwort.', 'Viele Grüße', 'Mit freundlichen Grüßen']
     }
   },
   parts: [
     {
       id: 'sms',
-      label: 'Teil 1 · Kurze Nachricht (SMS)',
-      shortLabel: 'Teil 1 · SMS',
+      label: 'Goethe T1 · SMS / Nachricht',
+      shortLabel: 'Goethe · SMS',
+      examBadge: 'Goethe A2',
       icon: '📱',
       type: 'writing',
       examMinutes: 15,
@@ -140,8 +147,9 @@ window.SCHREIBEN_CONFIG = {
     },
     {
       id: 'email',
-      label: 'Teil 2 · E-Mail (A2)',
-      shortLabel: 'Teil 2 · E-Mail',
+      label: 'Goethe T2 · E-Mail (A2)',
+      shortLabel: 'Goethe · E-Mail',
+      examBadge: 'Goethe A2',
       icon: '✉️',
       type: 'writing',
       examMinutes: 20,
@@ -255,6 +263,222 @@ window.SCHREIBEN_CONFIG = {
             { pointTag: 'Schluss', hint: 'schnelle Antwort', keywords: ['hoffen', 'schnelle Antwort', 'Vielen Dank'], vi: 'Tôi mong nhận được phản hồi nhanh chóng. Xin cảm ơn quý vị.', answers: ['Ich hoffe auf eine schnelle Antwort. Vielen Dank!', 'Vielen Dank für Ihre schnelle Hilfe.'] }
           ],
           muster: 'Sehr geehrte Damen und Herren,\n\nvor fünf Tagen habe ich in Ihrem Online-Shop Kopfhörer bestellt (Bestellnummer 88210). Heute ist das Paket angekommen, aber die Kopfhörer funktionieren leider nicht, weil man rechts keinen Ton hört.\n\nDeshalb möchte ich die Kopfhörer umtauschen oder mein Geld zurückbekommen. Wie kann ich das Paket zurückschicken?\n\nVielen Dank für Ihre schnelle Antwort.\nMit freundlichen Grüßen\n[Ihr Name]'
+        }
+      ]
+    },
+    {
+      id: 'telc_form',
+      label: 'telc A2 · Teil 1 · Formular',
+      shortLabel: 'telc · Formular',
+      examBadge: 'telc A2',
+      icon: '📋',
+      type: 'form',
+      items: [
+        {
+          title: 'Volkshochschule · Aufbaukurs', theme: 'Bildung & Sprachkurs',
+          instruction: 'Ihr Freund Minh Tran möchte sich für einen Abendkurs an der Volkshochschule anmelden. Übertragen Sie die 5 fehlenden Informationen aus dem Brief ins Anmeldeformular.',
+          doctitle: 'Anmeldebestätigung & Kursinfo', brand: 'VHS München Süd', sub: 'Beratungsstelle Deutsch als Fremdsprache',
+          intro: 'Lieber Herr Tran,',
+          narrative: 'vielen Dank für Ihr Beratungsgespräch. Sie wohnen in der Lindwurmstraße 84, 80337 München, und möchten ab dem 06.10.2026 den Abendkurs „Deutsch A2.2 Intensiv“ besuchen. Der Unterricht findet immer dienstags und donnerstags von 18:30 bis 20:45 Uhr statt. Die Kursgebühr von 245 Euro bezahlen Sie bitte per Überweisung.',
+          extra: 'Bitte prüfen Sie Ihre Telefonnummer 0176-4829105 für eventuelle Rückfragen.',
+          ref: 'VHS-A2-409', issued: '14.09.2026',
+          fields: [
+            { key: 'Familienname', value: 'Tran' },
+            { key: 'Straße und Hausnummer', value: 'Lindwurmstraße 84' },
+            { key: 'Kursbeginn', value: '06.10.2026' },
+            { key: 'Kursgebühr', value: '245 Euro' },
+            { key: 'Zahlungsart', value: 'Überweisung' }
+          ]
+        },
+        {
+          title: 'Hotelbuchung in Wien', theme: 'Reisen & Urlaub',
+          instruction: 'Ihre Bekannte Sofia Novak fährt geschäftlich nach Wien und bittet Sie, die Daten aus der Bestätigung in das Gästeformular einzutragen.',
+          doctitle: 'Reservierungsbestätigung', brand: 'Hotel Donau-Blick Wien', sub: 'Rezeption & Reservierung',
+          intro: 'Sehr geehrte Frau Novak,',
+          narrative: 'wir bestätigen gern Ihre Buchung für ein Einzelzimmer mit Frühstück vom 12.11.2026 bis zum 15.11.2026 (3 Nächte). Ihre Ankunft ist gegen 19:00 Uhr geplant. Da Sie mit dem Auto anreisen, haben wir einen Parkplatz in der Tiefgarage für Sie reserviert. Ihr Zimmer befindet sich wie gewünscht in einer ruhigen Etage.',
+          extra: 'Ihre E-Mail-Adresse für die Rechnung lautet sofia.novak@mail.at.',
+          ref: 'WIE-7721', issued: '02.11.2026',
+          fields: [
+            { key: 'Vor- und Nachname', value: 'Sofia Novak' },
+            { key: 'Zimmertyp', value: 'Einzelzimmer' },
+            { key: 'Anreisedatum', value: '12.11.2026' },
+            { key: 'Abreisedatum', value: '15.11.2026' },
+            { key: 'Verpflegung', value: 'Frühstück' }
+          ]
+        },
+        {
+          title: 'Stadtbibliothek · Leseausweis', theme: 'Alltag & Freizeit',
+          instruction: 'Ihr Nachbar Daniel Weber möchte einen Leseausweis beantragen. Lesen Sie seine Notiz und füllen Sie die 5 Felder des Antrags aus.',
+          doctitle: 'Persönliche Notiz für die Anmeldung', brand: 'Stadtbibliothek Leipzig', sub: 'Kundenservice & Ausleihe',
+          intro: 'Daten für meinen Bibliotheksausweis:',
+          narrative: 'Ich heiße Daniel Weber und bin am 23.04.1996 in Dresden geboren. Seit letztem Monat wohne ich in 04109 Leipzig, Gottschedstraße 19. Ich studiere Informatik, deshalb bekomme ich den ermäßigten Jahresbeitrag von 12 Euro. Wenn Bücher abholbereit sind, möchte ich bitte eine Benachrichtigung per E-Mail an d.weber@uni-leipzig.de erhalten.',
+          extra: 'Meinen Studentenausweis bringe ich bei der Abholung mit.',
+          ref: 'BIB-903', issued: '05.05.2026',
+          fields: [
+            { key: 'Geburtsdatum', value: '23.04.1996' },
+            { key: 'Geburtsort', value: 'Dresden' },
+            { key: 'Postleitzahl', value: '04109' },
+            { key: 'Jahresbeitrag', value: '12 Euro' },
+            { key: 'E-Mail', value: 'd.weber@uni-leipzig.de' }
+          ]
+        },
+        {
+          title: 'Arztpraxis · Patientenbogen', theme: 'Gesundheit',
+          instruction: 'Frau Lan Pham hat einen ersten Termin bei einer neuen Hausärztin. Übertragen Sie die 5 fehlenden Daten in den Aufnahmebogen.',
+          doctitle: 'Termin- und Versichertenkarte', brand: 'Hausarztpraxis Dr. Sommer', sub: 'Patientenaufnahme',
+          intro: 'Angaben der Patientin:',
+          narrative: 'Patientin Lan Pham (geb. 18.08.1999) ist bei der Techniker Krankenkasse (TK) versichert. Sie kommt am 22.07.2026 um 09:15 Uhr zur Vorsorgeuntersuchung. Als Notfallkontakt gibt sie ihren Bruder Nam Pham unter der Nummer 0151-7730412 an. Allergien gegen Medikamente sind keine bekannt.',
+          extra: 'Bitte bringen Sie Ihren Impfpass zum Termin mit.',
+          ref: 'PAT-2026-88', issued: '15.07.2026',
+          fields: [
+            { key: 'Krankenkasse', value: 'Techniker Krankenkasse' },
+            { key: 'Geburtsdatum', value: '18.08.1999' },
+            { key: 'Termin (Datum)', value: '22.07.2026' },
+            { key: 'Uhrzeit', value: '09:15 Uhr' },
+            { key: 'Notfall-Telefon', value: '0151-7730412' }
+          ]
+        },
+        {
+          title: 'Reisebüro · Zug- und Städtereise', theme: 'Reisen & Verkehr',
+          instruction: 'Herr Lukas Bauer bucht über ein Reisebüro ein Wochenendpaket nach Hamburg. Ergänzen Sie die 5 Angaben im Buchungsformular.',
+          doctitle: 'Reisewunsch & Buchungsnotiz', brand: 'Reisebüro Fernweh', sub: 'Städtereisen Deutschland',
+          intro: 'Buchungsdetails für Herrn Bauer:',
+          narrative: 'Lukas Bauer reist zusammen mit seiner Frau (insgesamt 2 Personen) von Frankfurt am Main nach Hamburg. Die Hinfahrt mit dem ICE ist für Freitag, den 04.09.2026, geplant; die Rückfahrt findet am Sonntag, den 06.09.2026, statt. Herr Bauer wünscht zwei Sitzplätze am Fenster in der 2. Klasse und möchte zusätzlich eine Hafenrundfahrt buchen.',
+          extra: 'Die Reiseunterlagen werden per Post zugeschickt.',
+          ref: 'RB-HH-554', issued: '10.08.2026',
+          fields: [
+            { key: 'Reiseziel', value: 'Hamburg' },
+            { key: 'Anzahl Personen', value: '2' },
+            { key: 'Hinfahrt', value: '04.09.2026' },
+            { key: 'Wagenklasse', value: '2. Klasse' },
+            { key: 'Sitzplatzwunsch', value: 'Fenster' }
+          ]
+        },
+        {
+          title: 'Sportverein · Kursanmeldung', theme: 'Sport & Freizeit',
+          instruction: 'Ihre Freundin Hannah Richter möchte Mitglied in einem Sportverein werden. Übertragen Sie die 5 Daten in das Beitrittsformular.',
+          doctitle: 'Infoblatt zur Mitgliedschaft', brand: 'Sportverein Aktiv Köln e.V.', sub: 'Mitgliederverwaltung',
+          intro: 'Willkommen im Verein, Frau Richter!',
+          narrative: 'Sie haben sich für die Sportart „Schwimmen für Erwachsene“ entschieden. Der Kurs beginnt am 01.03.2026 und läuft jeden Mittwoch um 19:00 Uhr im Hallenbad Ehrenfeld. Der monatliche Mitgliedsbeitrag beträgt 28 Euro und wird jeweils am 1. des Monats per Lastschrift abgebucht.',
+          extra: 'Bei Fragen erreichen Sie uns unter info@aktiv-koeln.de.',
+          ref: 'SVK-310', issued: '19.02.2026',
+          fields: [
+            { key: 'Sportart / Kurs', value: 'Schwimmen für Erwachsene' },
+            { key: 'Startdatum', value: '01.03.2026' },
+            { key: 'Trainingstag', value: 'Mittwoch' },
+            { key: 'Monatsbeitrag', value: '28 Euro' },
+            { key: 'Bezahlung', value: 'Lastschrift' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'telc_mitteilung',
+      label: 'telc A2 · Teil 2 · Mitteilung (3 aus 4)',
+      shortLabel: 'telc · Mitteilung',
+      examBadge: 'telc A2',
+      icon: '✍️',
+      type: 'writing',
+      examMinutes: 20,
+      minWords: 35,
+      wordTarget: 'ca. 40 Wörter',
+      pointsHeader: 'telc-Format — 4 Leitpunkte zur Auswahl (wähle in der Prüfung 3 Punkte; hier übst du 3 passende Punkte):',
+      items: [
+        {
+          title: 'Auf Wohnung & Pflanzen aufpassen', theme: 'Urlaub & Hilfe', register: 'informell (du)',
+          scenario: 'Deine Freundin Camilla fährt bald in den Urlaub und hat dich gebeten, auf ihre Wohnung aufzupassen. Schreibe ihr eine Mitteilung und wähle 3 von 4 Punkten aus.',
+          points: ['Urlaubszeit (wann und wie lange?)', 'Pflanzen und Briefkasten', 'Schlüsselübergabe', 'Haustiere (optional – 4. Punkt)'],
+          analysis: ['telc A2 Regel: Wähle genau 3 der 4 Leitpunkte (hier: Urlaubszeit, Pflanzen/Briefkasten, Schlüssel).', 'Schreibe zu jedem gewählten Punkt 1–2 klare A2-Sätze mit Anrede und Gruß.'],
+          anrede: 'Liebe Camilla,', gruss: 'Liebe Grüße',
+          sentences: [
+            { pointTag: 'Einstieg', hint: 'gerne helfen', keywords: ['Vielen Dank', 'Nachricht', 'gern aufpassen', 'Wohnung'], vi: 'Cảm ơn tin nhắn của bạn! Mình rất sẵn lòng trông nhà giúp bạn.', answers: ['Vielen Dank für deine Nachricht! Ich passe sehr gern auf deine Wohnung auf.', 'Danke für deine Nachricht, ich helfe dir sehr gern!'] },
+            { pointTag: 'Punkt 1 · Urlaubszeit', hint: 'von … bis …', keywords: ['wann', 'genau', 'Urlaub fahren', 'wie lange'], vi: 'Bạn đi nghỉ chính xác từ ngày nào đến ngày nào và đi bao lâu?', answers: ['Wann genau fährst du in den Urlaub und wie lange bleibst du weg?', 'Von wann bis wann bist du im Urlaub?'] },
+            { pointTag: 'Punkt 2 · Pflanzen', hint: 'jeden Tag + und', keywords: ['Blumen gießen', 'Briefkasten leeren'], vi: 'Mình có thể tưới hoa hai ngày một lần và lấy thư trong hòm thư giúp bạn.', answers: ['Ich kann alle zwei Tage deine Blumen gießen und den Briefkasten leeren.', 'Ich gieße gern deine Pflanzen und leere den Briefkasten.'] },
+            { pointTag: 'Punkt 2 · Frage', hint: 'ob + Verb am Ende', keywords: ['sagen', 'ob', 'Pflanzen', 'viel Wasser brauchen'], vi: 'Hãy nói cho mình biết xem cây của bạn có cần nhiều nước không nhé.', answers: ['Sag mir bitte, ob deine Pflanzen viel Wasser brauchen.', 'Kannst du mir sagen, ob die Pflanzen viel Wasser brauchen?'] },
+            { pointTag: 'Punkt 3 · Schlüssel', hint: 'Wann können wir …?', keywords: ['wann', 'sich treffen', 'Schlüssel', 'geben'], vi: 'Khi nào chúng ta có thể gặp nhau để bạn đưa chìa khóa cho mình?', answers: ['Wann können wir uns treffen, damit du mir den Schlüssel gibst?', 'Wann treffen wir uns wegen des Schlüssels?'] },
+            { pointTag: 'Schluss', hint: 'Schönen Urlaub!', keywords: ['schreib mir', 'schöner Urlaub'], vi: 'Nhắn sớm cho mình và chúc bạn một kỳ nghỉ thật vui nhé!', answers: ['Schreib mir bitte bald und ich wünsche dir einen schönen Urlaub!', 'Melde dich bald! Schönen Urlaub!'] }
+          ],
+          muster: 'Liebe Camilla,\n\nvielen Dank für deine Nachricht! Ich passe sehr gern auf deine Wohnung auf. Wann genau fährst du in den Urlaub und wie lange bleibst du weg?\n\nIch gieße gern deine Pflanzen und leere den Briefkasten. Wann können wir uns wegen des Schlüssels treffen?\n\nLiebe Grüße\n[Dein Name]'
+        },
+        {
+          title: 'Wochenendausflug in die Berge', theme: 'Freizeit & Reisen', register: 'informell (du)',
+          scenario: 'Du möchtest am Wochenende einen Ausflug in die Berge machen und deinen Freund Jonas einladen. Wähle 3 von 4 Punkten aus und schreibe eine E-Mail.',
+          points: ['Wohin und wann?', 'Verkehrsmittel (Zug oder Auto)', 'Essen und Kleidung mitbringen', 'Wetterbericht (optional – 4. Punkt)'],
+          analysis: ['Wähle die 3 einfachsten Punkte (Wohin/Wann, Verkehrsmittel, Mitbringen).', 'Nutze „weil“ oder „wenn“ mindestens einmal sicher.'],
+          anrede: 'Lieber Jonas,', gruss: 'Viele Grüße',
+          sentences: [
+            { pointTag: 'Punkt 1 · Idee', hint: 'am Samstag + Ausflug machen', keywords: ['Samstag', 'Ausflug', 'Berge', 'machen wollen'], vi: 'Thứ Bảy này mình muốn đi dã ngoại lên núi và muốn rủ bạn đi cùng.', answers: ['Am Samstag möchte ich einen Ausflug in die Berge machen und dich einladen.', 'Wollen wir am Samstag einen Ausflug in die Berge machen?'] },
+            { pointTag: 'Punkt 1 · Zeit', hint: 'um 8 Uhr losfahren', keywords: ['früh', '8 Uhr', 'losfahren'], vi: 'Chúng ta có thể xuất phát sớm vào lúc 8 giờ sáng.', answers: ['Wir können früh um 8 Uhr losfahren.', 'Ich möchte gern um 8 Uhr morgens losfahren.'] },
+            { pointTag: 'Punkt 2 · Verkehrsmittel', hint: 'weil + günstiger/bequemer', keywords: ['mit dem Zug fahren', 'weil', 'bequem sein'], vi: 'Chúng ta nên đi bằng tàu hỏa vì như vậy vừa tiện vừa không bị tắc đường.', answers: ['Wir sollten mit dem Zug fahren, weil das sehr bequem ist.', 'Ich möchte mit dem Zug fahren, weil es keinen Stau gibt.'] },
+            { pointTag: 'Punkt 3 · Essen', hint: 'mitbringen', keywords: ['Brote', 'Obst', 'mitbringen', 'Getränke'], vi: 'Mình sẽ mang theo bánh mì và trái cây, bạn có thể mang nước uống nhé?', answers: ['Ich bringe Brote und Obst mit. Kannst du bitte Getränke mitbringen?', 'Ich mache Brote und du kannst Getränke mitbringen.'] },
+            { pointTag: 'Punkt 3 · Kleidung', hint: 'feste Schuhe + Jacke', keywords: ['vergessen', 'feste Schuhe', 'warme Jacke'], vi: 'Đừng quên mang giày đi bộ chắc chắn và một chiếc áo khoác ấm nhé.', answers: ['Vergiss bitte nicht feste Schuhe und eine warme Jacke!', 'Zieh bitte feste Schuhe und eine warme Jacke an.'] },
+            { pointTag: 'Schluss', hint: 'Hast du Lust?', keywords: ['Lust haben', 'kurz antworten'], vi: 'Bạn có hứng thú không? Nhắn sớm lại cho mình biết nhé!', answers: ['Hast du Lust? Schreib mir bitte kurz!', 'Ich hoffe, du hast Zeit und Lust. Antworte mir bald!'] }
+          ],
+          muster: 'Lieber Jonas,\n\nam Samstag möchte ich einen Ausflug in die Berge machen. Hast du Lust mitzukommen? Wir können um 8 Uhr mit dem Zug fahren, weil das sehr bequem ist.\n\nIch bringe Brote und Obst mit. Kannst du Getränke mitnehmen? Vergiss bitte feste Schuhe nicht!\n\nViele Grüße\n[Dein Name]'
+        },
+        {
+          title: 'Sprachschule · Infos zum Kurs', theme: 'Lernen & Kurs', register: 'formell (Sie)',
+          scenario: 'Sie möchten bald einen Deutschkurs B1 besuchen. Schreiben Sie eine kurze E-Mail an die Sprachschule „Sprachwelt“ und wählen Sie 3 von 4 Punkten aus.',
+          points: ['Kurstermine und Uhrzeit', 'Preis und Lehrbuch', 'Anmeldung (online oder im Büro)', 'Prüfungstermin (optional – 4. Punkt)'],
+          analysis: ['Formelle E-Mail an eine Sprachschule → „Sehr geehrte Damen und Herren,“ und „Sie“.', '3 Punkte klar als höfliche Fragen formulieren (Könnten Sie …?).'],
+          anrede: 'Sehr geehrte Damen und Herren,', gruss: 'Mit freundlichen Grüßen',
+          sentences: [
+            { pointTag: 'Einstieg', hint: 'sich interessieren für', keywords: ['interessieren', 'Deutschkurs B1', 'nächster Monat'], vi: 'Tôi quan tâm đến một khóa học tiếng Đức B1 vào tháng tới tại trường của quý vị.', answers: ['Ich interessiere mich für einen Deutschkurs B1 im nächsten Monat an Ihrer Schule.', 'Ich möchte im nächsten Monat einen B1-Kurs bei Ihnen machen.'] },
+            { pointTag: 'Punkt 1 · Termine', hint: 'wann + Uhrzeit', keywords: ['wann', 'Kurs beginnen', 'Uhrzeit', 'stattfinden'], vi: 'Quý vị có thể cho tôi biết khi nào khóa học bắt đầu và học vào mấy giờ không?', answers: ['Könnten Sie mir bitte sagen, wann der Kurs beginnt und um wie viel Uhr er stattfindet?', 'Wann beginnt der nächste Kurs und wann findet der Unterricht statt?'] },
+            { pointTag: 'Punkt 1 · Wunsch', hint: 'weil + arbeiten', keywords: ['Abendkurs suchen', 'weil', 'tagsüber arbeiten'], vi: 'Tôi tìm lớp buổi tối vì ban ngày tôi phải đi làm.', answers: ['Ich suche einen Abendkurs, weil ich tagsüber arbeite.', 'Da ich tagsüber arbeite, möchte ich gern abends lernen.'] },
+            { pointTag: 'Punkt 2 · Kosten', hint: 'wie viel + Lehrbuch', keywords: ['wie viel', 'Kurs kosten', 'Lehrbuch', 'inklusive'], vi: 'Khóa học có học phí bao nhiêu và đã bao gồm giáo trình chưa?', answers: ['Wie viel kostet der Kurs und ist das Lehrbuch im Preis inklusive?', 'Was kostet der Kurs? Muss ich das Buch extra kaufen?'] },
+            { pointTag: 'Punkt 3 · Anmeldung', hint: 'ob + online', keywords: ['fragen', 'ob', 'online anmelden können'], vi: 'Tôi muốn hỏi liệu tôi có thể đăng ký trực tuyến được không.', answers: ['Außerdem möchte ich fragen, ob ich mich online anmelden kann.', 'Kann ich mich online oder nur im Büro anmelden?'] },
+            { pointTag: 'Schluss', hint: 'Vielen Dank im Voraus', keywords: ['Vielen Dank', 'im Voraus', 'Antwort'], vi: 'Xin cảm ơn quý vị trước và tôi mong nhận được phản hồi.', answers: ['Vielen Dank im Voraus für Ihre Antwort!', 'Vielen Dank für Ihre Hilfe. Ich freue mich auf Ihre Antwort.'] }
+          ],
+          muster: 'Sehr geehrte Damen und Herren,\n\nich interessiere mich für einen Deutschkurs B1 im nächsten Monat. Ich suche einen Abendkurs, weil ich tagsüber arbeite. Könnten Sie mir sagen, wann der Kurs beginnt?\n\nWie viel kostet der Kurs inklusive Lehrbuch und kann ich mich online anmelden?\n\nVielen Dank im Voraus.\nMit freundlichen Grüßen\n[Ihr Name]'
+        },
+        {
+          title: 'Wohnung besichtigen', theme: 'Wohnen', register: 'formell (Sie)',
+          scenario: 'Sie haben eine Anzeige für eine schöne 2-Zimmer-Wohnung gelesen und schreiben dem Vermieter Herrn Krause. Wählen Sie 3 von 4 Punkten aus.',
+          points: ['Kurze Vorstellung (Beruf / Personen)', 'Besichtigungstermin vorschlagen', 'Frage zu Nebenkosten oder Kaution', 'Haustiere (optional – 4. Punkt)'],
+          analysis: ['Sie-Form an den Vermieter („Sehr geehrter Herr Krause,“).', 'Klar und vertrauenswürdig schreiben: Wer sind Sie? Wann können Sie kommen? Eine konkrete Frage stellen.'],
+          anrede: 'Sehr geehrter Herr Krause,', gruss: 'Mit freundlichen Grüßen',
+          sentences: [
+            { pointTag: 'Einstieg', hint: 'Anzeige gelesen', keywords: ['Anzeige', '2-Zimmer-Wohnung', 'lesen', 'sehr gefallen'], vi: 'Tôi vừa đọc tin đăng về căn hộ 2 phòng của ông và tôi rất thích nó.', answers: ['Ich habe Ihre Anzeige für die 2-Zimmer-Wohnung gelesen und sie gefällt mir sehr gut.', 'Ich interessiere mich sehr für Ihre 2-Zimmer-Wohnung.'] },
+            { pointTag: 'Punkt 1 · Vorstellung', hint: 'ich bin … und arbeite als …', keywords: ['26 Jahre alt', 'arbeiten als', 'allein einziehen'], vi: 'Tôi 26 tuổi, làm việc toàn thời gian và sẽ chuyển vào ở một mình.', answers: ['Ich bin 26 Jahre alt, arbeite Vollzeit und möchte allein einziehen.', 'Ich bin 26 Jahre alt, bin berufstätig und wohne allein.'] },
+            { pointTag: 'Punkt 2 · Termin', hint: 'Wann kann ich … besichtigen?', keywords: ['gern', 'Wohnung besichtigen', 'Donnerstag', 'ab 17 Uhr'], vi: 'Tôi rất muốn đến xem nhà. Thứ Năm từ 17 giờ trở đi tôi có thời gian.', answers: ['Ich möchte die Wohnung gern besichtigen. Am Donnerstag habe ich ab 17 Uhr Zeit.', 'Wann könnte ich die Wohnung besichtigen? Am Donnerstag ab 17 Uhr passt es mir gut.'] },
+            { pointTag: 'Punkt 2 · Frage', hint: 'Passt Ihnen …?', keywords: ['passen', 'Termin', 'oder', 'anderer Tag'], vi: 'Thời gian đó có phù hợp với ông không, hay ngày khác tiện hơn?', answers: ['Passt Ihnen dieser Termin oder ist ein anderer Tag besser?', 'Haben Sie am Donnerstag Zeit?'] },
+            { pointTag: 'Punkt 3 · Nebenkosten', hint: 'Wie hoch sind …?', keywords: ['wie hoch', 'Nebenkosten', 'Heizung'], vi: 'Ông có thể cho tôi biết chi phí phụ khoảng bao nhiêu mỗi tháng không?', answers: ['Könnten Sie mir bitte sagen, wie hoch die Nebenkosten im Monat sind?', 'Wie hoch sind die monatlichen Nebenkosten?'] },
+            { pointTag: 'Schluss', hint: 'Ich freue mich …', keywords: ['freuen', 'Antwort', 'Telefonnummer'], vi: 'Tôi rất mong nhận được phản hồi từ ông. Số điện thoại của tôi là 0176-554120.', answers: ['Ich freue mich auf Ihre Antwort. Meine Telefonnummer ist 0176-554120.', 'Vielen Dank für Ihre Antwort!'] }
+          ],
+          muster: 'Sehr geehrter Herr Krause,\n\nich habe Ihre Anzeige für die 2-Zimmer-Wohnung gelesen und interessiere mich sehr dafür. Ich bin 26 Jahre alt, arbeite Vollzeit und möchte allein einziehen.\n\nWann könnte ich die Wohnung besichtigen? Am Donnerstag ab 17 Uhr habe ich Zeit. Außerdem möchte ich fragen, wie hoch die Nebenkosten sind.\n\nIch freue mich auf Ihre Antwort.\nMit freundlichen Grüßen\n[Ihr Name]'
+        },
+        {
+          title: 'Paket bei der Nachbarin abholen', theme: 'Nachbarschaft & Alltag', register: 'informell (du)',
+          scenario: 'Du bist morgen den ganzen Tag nicht zu Hause, aber du erwartest ein wichtiges Paket. Schreibe deiner netten Nachbarin Lisa eine Nachricht (wähle 3 von 4 Punkten).',
+          points: ['Warum du nicht zu Hause bist', 'Bitte, das Paket anzunehmen', 'Wann du das Paket abholst', 'Dankeschön / kleine Aufmerksamkeit (optional)'],
+          analysis: ['Freundlicher Ton unter Nachbarn (du).', 'Grund mit „weil“ + höfliche Bitte mit „Könntest du …?“ + Abholzeit nennen.'],
+          anrede: 'Liebe Lisa,', gruss: 'Liebe Grüße',
+          sentences: [
+            { pointTag: 'Einstieg', hint: 'kleine Bitte haben', keywords: ['wie geht es', 'kleine Bitte haben'], vi: 'Chào Lisa, bạn khỏe không? Mình có một việc nhỏ muốn nhờ bạn.', answers: ['Hallo Lisa, wie geht es dir? Ich habe eine kleine Bitte an dich.', 'Wie geht es dir? Ich möchte dich um einen kleinen Gefallen bitten.'] },
+            { pointTag: 'Punkt 1 · Grund', hint: 'weil + den ganzen Tag arbeiten', keywords: ['morgen', 'nicht zu Hause sein', 'weil', 'ganzer Tag', 'arbeiten müssen'], vi: 'Ngày mai mình không có ở nhà vì mình phải làm việc cả ngày.', answers: ['Morgen bin ich leider nicht zu Hause, weil ich den ganzen Tag arbeiten muss.', 'Ich bin morgen nicht da, weil ich bis abends arbeite.'] },
+            { pointTag: 'Punkt 2 · Bitte', hint: 'Könntest du … annehmen?', keywords: ['wichtiges Paket', 'kommen', 'annehmen können'], vi: 'Ngày mai có một kiện hàng quan trọng giao tới. Bạn có thể nhận giúp mình không?', answers: ['Morgen kommt ein wichtiges Paket. Könntest du es bitte für mich annehmen?', 'Kannst du bitte morgen mein Paket annehmen?'] },
+            { pointTag: 'Punkt 3 · Abholen', hint: 'um 19 Uhr abholen', keywords: ['gegen 19 Uhr', 'klingeln', 'Paket abholen'], vi: 'Khoảng 19 giờ tối mình sẽ qua bấm chuông lấy gói hàng nhé.', answers: ['Ich klingele dann gegen 19 Uhr bei dir und hole das Paket ab.', 'Am Abend um 19 Uhr hole ich das Paket gern ab.'] },
+            { pointTag: 'Punkt 3 · Alternative', hint: 'wenn es zu spät ist', keywords: ['wenn', 'zu spät sein', 'auch übermorgen'], vi: 'Nếu 19 giờ hơi muộn thì mình có thể qua lấy vào hôm sau cũng được.', answers: ['Wenn 19 Uhr zu spät ist, kann ich es auch am nächsten Tag abholen.', 'Sag mir bitte, ob 19 Uhr dir passt.'] },
+            { pointTag: 'Schluss', hint: 'Vielen Dank!', keywords: ['Vielen Dank', 'Hilfe', 'Schokolade'], vi: 'Cảm ơn bạn rất nhiều vì đã giúp đỡ nhé!', answers: ['Vielen Dank schon mal für deine Hilfe!', 'Danke dir sehr für deine Hilfe!'] }
+          ],
+          muster: 'Liebe Lisa,\n\nich habe eine kleine Bitte an dich. Morgen bin ich nicht zu Hause, weil ich den ganzen Tag arbeiten muss, aber es kommt ein wichtiges Paket. Könntest du es bitte für mich annehmen?\n\nIch hole das Paket abends gegen 19 Uhr ab, wenn dir das passt.\n\nVielen Dank für deine Hilfe!\nLiebe Grüße\n[Dein Name]'
+        },
+        {
+          title: 'Einladung zur Abschiedsparty eines Kollegen', theme: 'Arbeit & Feiern', register: 'informell (du)',
+          scenario: 'Dein Kollege Marco wechselt die Firma und lädt das Team am Freitag zu seiner Abschiedsparty ein. Schreibe Marco eine Antwort (wähle 3 von 4 Punkten).',
+          points: ['Bedanken und zusagen', 'Was du zum Essen oder Trinken mitbringst', 'Frage nach dem Geschenk oder der Uhrzeit', 'Schade finden, dass er geht (optional)'],
+          analysis: ['Kollegen sprechen sich oft mit „du“ an („Lieber Marco,“).', 'Dank + Zusage + Mitbringsel + Frage klar formulieren.'],
+          anrede: 'Lieber Marco,', gruss: 'Viele Grüße',
+          sentences: [
+            { pointTag: 'Punkt 1 · Dank', hint: 'dass-Satz', keywords: ['Vielen Dank', 'Einladung', 'Abschiedsparty', 'schade', 'dass'], vi: 'Cảm ơn bạn vì lời mời tiệc chia tay! Mình rất tiếc vì bạn sắp chuyển công ty.', answers: ['Vielen Dank für die Einladung zu deiner Abschiedsparty! Ich finde es sehr schade, dass du gehst.', 'Danke für deine Einladung! Es ist wirklich schade, dass du unsere Firma verlässt.'] },
+            { pointTag: 'Punkt 1 · Zusage', hint: 'Freitag + gern kommen', keywords: ['natürlich', 'Freitag', 'sehr gern kommen'], vi: 'Tất nhiên là thứ Sáu này mình sẽ rất vui lòng đến dự.', answers: ['Natürlich komme ich am Freitag sehr gern zu deiner Party.', 'Ich komme am Freitag natürlich sehr gern!'] },
+            { pointTag: 'Punkt 2 · Mitbringen', hint: 'Kuchen backen / mitbringen', keywords: ['Apfelkuchen', 'backen', 'mitbringen'], vi: 'Mình có thể nướng một chiếc bánh táo và mang đến bữa tiệc.', answers: ['Ich kann einen Apfelkuchen backen und zur Party mitbringen.', 'Ich bringe gern einen selbstgemachten Kuchen mit.'] },
+            { pointTag: 'Punkt 2 · Frage', hint: 'oder brauchst du …?', keywords: ['oder', 'lieber', 'Getränke brauchen'], vi: 'Hay là bạn cần đồ uống hơn?', answers: ['Oder brauchst du lieber Getränke?', 'Soll ich lieber Getränke mitbringen?'] },
+            { pointTag: 'Punkt 3 · Uhrzeit', hint: 'Wann beginnt …?', keywords: ['um wie viel Uhr', 'Party beginnen', 'Adresse'], vi: 'Bữa tiệc bắt đầu lúc mấy giờ và tổ chức ở đâu vậy bạn?', answers: ['Um wie viel Uhr beginnt die Party und wo feiern wir?', 'Wann fängt die Feier genau an?'] },
+            { pointTag: 'Schluss', hint: 'Bis Freitag!', keywords: ['sich freuen', 'bis Freitag'], vi: 'Mình rất mong được gặp mọi người. Hẹn gặp lại thứ Sáu nhé!', answers: ['Ich freue mich schon sehr. Bis Freitag!', 'Bis Freitag im Büro und auf der Party!'] }
+          ],
+          muster: 'Lieber Marco,\n\nvielen Dank für die Einladung zu deiner Abschiedsparty! Ich finde es sehr schade, dass du gehst, aber ich komme am Freitag natürlich sehr gern.\n\nIch backe einen Apfelkuchen und bringe ihn mit. Um wie viel Uhr beginnt die Feier genau?\n\nBis Freitag!\nViele Grüße\n[Dein Name]'
         }
       ]
     }

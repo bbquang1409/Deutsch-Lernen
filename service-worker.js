@@ -1,5 +1,5 @@
 // Bump this number whenever you change the list below or want to force a reset.
-const CACHE = 'deutsch-lernen-v5';
+const CACHE = 'deutsch-lernen-v6';
 const ASSETS = [
   './',
   './index.html',

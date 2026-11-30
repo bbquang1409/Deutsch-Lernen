@@ -420,14 +420,27 @@
     });
   }
 
+  function examBadgeHtml(part, x) {
+    const label = (x && x.examBadge) || (part && part.examBadge) || '';
+    if (!label) return '';
+    const low = label.toLowerCase();
+    const cls = (low.includes('telc') && (low.includes('goethe') || low.includes('ösd')))
+      ? 'eb-both'
+      : low.includes('telc') ? 'eb-telc' : 'eb-goethe';
+    return '<span class="exam-badge ' + cls + '">' + esc(label) + '</span>';
+  }
+
   /* ============================================================
-     RENDER FORMULAR (A1 TEIL 1)
+     RENDER FORMULAR (A1 / telc A2 TEIL 1)
      ============================================================ */
   function renderForm(part) {
     const x = currentItem();
     const r = currentRec();
     $('main').innerHTML =
-      '<div class="kicker">' + esc(part.label) + '</div>' +
+      '<div class="kicker-row">' +
+        '<div class="kicker">' + esc(part.label) + '</div>' +
+        examBadgeHtml(part, x) +
+      '</div>' +
       '<h2>' + esc(x.title) + '</h2>' +
       '<p class="sub">' + esc(x.theme) + ' · ' + x.fields.length + ' Informationen im Dokument finden und genau übertragen</p>' +
       '<div class="prompt"><strong>AUFGABE</strong><p>' + esc(x.instruction) + '</p></div>' +
@@ -539,14 +552,26 @@
         '</div>' +
       '</div>' +
 
-      '<div class="kicker">' + esc(part.label) + ' · ' + esc(x.register) + '</div>' +
+      '<div class="kicker-row">' +
+        '<div class="kicker">' + esc(part.label) + ' · ' + esc(x.register) + '</div>' +
+        examBadgeHtml(part, x) +
+      '</div>' +
       '<h2>' + esc(x.title) + '</h2>' +
       '<p class="sub">' + esc(x.theme) + ' · Niveau ' + esc(LEVEL) + ' · Richtwert: ' + esc(x.wordTarget || part.wordTarget || 'ca. 40–80 Wörter') + '</p>' +
 
       '<div class="prompt">' +
         '<strong>PRÜFUNGSAUFGABE · SITUATION</strong>' +
         '<p>' + esc(x.scenario) + '</p>' +
-        '<p style="margin-top:10px"><strong>Bearbeite alle Inhaltspunkte:</strong></p>' +
+        (x.inputEmail
+          ? '<div class="inbox-mail">' +
+              '<div class="inbox-head">' +
+                '<div><strong>Von:</strong> ' + esc(x.inputEmail.from) + '</div>' +
+                '<div><strong>Betreff:</strong> ' + esc(x.inputEmail.subject) + '</div>' +
+              '</div>' +
+              '<div class="inbox-body">' + esc(x.inputEmail.body) + '</div>' +
+            '</div>'
+          : '') +
+        '<p style="margin-top:10px"><strong>' + esc(x.pointsHeader || part.pointsHeader || 'Bearbeite alle Inhaltspunkte:') + '</strong></p>' +
         '<ol class="exam-points">' + x.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>' +
         '<p class="mini">Richtwert: ' + esc(x.wordTarget || part.wordTarget || '') + '. ' + (isForum ? 'Kein Brief-Anfang nötig – starte direkt mit deiner Meinung.' : 'Vergiss Anrede und Gruß nicht.') + '</p>' +
       '</div>' +
