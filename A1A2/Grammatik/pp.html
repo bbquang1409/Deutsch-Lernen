@@ -336,7 +336,8 @@ function parse(t){
   return {plain,html,toks};
 }
 SC.forEach(s=>{
-  [s.lines,s.lines2].forEach(arr=>arr&&arr.forEach(l=>{l.p=parse(l.t)}));
+  s.lines.forEach((l,idx)=>{l.p=parse(l.t);l.aid=s.n+":"+idx});
+  if(s.lines2)s.lines2.forEach((l,idx)=>{l.p=parse(l.t);l.aid=s.n+"b:"+idx});
 });
 
 /* ---------- Zustand ---------- */
@@ -357,7 +358,64 @@ const $stage=$("#stage"),$pic=$("#pic"),$bub=$("#bubble"),$tail=$("#bubble .tail
   }
 })();
 
-/* ---------- Stimmen ---------- */
+/* ---------- Neural MP3 Audio + exakte Wort-Timestamps ---------- */
+const PP_AUDIO={"1:0":{"f":"audio/pp/s1_01_lukas.mp3","d":5.42,"t":[1.603,4.117]},"1:1":{"f":"audio/pp/s1_02_mia.mp3","d":4.54,"t":[0.104,3.016]},"1:2":{"f":"audio/pp/s1_03_lukas.mp3","d":4.32,"t":[0.104,2.962]},"1:3":{"f":"audio/pp/s1_04_mia.mp3","d":6.26,"t":[0.104]},"1:4":{"f":"audio/pp/s1_05_lukas.mp3","d":4.58,"t":[2.296]},"1b:0":{"f":"audio/pp/s1b_01_mia.mp3","d":5.42,"t":[1.644,4.212]},"1b:1":{"f":"audio/pp/s1b_02_lukas.mp3","d":4.46,"t":[0.104,2.894]},"1b:2":{"f":"audio/pp/s1b_03_mia.mp3","d":4.46,"t":[0.104,3.261]},"1b:3":{"f":"audio/pp/s1b_04_lukas.mp3","d":5.71,"t":[0.104]},"1b:4":{"f":"audio/pp/s1b_05_mia.mp3","d":4.75,"t":[2.337]},"2:0":{"f":"audio/pp/s2_01_tim.mp3","d":3.96,"t":[1.902]},"2:1":{"f":"audio/pp/s2_02_lukas.mp3","d":4.1,"t":[0.621,2.745]},"2:2":{"f":"audio/pp/s2_03_sara.mp3","d":4.08,"t":[0.104]},"2:3":{"f":"audio/pp/s2_04_tim.mp3","d":4.01,"t":[]},"2:4":{"f":"audio/pp/s2_05_mia.mp3","d":4.75,"t":[2.269]},"3:0":{"f":"audio/pp/s3_01_lukas.mp3","d":4.85,"t":[2.84]},"3:1":{"f":"audio/pp/s3_02_mia.mp3","d":9.48,"t":[]},"3:2":{"f":"audio/pp/s3_03_lukas.mp3","d":8.76,"t":[0.838,6.78]},"3:3":{"f":"audio/pp/s3_04_mia.mp3","d":9.94,"t":[3.845]},"4:0":{"f":"audio/pp/s4_01_lukas.mp3","d":6.1,"t":[]},"4:1":{"f":"audio/pp/s4_02_weber.mp3","d":5.9,"t":[3.167]},"4:2":{"f":"audio/pp/s4_03_lukas.mp3","d":8.02,"t":[]},"4:3":{"f":"audio/pp/s4_04_weber.mp3","d":8.11,"t":[]},"4:4":{"f":"audio/pp/s4_05_lukas.mp3","d":4.75,"t":[1.083]},"4:5":{"f":"audio/pp/s4_06_herr.mp3","d":7.37,"t":[2.5]},"4:6":{"f":"audio/pp/s4_07_mia.mp3","d":6.89,"t":[2.704]},"4:7":{"f":"audio/pp/s4_08_frau.mp3","d":5.81,"t":[]},"4:8":{"f":"audio/pp/s4_09_mia.mp3","d":4.99,"t":[]},"4:9":{"f":"audio/pp/s4_10_frau.mp3","d":5.4,"t":[]},"5:0":{"f":"audio/pp/s5_01_mia.mp3","d":3.96,"t":[]},"5:1":{"f":"audio/pp/s5_02_lukas.mp3","d":5.81,"t":[2.188]},"5:2":{"f":"audio/pp/s5_03_lukas.mp3","d":2.78,"t":[]},"5:3":{"f":"audio/pp/s5_04_mia.mp3","d":7.25,"t":[3.546]},"6:0":{"f":"audio/pp/s6_01_lukas.mp3","d":5.02,"t":[]},"6:1":{"f":"audio/pp/s6_02_mia.mp3","d":5.26,"t":[0.824]},"6:2":{"f":"audio/pp/s6_03_lukas.mp3","d":6.17,"t":[4.049]},"6:3":{"f":"audio/pp/s6_04_mia.mp3","d":4.87,"t":[2.16]},"6:4":{"f":"audio/pp/s6_05_lukas.mp3","d":4.34,"t":[2.323]},"6:5":{"f":"audio/pp/s6_06_mia.mp3","d":3.43,"t":[]},"6:6":{"f":"audio/pp/s6_07_lukas.mp3","d":2.38,"t":[]}};
+const AUD=new Audio();AUD.preload="auto";AUD.playsInline=true;
+const PRELOAD=new Audio();PRELOAD.preload="auto";
+let AUD_RAF=0,AUD_CLEAN=null;
+function stopAudioEl(){
+  if(AUD_RAF){cancelAnimationFrame(AUD_RAF);AUD_RAF=0}
+  if(AUD_CLEAN){const fn=AUD_CLEAN;AUD_CLEAN=null;fn()}
+  try{AUD.pause();AUD.currentTime=0}catch(e){}
+}
+function preloadLine(ln){
+  const info=ln&&PP_AUDIO[ln.aid];
+  if(info&&PRELOAD.dataset.src!==info.f){PRELOAD.dataset.src=info.f;PRELOAD.src=info.f;try{PRELOAD.load()}catch(e){}}
+}
+function playMp3(ln,my,onDone,onFail){
+  const info=ln&&PP_AUDIO[ln.aid];
+  if(!info)return false;
+  stopAudioEl();
+  const toks=ln.p.toks||[],times=info.t||[],fired=new Set();
+  let settled=false;
+  const finish=ok=>{
+    if(settled)return;settled=true;
+    if(AUD_RAF){cancelAnimationFrame(AUD_RAF);AUD_RAF=0}
+    AUD.onended=null;AUD.onerror=null;AUD.ontimeupdate=null;AUD_CLEAN=null;
+    if(ok){
+      if(my===ST.run&&ST.shown===ln)toks.forEach((tok,idx)=>{if(!fired.has(idx)){fired.add(idx);fire(tok)}});
+      onDone();
+    }else onFail();
+  };
+  const sync=()=>{
+    if(settled||my!==ST.run||ST.shown!==ln)return;
+    const t=AUD.currentTime||0;
+    toks.forEach((tok,idx)=>{
+      const sec=times[idx];
+      if(!fired.has(idx)&&sec!==undefined&&t>=Math.max(0,sec-0.06)){fired.add(idx);fire(tok)}
+    });
+  };
+  const loop=()=>{
+    if(settled||my!==ST.run)return;
+    if(!ST.paused)sync();
+    AUD_RAF=requestAnimationFrame(loop);
+  };
+  AUD_CLEAN=()=>{
+    settled=true;
+    AUD.onended=null;AUD.onerror=null;AUD.ontimeupdate=null;
+  };
+  AUD.ontimeupdate=sync;
+  AUD.onended=()=>finish(true);
+  AUD.onerror=()=>finish(false);
+  AUD.src=info.f;
+  try{AUD.currentTime=0}catch(e){}
+  AUD_RAF=requestAnimationFrame(loop);
+  const p=AUD.play();
+  if(p&&p.catch)p.catch(()=>finish(false));
+  return true;
+}
+
+/* ---------- Stimmen (Fallback) ---------- */
 let VOICES=[];
 function loadVoices(){try{VOICES=(speechSynthesis.getVoices()||[]).filter(v=>/^de/i.test(v.lang))}catch(e){VOICES=[]}}
 if("speechSynthesis" in window){loadVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",loadVoices)}
@@ -619,6 +677,7 @@ function pausePlayback(){
   ST.paused=true;
   const now=performance.now();
   ST.timers.forEach(t=>{clearTimeout(t.id);t.remaining=Math.max(0,t.remaining-(now-t.started));t.id=null});
+  try{if(ST.mode==="audio"&&!AUD.paused)AUD.pause()}catch(e){}
   try{if(ST.mode==="audio"&&"speechSynthesis" in window)speechSynthesis.pause()}catch(e){}
   $stage.setAttribute("aria-label","Gespräch pausiert. Zum Fortsetzen klicken");
 }
@@ -629,6 +688,7 @@ function resumePlayback(){
     t.started=performance.now();
     t.id=setTimeout(()=>{ST.timers=ST.timers.filter(x=>x!==t);t.fn()},t.remaining);
   });
+  try{if(ST.mode==="audio"&&AUD.src&&AUD.paused&&!AUD.ended)AUD.play().catch(()=>{})}catch(e){}
   try{if(ST.mode==="audio"&&"speechSynthesis" in window)speechSynthesis.resume()}catch(e){}
   $stage.setAttribute("aria-label","Gespräch läuft. Zum Pausieren klicken");
 }
@@ -641,13 +701,13 @@ function setButtons(){
   $("#bH").setAttribute("aria-pressed",ST.playing&&ST.mode==="audio"&&!ST.paused);
 }
 function stopAll(){
-  ST.run++;clearTimers();ST.paused=false;
+  ST.run++;clearTimers();ST.paused=false;stopAudioEl();
   try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
   hideBubble();clearBlicksNow();ST.shown=null;ST.playing=false;ST.mode=null;
   const g=$chip.querySelector(".gg");if(g)g.textContent="";
   setButtons();
 }
-function showLine(ln,est,still,onb){
+function showLine(ln,est,still,skipTokTimers){
   const sc=cur();
   fadeBlicks();
   $txt.innerHTML=ln.p.html;
@@ -657,27 +717,41 @@ function showLine(ln,est,still,onb){
   $bub.classList.add("on");
   const g=$chip.querySelector(".gg");
   if(g)g.textContent=(sc.gs>1&&ln.ge)?ln.ge+"/"+sc.gs:"";
+  if(skipTokTimers)return;
   const n=ln.p.plain.length||1;
   ln.p.toks.forEach((tok,i)=>{
     const t=still?350+i*450:300+(tok.i/n)*est*.62;
     later(()=>{if(ST.shown===ln)fire(tok)},t);
   });
 }
-function playLine(ln,mode,my){
+function playLine(ln,mode,my,nextLn){
   return new Promise(resolve=>{
     const P=ln.p,person=cur().people[ln.w];
-    if(mode==="audio"){
+    const fallbackTts=()=>{
       const est=P.plain.length*72+500;
-      showLine(ln,est,false);
+      const n=P.plain.length||1;
+      P.toks.forEach(tok=>{later(()=>{if(ST.shown===ln)fire(tok)},300+(tok.i/n)*est*.62)});
       const onb=ci=>{if(my!==ST.run||ST.shown!==ln)return;P.toks.forEach(t=>{if(ci>=t.i-1)fire(t)})};
       const ok=speak(P.plain,person,()=>resolve(my===ST.run),onb);
       if(!ok){
-        toast("Keine deutsche Stimme im Browser gefunden – Wiedergabe ohne Ton.");
+        toast("Audiodatei nicht verfügbar – Wiedergabe ohne Ton.");
         later(()=>resolve(my===ST.run),clamp(1700+P.plain.length*50,2400,6500));
       }else later(()=>resolve(my===ST.run),est*3+3000);
+    };
+    if(mode==="audio"){
+      const info=PP_AUDIO[ln.aid];
+      if(info){
+        if(nextLn)preloadLine(nextLn);
+        showLine(ln,info.d*1000,false,true);
+        const started=playMp3(ln,my,()=>resolve(my===ST.run),fallbackTts);
+        if(!started)fallbackTts();
+      }else{
+        showLine(ln,P.plain.length*72+500,false,true);
+        fallbackTts();
+      }
     }else{
       const dur=clamp(1700+P.plain.length*50,2400,6500);
-      showLine(ln,dur,false);
+      showLine(ln,dur,false,false);
       later(()=>resolve(my===ST.run),dur);
     }
   });
@@ -694,8 +768,8 @@ async function run(mode,only){
       if(!await wait(1000,my))return;
     }
     lastG=ln.ge||0;
-    if(!await playLine(ln,mode,my))return;
-    if(i<lines.length-1&&!await wait(550,my))return;
+    if(!await playLine(ln,mode,my,lines[i+1]))return;
+    if(i<lines.length-1&&!await wait(500,my))return;
   }
   if(my===ST.run){ST.playing=false;ST.paused=false;setButtons()}
 }
@@ -712,10 +786,19 @@ function speakPerson(id){
   const my=++ST.run;
   ST.clicked=ln;
   const P=ln.p,person=cur().people[id];
-  const onb=ci=>{if(my!==ST.run||ST.shown!==ln)return;P.toks.forEach(t=>{if(ci>=t.i-1)fire(t)})};
-  showLine(ln,P.plain.length*72+500,true);
-  const ok=speak(P.plain,person,()=>{},onb);
-  if(!ok)toast("Keine deutsche Stimme im Browser gefunden – nur Bild, kein Ton.");
+  const info=PP_AUDIO[ln.aid];
+  if(info){
+    showLine(ln,info.d*1000,true,true);
+    playMp3(ln,my,()=>{},()=>{
+      const onb=ci=>{if(my!==ST.run||ST.shown!==ln)return;P.toks.forEach(t=>{if(ci>=t.i-1)fire(t)})};
+      if(!speak(P.plain,person,()=>{},onb))toast("Audiodatei nicht verfügbar – nur Bild, kein Ton.");
+    });
+  }else{
+    const onb=ci=>{if(my!==ST.run||ST.shown!==ln)return;P.toks.forEach(t=>{if(ci>=t.i-1)fire(t)})};
+    showLine(ln,P.plain.length*72+500,true,false);
+    const ok=speak(P.plain,person,()=>{},onb);
+    if(!ok)toast("Keine deutsche Stimme im Browser gefunden – nur Bild, kein Ton.");
+  }
 }
 function goScene(i){
   if(innerWidth<1100||innerHeight>innerWidth*1.05)ST.side=false;
@@ -772,7 +855,7 @@ addEventListener("resize",()=>{
 });
 addEventListener("hashchange",()=>{const m=(location.hash||"").match(/(\d)/);if(m){const i=clamp(+m[1]-1,0,SC.length-1);if(i!==ST.i)goScene(i)}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopAll()});
-addEventListener("pagehide",()=>{try{speechSynthesis.cancel()}catch(e){}});
+addEventListener("pagehide",()=>{stopAudioEl();try{speechSynthesis.cancel()}catch(e){}});
 
 /* ---------- Start ---------- */
 $stage.setAttribute("aria-label","Bild anklicken: Gespräch starten oder pausieren");
