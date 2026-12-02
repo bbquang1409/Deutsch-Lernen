@@ -397,7 +397,7 @@ function normalizeGameMode(m){
  if(x==='gegensätze'||x==='gegenteile'||x==='gegensatze')return 'gegenteile';
  return x;
 }
-let INIT_DUR=60;
+let INIT_DUR=60,DUELL_SEED=0,IS_DUELL=false,wrRngState=0;
 try{
   const qp=new URLSearchParams(location.search);
   let sel={};
@@ -406,7 +406,11 @@ try{
   GAME_MODE=normalizeGameMode(qp.get('mode')||sel.mode||'artikel');
   const dVal=parseInt(qp.get('dur')||sel.dur||'60',10);
   if(dVal===60||dVal===90||dVal===120) INIT_DUR=dVal;
+  DUELL_SEED=(parseInt(qp.get('seed')||'0',10)>>>0);
+  IS_DUELL=qp.get('duell')==='1';
+  wrRngState=DUELL_SEED||0;
 }catch(e){}
+function wrRand(){if(!wrRngState)return Math.random();wrRngState=(Math.imul(wrRngState,1664525)+1013904223)>>>0;return wrRngState/4294967296;}
 const arts=['der','die','das'],colors=['#278fff','#ff4564','#16bd75'],filters=['hue-rotate(205deg) saturate(1.15)','none','hue-rotate(110deg) saturate(1.2)'];
 let article=0;
 const carCv=cvs(660,402),carG2=carCv.getContext('2d'),carTex=new THREE.CanvasTexture(carCv);carTex.anisotropy=8;
@@ -591,7 +595,7 @@ function activeBank(){
 let questionDeck=[],questionDeckKey='',lastQuestionKey='';
 function refillQuestionDeck(bank,key){
  questionDeck=bank.map((_,i)=>i);
- for(let i=questionDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[questionDeck[i],questionDeck[j]]=[questionDeck[j],questionDeck[i]]}
+ for(let i=questionDeck.length-1;i>0;i--){const j=Math.floor(wrRand()*(i+1));[questionDeck[i],questionDeck[j]]=[questionDeck[j],questionDeck[i]]}
  if(questionDeck.length>1 && bank[questionDeck[questionDeck.length-1]][0]===lastQuestionKey){
    [questionDeck[0],questionDeck[questionDeck.length-1]]=[questionDeck[questionDeck.length-1],questionDeck[0]];
  }
@@ -605,14 +609,14 @@ function makeWave(){
  currentPrompt=q[0];drawCar();try{var _ap=document.getElementById('arenaPrompt');if(_ap)_ap.textContent=q[0]}catch(e){}
  const choices=[...q[1]].slice(0,3);
  while(choices.length<3)choices.push('—');
- for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+ for(let i=choices.length-1;i>0;i--){const j=Math.floor(wrRand()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
  const goodLane=choices.indexOf(q[2]);
  const arr=choices.map((w,i)=>({w,ok:i===goodLane}));
- const hazard=round>1&&Math.random()<.43?[0,1,2].filter(i=>i!==goodLane)[Math.floor(Math.random()*2)]:-1;
- const free=[0,1,2].filter(i=>i!==hazard),pickLane=round>1&&Math.random()<.3?pick(free):-1;
+ const hazard=round>1&&wrRand()<.43?[0,1,2].filter(i=>i!==goodLane)[Math.floor(wrRand()*2)]:-1;
+ const free=[0,1,2].filter(i=>i!==hazard),pickLane=round>1&&wrRand()<.3?free[Math.floor(wrRand()*free.length)]:-1;
  wave={arr,goodLane,hazard,hazardZ:-62,gateZ:-118,hazHit:false,pickup:pickLane,pickZ:-88,pickHit:false,evaluated:false};
  arr.forEach((o,i)=>{setGateWord(gates[i],o.w);gates[i].position.set(laneX(i),0,wave.gateZ);gates[i].visible=true});
- if(hazard>=0){const ty=Math.floor(Math.random()*3);bomb.userData.type=ty;bomb.children.forEach((c,i)=>c.visible=i===ty);bomb.position.set(laneX(hazard),0,wave.hazardZ);bomb.visible=true}
+ if(hazard>=0){const ty=Math.floor(wrRand()*3);bomb.userData.type=ty;bomb.children.forEach((c,i)=>c.visible=i===ty);bomb.position.set(laneX(hazard),0,wave.hazardZ);bomb.visible=true}
  if(pickLane>=0){nitroSpr.visible=ring.visible=true;nitroSpr.position.set(laneX(pickLane),1.4,wave.pickZ);ring.position.set(laneX(pickLane),.12,wave.pickZ)}
 }
 function endWave(){gates.forEach(g=>g.visible=false);bomb.visible=false;nitroSpr.visible=ring.visible=false;wave=null;nextWave=.2}
@@ -636,6 +640,7 @@ function stepWave(dt){
    burst(laneX(lane),2.4,CFG.CAR_Z-1,[0x3dff9a,0xffe36a,0xffffff],46,7);beep(660,.09,'triangle',.07);setTimeout(()=>beep(990,.14,'triangle',.07),80);
   }else{combo=0;score=Math.max(0,score-45);shake=9;flash('bad');show('FALSCH · −45');burst(laneX(lane),2,CFG.CAR_Z-1,[0xff4564,0xffffff],26,5);beep(200,.3,'sawtooth',.09,110)}
   round++;
+  if(IS_DUELL){try{parent.postMessage({type:'WORT_RENNEN_PROGRESS',score:score,correct:correct,attempts:attempts,combo:combo,best:best},'*')}catch(e){}}
  }
  if(w.evaluated&&w.gateZ>CFG.CAM_Z+2.6)endWave();
 }
@@ -656,7 +661,7 @@ function start(){
  ['#home','#end','#pause'].forEach(x=>$(x).classList.add('hide'));['#hud','#nitro','#foot','#btnL','#btnR'].forEach(x=>$(x).classList.remove('hide'));
  endWave();recentWords=[];questionDeck=[];questionDeckKey='';lastQuestionKey='';lane=displayLane=laneFrom=1;laneAnim=1;currentPrompt=(GAME_LEVEL+' · '+GAME_MODE).toUpperCase();drawCar();score=combo=best=correct=attempts=round=0;clock=0;remaining=duration;$('#raceTimerBox').classList.remove('danger');nextWave=.6;running=true;paused=false;turbo=slow=shake=0;setCharge(0);show(GAME_LEVEL+' · '+GAME_MODE.toUpperCase());
 }
-function finish(){running=false;endWave();try{parent.postMessage({type:'WORT_RENNEN_RESULT',level:GAME_LEVEL,mode:GAME_MODE,score:score,correct:correct,attempts:attempts,best:best},'*')}catch(e){}$('#end').classList.remove('hide');$('#hud').classList.add('hide');$('#nitro').classList.add('hide');$('#btnL').classList.add('hide');$('#btnR').classList.add('hide');$('#speed').classList.remove('on');$('#finalScore').textContent=score.toLocaleString('de-DE')+' PUNKTE';$('#stats').textContent=(attempts?Math.round(correct/attempts*100):0)+'% richtig · Beste Serie ×'+best+' · '+attempts+' Tore'}
+function finish(){running=false;endWave();try{parent.postMessage({type:'WORT_RENNEN_RESULT',level:GAME_LEVEL,mode:GAME_MODE,score:score,correct:correct,attempts:attempts,best:best,dur:duration},'*')}catch(e){}if(IS_DUELL){$('#hud').classList.add('hide');$('#nitro').classList.add('hide');$('#btnL').classList.add('hide');$('#btnR').classList.add('hide');$('#speed').classList.remove('on');return;}$('#end').classList.remove('hide');$('#hud').classList.add('hide');$('#nitro').classList.add('hide');$('#btnL').classList.add('hide');$('#btnR').classList.add('hide');$('#speed').classList.remove('on');$('#finalScore').textContent=score.toLocaleString('de-DE')+' PUNKTE';$('#stats').textContent=(attempts?Math.round(correct/attempts*100):0)+'% richtig · Beste Serie ×'+best+' · '+attempts+' Tore'}
 function move(d){if(!running||paused||laneAnim<1)return;const n=Math.max(0,Math.min(2,lane+d));if(n!==lane){laneFrom=displayLane;lane=n;laneAnim=0;beep(320,.06,'sine',.03,420)}}
 function nitro(){if(!running||paused)return;if(charge<100||turbo>0){if(charge<100)show('NITRO NOCH NICHT BEREIT');return}setCharge(0);turbo=3;show('⚡ TURBO · ×2 PUNKTE · SCHUTZ!');beep(300,.5,'sawtooth',.07,1200)}
 function setPause(p){if(!running)return;paused=p;$('#pause').classList.toggle('hide',!p)}

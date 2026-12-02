@@ -113,7 +113,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071a2d;fon
  font-weight:900!important;letter-spacing:.03em!important
 }
 </style>
-<link rel="stylesheet" href="assets/arena-back.css"><script src="assets/arena-back.js"></script>
+<link rel="stylesheet" href="assets/arena-back.css"><link rel="stylesheet" href="assets/arena-duell.css"><script src="assets/arena-back.js"></script><script src="assets/arena-duell.js"></script>
+<style id="wr-duell-hud-pos">.ad-hud-strip.floating{top:78px;width:min(420px,calc(100vw - 40px))}@media(max-width:640px){.ad-hud-strip.floating{top:auto;bottom:max(8px,env(safe-area-inset-bottom))}}</style>
 </head>
 <body><div id="rnSel" aria-label="Wort-Rennen"><div class="rs-stage"><button type="button" class="rs-h rs-back" style="left:2.550%;top:1.077%;width:29.862%;height:3.708%" data-go="back" aria-label="Zurück zur Arena"></button><button type="button" class="rs-h rs-book" style="left:72.689%;top:0.837%;width:11.477%;height:5.502%" data-go="book" aria-label="Lehrbuch"></button><button type="button" class="rs-h rs-lv" style="left:11.902%;top:28.708%;width:39.745%;height:13.756%" data-lv="A1" aria-label="A1"></button><button type="button" class="rs-h rs-lv" style="left:11.265%;top:43.959%;width:40.383%;height:13.935%" data-lv="A2" aria-label="A2"></button><button type="button" class="rs-h rs-lv" style="left:9.989%;top:59.330%;width:42.083%;height:14.533%" data-lv="B1" aria-label="B1"></button><button type="button" class="rs-h rs-tp" style="left:52.072%;top:29.306%;width:34.538%;height:3.708%" data-l="A1" data-m="artikel" data-label="Artikel" aria-label="Artikel"></button><button type="button" class="rs-h rs-tp" style="left:52.072%;top:33.373%;width:34.538%;height:3.828%" data-l="A1" data-m="plural" data-label="Plural" aria-label="Plural"></button><button type="button" class="rs-h rs-tp" style="left:52.072%;top:37.560%;width:34.538%;height:3.828%" data-l="A1" data-m="wortschatz" data-label="Wortschatz" aria-label="Wortschatz"></button><button type="button" class="rs-h rs-tp" style="left:52.072%;top:44.737%;width:34.538%;height:3.828%" data-l="A2" data-m="perfekt" data-label="Perfekt" aria-label="Perfekt"></button><button type="button" class="rs-h rs-tp" style="left:52.072%;top:49.043%;width:34.538%;height:3.708%" data-l="A2" data-m="praepositionen" data-label="Präpositionen" aria-label="Präpositionen"></button><button type="button" class="rs-h rs-tp" style="left:52.072%;top:53.230%;width:34.538%;height:3.888%" data-l="A2" data-m="wo-wohin" data-label="Wo – Wohin" aria-label="Wo – Wohin"></button><button type="button" class="rs-h rs-tp" style="left:52.285%;top:60.287%;width:35.388%;height:3.828%" data-l="B1" data-m="stammformen" data-label="Stammformen" aria-label="Stammformen"></button><button type="button" class="rs-h rs-tp" style="left:52.285%;top:64.474%;width:35.388%;height:3.828%" data-l="B1" data-m="synonyme" data-label="Synonyme" aria-label="Synonyme"></button><button type="button" class="rs-h rs-tp" style="left:52.285%;top:68.780%;width:35.388%;height:3.708%" data-l="B1" data-m="gegenteile" data-label="Gegenteile" aria-label="Gegenteile"></button><button type="button" class="rs-h rs-go" style="left:21.785%;top:88.636%;width:56.642%;height:7.057%" data-go="run" aria-label="Rennen starten"></button><div class="rs-sel"></div><noscript><div class="rs-ns">JavaScript ist aus. Bitte die Seite in Safari öffnen (nicht in der Dateivorschau).</div></noscript><div class="rs-hint">Bitte zuerst einen Lernbereich wählen</div></div></div>
 <script>(function(){var r=document.getElementById('rnSel');if(!r)return;var cur=null;
@@ -147,8 +148,10 @@ r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
  </main>
 </div>
 <script>let level=null,mode=null;const cards=[...document.querySelectorAll('.card')],topics=[...document.querySelectorAll('.topic')],marks=[...document.querySelectorAll('.levelMark')];function chooseLevel(x){level=x;mode=null;cards.forEach(c=>c.classList.toggle('on',c.dataset.level===level));topics.forEach(t=>t.classList.remove('on'));}cards.forEach(c=>c.addEventListener('click',()=>chooseLevel(c.dataset.level)));topics.forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();if(level!==t.dataset.level)chooseLevel(t.dataset.level);mode=t.dataset.mode;topics.forEach(x=>x.classList.toggle('on',x===t));}));let engineURL=null;
+let wrDuell=null,wrActiveDur=60;
 function launchEngine(){
  if(!level||!mode){alert('Bitte wählen Sie eine Stufe und einen Lernbereich.');return}
+ if(wrDuell&&wrDuell.isOnlineMode()){wrDuell.openLobby('');return}
  window.WORT_RENNEN_SELECTION={level:level,mode:mode,dur:60};
  const host=document.getElementById('engineHost'),frame=document.getElementById('engineFrame');
  host.classList.add('on');
@@ -182,13 +185,53 @@ jf.onchange=async()=>{
 };
 
 function returnToMainHome(){
+ if(wrDuell&&wrDuell.isActiveMatch())wrDuell.exit(true);
  document.getElementById('engineHost').classList.remove('on');
  document.getElementById('engineFrame').src='about:blank';
  if(engineURL){URL.revokeObjectURL(engineURL);engineURL=null}
 }
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('engineBack');if(b)b.onclick=returnToMainHome;});
-window.addEventListener('message',e=>{if(e.data&&e.data.type==='WORT_RENNEN_HOME')returnToMainHome()});
+window.addEventListener('message',e=>{
+ if(!e.data)return;
+ if(e.data.type==='WORT_RENNEN_HOME')returnToMainHome();
+ if(e.data.type==='WORT_RENNEN_PROGRESS'&&wrDuell&&wrDuell.isActiveMatch()){
+  wrDuell.reportProgress({score:Math.max(0,Number(e.data.score)||0),progress:Number(e.data.correct)||0,total:wrActiveDur,wrong:Math.max(0,(Number(e.data.attempts)||0)-(Number(e.data.correct)||0)),streak:Number(e.data.combo)||0,done:false});
+ }
+ if(e.data.type==='WORT_RENNEN_RESULT'&&wrDuell&&wrDuell.isActiveMatch()){
+  wrDuell.reportProgress({score:Math.max(0,Number(e.data.score)||0),progress:Number(e.data.correct)||0,total:wrActiveDur,wrong:Math.max(0,(Number(e.data.attempts)||0)-(Number(e.data.correct)||0)),streak:Number(e.data.best)||0,done:true,elapsedMs:wrActiveDur*1000});
+ }
+});
 window.WORT_RENNEN_GO_HOME=function(){const b=document.getElementById('engineBack');if(b){b.click();return;}window.dispatchEvent(new MessageEvent('message',{data:{type:'WORT_RENNEN_HOME'}}));};
+if(window.ArenaDuell){
+ var wrLabels={artikel:'Artikel',plural:'Plural',wortschatz:'Wortschatz',perfekt:'Perfekt',praepositionen:'Präpositionen','wo-wohin':'Wo – Wohin',stammformen:'Stammformen',synonyme:'Synonyme',gegenteile:'Gegenteile'};
+ wrDuell=ArenaDuell.init({
+  game:'wort-rennen',
+  title:'Wort-Rennen',
+  scoreMode:'timed',
+  hudOverlay:true,
+  getConfig:function(){
+   return {level:String(level||'A1').toLowerCase(),mode:String(mode||'artikel').toLowerCase(),dur:60};
+  },
+  formatConfigChips:function(cfg){
+   return [String(cfg.level||'a1').toUpperCase(),wrLabels[cfg.mode]||cfg.mode||'Artikel',(cfg.dur||60)+' Sek.'];
+  },
+  isInGame:function(){var h=document.getElementById('engineHost');return !!(h&&h.classList.contains('on'));},
+  onStartMatch:function(room,myId,seedNum){
+   var cfg=room.config||{};
+   var lv=String(cfg.level||'a1').toUpperCase(),md=String(cfg.mode||'artikel').toLowerCase(),dur=Number(cfg.dur)||60;
+   wrActiveDur=dur;
+   window.WORT_RENNEN_SELECTION={level:lv,mode:md,dur:dur};
+   var host=document.getElementById('engineHost'),frame=document.getElementById('engineFrame');
+   host.classList.add('on');
+   frame.src='wort-rennen-engine.html?level='+encodeURIComponent(lv)+'&mode='+encodeURIComponent(md)+'&dur='+dur+'&duell=1&seed='+encodeURIComponent(String(seedNum>>>0));
+   setTimeout(()=>{try{frame.focus();frame.contentWindow.focus()}catch(e){}},180);
+  },
+  onReturnToSetup:function(){
+   document.getElementById('engineHost').classList.remove('on');
+   document.getElementById('engineFrame').src='about:blank';
+  }
+ });
+}
 </script>
 <div id="engineHost"><button id="engineBack">← HOME</button><iframe id="engineFrame" allow="autoplay; fullscreen"></iframe></div></body>
 </html>

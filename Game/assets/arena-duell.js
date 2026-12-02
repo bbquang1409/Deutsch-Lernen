@@ -143,7 +143,6 @@
           '<button type="button" class="ad-mode-hit" id="adHitSolo" data-ad-pick="solo" aria-label="Alleine spielen"></button>' +
           '<button type="button" class="ad-mode-hit" id="adHitOnline" data-ad-pick="online" aria-label="Online mit Freund"></button>' +
         '</div>' +
-        '<button type="button" class="ad-mode-join-quick" id="adQuickJoin">🔑 Schon einen Raumcode? Direkt beitreten</button>' +
       '</div>';
     document.body.appendChild(modeOverlay);
 
@@ -176,6 +175,19 @@
       '<div class="ad-box">' +
         '<button type="button" class="ad-close" id="adClose" aria-label="Schließen">✕</button>' +
         '<div class="ad-title-badge">⚔️ ' + esc(opts.title || 'Duell') + '</div>' +
+        '<div id="adBranch" class="ad-hidden">' +
+          '<button type="button" class="ad-btn green ad-branch-btn" id="adBranchNew">' +
+            '<span>➕ Neuen Raum erstellen</span>' +
+            '<small>Niveau &amp; Modus wählen, dann Raumcode &amp; QR erhalten</small>' +
+          '</button>' +
+          '<div class="ad-divider">oder</div>' +
+          '<div class="ad-join-lbl">🔑 Schon einen Raumcode?</div>' +
+          '<div class="ad-branch-inputs">' +
+            '<input id="adBName" maxlength="24" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off">' +
+            '<input id="adBCode" class="ad-code-input" maxlength="6" placeholder="Code" aria-label="Raumcode" autocomplete="off">' +
+          '</div>' +
+          '<button type="button" class="ad-btn blue" id="adBranchJoin" style="width:100%">Raum beitreten</button>' +
+        '</div>' +
         '<div id="adEntry">' +
           '<div id="adEntryChips" class="ad-chips"></div>' +
           '<div class="ad-row">' +
@@ -235,7 +247,7 @@
     // Live HUD strip mounted inside the game screen
     var hudStrip = document.createElement('div');
     hudStrip.id = 'adHudStrip';
-    hudStrip.className = 'ad-hud-strip ad-hidden';
+    hudStrip.className = 'ad-hud-strip ad-hidden' + (opts.hudOverlay ? ' floating' : '');
     hudStrip.innerHTML =
       '<div class="ad-hud-player me">' +
         '<div class="ad-hud-top"><span id="adHudMeName" class="ad-hud-name">Du</span><span id="adHudMeStat" class="ad-hud-stat">0/12 · ★ 0</span></div>' +
@@ -299,6 +311,7 @@
 
     function renderLobby() {
       if (!state.room) return;
+      $('adBranch').classList.add('ad-hidden');
       $('adEntry').classList.add('ad-hidden');
       $('adLobby').classList.remove('ad-hidden');
       $('adRoomCode').textContent = state.room.code;
@@ -329,20 +342,30 @@
       var ps = state.room.players || [];
       var me = ps.find(function (p) { return p.id === state.myId; }) || ps[0];
       var opp = ps.find(function (p) { return p.id !== state.myId; });
+      var isTimed = opts.scoreMode === 'timed';
       var total = (state.room.config && (state.room.config.rounds || state.room.config.dur)) || 12;
+      var maxScore = Math.max(100, me ? (me.score || 0) : 0, opp ? (opp.score || 0) : 0);
 
       if (me) {
         var mTot = me.total || total;
-        var mPct = Math.max(4, Math.min(100, Math.round((me.progress / Math.max(1, mTot)) * 100)));
+        var mPct = isTimed
+          ? Math.max(6, Math.min(100, Math.round(((me.score || 0) / maxScore) * 100)))
+          : Math.max(4, Math.min(100, Math.round((me.progress / Math.max(1, mTot)) * 100)));
         $('adHudMeName').textContent = '👤 ' + me.name + ' (Du)';
-        $('adHudMeStat').textContent = (me.done ? '✓ ' : '') + me.progress + '/' + mTot + ' · ★ ' + me.score;
+        $('adHudMeStat').textContent = isTimed
+          ? ((me.done ? '✓ ' : '') + '★ ' + me.score + (me.streak > 1 ? ' · 🔥' + me.streak : ''))
+          : ((me.done ? '✓ ' : '') + me.progress + '/' + mTot + ' · ★ ' + me.score);
         $('adHudMeBar').style.width = mPct + '%';
       }
       if (opp) {
         var oTot = opp.total || total;
-        var oPct = Math.max(4, Math.min(100, Math.round((opp.progress / Math.max(1, oTot)) * 100)));
+        var oPct = isTimed
+          ? Math.max(6, Math.min(100, Math.round(((opp.score || 0) / maxScore) * 100)))
+          : Math.max(4, Math.min(100, Math.round((opp.progress / Math.max(1, oTot)) * 100)));
         $('adHudOppName').textContent = '⚔️ ' + opp.name;
-        $('adHudOppStat').textContent = (opp.done ? '✓ ' : '') + opp.progress + '/' + oTot + ' · ★ ' + opp.score;
+        $('adHudOppStat').textContent = isTimed
+          ? ((opp.done ? '✓ ' : '') + '★ ' + opp.score + (opp.streak > 1 ? ' · 🔥' + opp.streak : ''))
+          : ((opp.done ? '✓ ' : '') + opp.progress + '/' + oTot + ' · ★ ' + opp.score);
         $('adHudOppBar').style.width = oPct + '%';
       }
       $('adHudNet').classList.toggle('ad-hidden', state.failCount < 2);
@@ -373,7 +396,9 @@
           $('adEndBadge').textContent = '⏳ DU BIST FERTIG';
           $('adEndTitle').textContent = 'Warte auf ' + (opp ? opp.name : 'Gegner') + '…';
           $('adEndNote').textContent = opp
-            ? opp.name + ' hat ' + (opp.progress || 0) + ' / ' + (opp.total || (state.room.config && state.room.config.rounds) || 12) + ' Aufgaben gelöst (★ ' + opp.score + ').'
+            ? (opts.scoreMode === 'timed'
+                ? opp.name + ' spielt noch (aktuell ★ ' + opp.score + ')…'
+                : opp.name + ' hat ' + (opp.progress || 0) + ' / ' + (opp.total || (state.room.config && state.room.config.rounds) || 12) + ' Aufgaben gelöst (★ ' + opp.score + ').')
             : 'Warte auf das Endergebnis…';
         }
       } else {
@@ -398,7 +423,9 @@
         var isWinner = finished && !tie && i === 0;
         var medal = finished ? (tie ? '🤝 ' : (i === 0 ? '🥇 ' : '🥈 ')) : (p.done ? '✓ ' : '⏳ ');
         var tot = p.total || (state.room.config && state.room.config.rounds) || 12;
-        var detail = p.progress + '/' + tot + ' · ' + (p.wrong || 0) + ' Fehler' + (p.done && p.elapsedMs ? ' · ' + formatSec(p.elapsedMs) : '');
+        var detail = opts.scoreMode === 'timed'
+          ? ((p.progress || 0) + ' Treffer · ' + (p.wrong || 0) + ' Fehler' + (p.streak > 1 ? ' · 🔥 ' + p.streak : ''))
+          : (p.progress + '/' + tot + ' · ' + (p.wrong || 0) + ' Fehler' + (p.done && p.elapsedMs ? ' · ' + formatSec(p.elapsedMs) : ''));
         return '<div class="ad-end-row' + (isWinner ? ' winner' : '') + '">' +
           '<div><strong>' + medal + esc(p.name) + (isMe ? ' (Du)' : '') + '</strong><small>' + esc(detail) + '</small></div>' +
           '<div class="ad-end-score">★ ' + p.score + '</div>' +
@@ -543,15 +570,14 @@
       }
     }
 
-    async function doJoin() {
-      var name = $('adName').value.trim();
-      var code = $('adCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    async function joinByInputs(nameEl, codeEl, btnEl) {
+      var name = nameEl.value.trim();
+      var code = codeEl.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (!name || code.length !== 6) return setMsg('Name und 6-stelligen Raumcode eingeben.', false);
       try { localStorage.setItem(NAME_KEY, name); } catch (e) {}
-      $('adJoin').disabled = true;
+      btnEl.disabled = true;
       setMsg('', false);
       try {
-        // Peek room first to verify matching game
         var peek = await apiReq('/api/rooms/' + code + '/state');
         if (peek.room && peek.room.game && peek.room.game !== opts.game) {
           throw new Error('Dieser Raum gehört zu „' + peek.room.game + '“, nicht zu ' + (opts.title || opts.game) + '.');
@@ -561,8 +587,12 @@
       } catch (e) {
         setMsg(e.message, false);
       } finally {
-        $('adJoin').disabled = false;
+        btnEl.disabled = false;
       }
+    }
+
+    async function doJoin() {
+      return joinByInputs($('adName'), $('adCode'), $('adJoin'));
     }
 
     async function doReady() {
@@ -646,14 +676,30 @@
       countdown.classList.add('ad-hidden');
       endOverlay.classList.add('ad-hidden');
       hudStrip.classList.add('ad-hidden');
+      $('adBranch').classList.add('ad-hidden');
       $('adEntry').classList.remove('ad-hidden');
       $('adLobby').classList.add('ad-hidden');
       setMsg('', false);
       updatePill();
     }
 
+    function openOnlineBranch() {
+      modeOverlay.classList.add('ad-hidden');
+      $('adBranch').classList.remove('ad-hidden');
+      $('adEntry').classList.add('ad-hidden');
+      $('adLobby').classList.add('ad-hidden');
+      var nm = $('adBName');
+      if (nm && !nm.value) {
+        try { nm.value = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+      }
+      setMsg('', false);
+      modal.classList.remove('ad-hidden');
+      updatePill();
+    }
+
     function openLobby(prefillCode) {
       modeOverlay.classList.add('ad-hidden');
+      $('adBranch').classList.add('ad-hidden');
       $('adEntry').classList.remove('ad-hidden');
       $('adLobby').classList.add('ad-hidden');
       var cfg = typeof opts.getConfig === 'function' ? opts.getConfig() : {};
@@ -684,24 +730,33 @@
     // Wire events
     modeOverlay.querySelectorAll('[data-ad-pick]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.playMode = btn.getAttribute('data-ad-pick') === 'online' ? 'online' : 'solo';
-        modeOverlay.classList.add('ad-hidden');
-        updatePill();
+        if (btn.getAttribute('data-ad-pick') === 'online') {
+          state.playMode = 'online';
+          openOnlineBranch();
+        } else {
+          state.playMode = 'solo';
+          modeOverlay.classList.add('ad-hidden');
+          updatePill();
+        }
       });
     });
 
-    $('adQuickJoin').addEventListener('click', function () {
+    $('adBranchNew').addEventListener('click', function () {
       state.playMode = 'online';
-      openLobby('');
-      setTimeout(function () {
-        var nm = $('adName');
-        if (nm && nm.value.trim()) $('adCode').focus();
-        else if (nm) nm.focus();
-      }, 60);
+      modal.classList.add('ad-hidden');
+      $('adBranch').classList.add('ad-hidden');
+      updatePill();
+    });
+    $('adBranchJoin').addEventListener('click', function () {
+      joinByInputs($('adBName'), $('adBCode'), $('adBranchJoin'));
     });
 
     pill.addEventListener('click', openModePicker);
-    $('adClose').addEventListener('click', function () { exitDuell(true); });
+    $('adClose').addEventListener('click', function () {
+      var wasBranch = !$('adBranch').classList.contains('ad-hidden');
+      exitDuell(true);
+      if (wasBranch) openModePicker();
+    });
     $('adCreate').addEventListener('click', doCreate);
     $('adJoin').addEventListener('click', doJoin);
     $('adReady').addEventListener('click', doReady);

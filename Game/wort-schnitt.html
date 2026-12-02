@@ -563,7 +563,8 @@ body.pa-gate #home{display:none!important}
   .wsq-btn{padding:3px 6px;font-size:10.5px}
   .wsq-sep{height:12px}
 }
-</style><link rel="stylesheet" href="assets/arena-back.css"><script src="assets/arena-back.js"></script>
+</style><link rel="stylesheet" href="assets/arena-back.css"><link rel="stylesheet" href="assets/arena-duell.css"><script src="assets/arena-back.js"></script><script src="assets/arena-duell.js"></script>
+<style id="ws-duell-hud-pos">.ad-hud-strip.floating{top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:min(460px,calc(100vw - 24px))}</style>
 <style id="ws-embed-fit">html.arena-embedded #modeSelectScreen .card{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;background-size:100% 100%!important}</style>
 </head>
 <body>
@@ -976,10 +977,18 @@ window.ArenaPA=(function(){
     if(targetQueue.length === 0) refillTargetQueue();
     return targetQueue.shift();
   }
+  let wsSeedState = 0;
   function shuffleArr(arr){
     const a = arr.slice();
     for(let i=a.length-1;i>0;i--){
-      const j = Math.floor(Math.random()*(i+1));
+      let r;
+      if(wsSeedState){
+        wsSeedState = (Math.imul(wsSeedState, 1664525) + 1013904223) >>> 0;
+        r = wsSeedState / 4294967296;
+      } else {
+        r = Math.random();
+      }
+      const j = Math.floor(r*(i+1));
       [a[i],a[j]] = [a[j],a[i]];
     }
     return a;
@@ -1121,6 +1130,17 @@ window.ArenaPA=(function(){
       sfxWrong();
     }
     updateHud();
+    if(typeof window.__wsReportProgress === 'function'){
+      const okCnt = resultLog.filter(x=>x.correct).length;
+      window.__wsReportProgress({
+        score: Math.max(0, score),
+        progress: okCnt,
+        total: currentDuration,
+        wrong: resultLog.length - okCnt,
+        streak: combo,
+        done: false
+      });
+    }
   }
 
   function distToSegment(px,py, x1,y1, x2,y2){
@@ -1511,6 +1531,19 @@ window.ArenaPA=(function(){
       best = score;
       localStorage.setItem('ndd_best', String(best));
     }
+    if(typeof window.__wsReportProgress === 'function' && window.__wsIsDuellActive && window.__wsIsDuellActive()){
+      const okCnt = resultLog.filter(x=>x.correct).length;
+      window.__wsReportProgress({
+        score: Math.max(0, score),
+        progress: okCnt,
+        total: currentDuration,
+        wrong: resultLog.length - okCnt,
+        streak: combo,
+        done: true,
+        elapsedMs: currentDuration * 1000
+      });
+      return;
+    }
     finalScoreEl.textContent = score;
     finalBestEl.textContent = best;
     renderResultReview();
@@ -1534,8 +1567,9 @@ window.ArenaPA=(function(){
   updateTimerUI();
   window.WS_API = {
     setMode(v){wsMode=v;}, setChallenge(v){challengeType=v;}, setLevel(v){currentLevel=v;}, setDuration(v){currentDuration=parseInt(v,10);}, setCustomWords(w){customLektionWords=w;},
+    setSeed(s){wsSeedState = s ? ((s>>>0) || 1) : 0; wordDecks.clear(); lastSpawnWord = '';},
     setMuted(v){wsMuted=!!v;}, isMuted(){return wsMuted;},
-    start(){startGame();}, stop(){state='start';fruits=[];particles=[];floaters=[];trail=[];isSlicing=false;}
+    start(){startGame();}, stop(){state='start';fruits=[];particles=[];floaters=[];trail=[];isSlicing=false;wsSeedState=0;}
   };
   requestAnimationFrame(loop);
 })();
@@ -1668,8 +1702,19 @@ window.ArenaPA=(function(){
   const solo=document.getElementById('soloGame');
   const exitBtn=document.getElementById('globalExitBtn');
 
+  let wsDuell = null;
+  let pendingDuellMode = 'basic';
+  window.__wsIsDuellActive = function(){ return !!(wsDuell && wsDuell.isActiveMatch()); };
+  window.__wsReportProgress = function(p){ if(wsDuell && wsDuell.isActiveMatch()) wsDuell.reportProgress(p); };
+
   function launch(mode, challenge){
     window.__wsMode=mode;
+    pendingDuellMode = (mode === 'basic') ? 'basic' : (challenge || 'wortfelder');
+    if(wsDuell && wsDuell.isOnlineMode()){
+      wsDuell.openLobby('');
+      return;
+    }
+    window.WS_API.setSeed(0);
     window.WS_API.setMode(mode);
     window.WS_API.setLevel(window.__wsPickedLevel||'A1');
     window.WS_API.setDuration(window.__wsPickedDur||60);
@@ -1684,6 +1729,15 @@ window.ArenaPA=(function(){
     },90);
   }
 
+  function returnToWsMenu(){
+    window.WS_API.stop();
+    solo.classList.add('hidden');
+    var dg=document.getElementById('duelGame');if(dg)dg.classList.add('hidden');
+    document.getElementById('gameOverScreen').classList.add('hidden');
+    exitBtn.classList.add('hidden');
+    menu.classList.remove('hidden');
+  }
+
   document.getElementById('hitClassic').addEventListener('click',()=>launch('basic'));
   document.getElementById('hitFast').addEventListener('click',()=>launch('challenge','wortfelder'));
   document.querySelectorAll('[data-challenge]').forEach(btn=>btn.addEventListener('click',(e)=>{
@@ -1692,13 +1746,44 @@ window.ArenaPA=(function(){
   }));
 
   exitBtn.addEventListener('click',()=>{
-    window.WS_API.stop();
-    solo.classList.add('hidden');
-    var dg=document.getElementById('duelGame');if(dg)dg.classList.add('hidden');
-    document.getElementById('gameOverScreen').classList.add('hidden');
-    exitBtn.classList.add('hidden');
-    menu.classList.remove('hidden');
+    if(wsDuell && wsDuell.isActiveMatch()) wsDuell.exit(true);
+    returnToWsMenu();
   });
+
+  if(window.ArenaDuell){
+    const modeChip = { basic:'Klassisch (der/die/das)', wortfelder:'Wortfelder', wortarten:'Wortarten', wortformen:'Wortformen' };
+    wsDuell = ArenaDuell.init({
+      game: 'wort-schnitt',
+      title: 'Wort-Schnitt',
+      scoreMode: 'timed',
+      hudOverlay: true,
+      getConfig: function(){
+        const lv = (window.__wsPickedLevel === 'A2' || window.__wsPickedLevel === 'B1') ? window.__wsPickedLevel.toLowerCase() : 'a1';
+        const dur = [30, 45, 60].includes(Number(window.__wsPickedDur)) ? Number(window.__wsPickedDur) : 60;
+        return { mode: pendingDuellMode || 'basic', level: lv, dur: dur };
+      },
+      formatConfigChips: function(cfg){
+        return [String(cfg.level||'a1').toUpperCase(), modeChip[cfg.mode] || 'Klassisch', (cfg.dur||60)+' Sek.'];
+      },
+      isInGame: function(){ return !solo.classList.contains('hidden'); },
+      onStartMatch: function(room, myId, seedNum){
+        const cfg = room.config || {};
+        const isBasic = cfg.mode === 'basic';
+        window.WS_API.setMode(isBasic ? 'basic' : 'challenge');
+        if(!isBasic) window.WS_API.setChallenge(cfg.mode || 'wortfelder');
+        window.WS_API.setLevel(String(cfg.level||'a1').toUpperCase());
+        window.WS_API.setDuration(Number(cfg.dur)||60);
+        window.WS_API.setSeed(seedNum);
+        menu.classList.add('hidden');
+        solo.classList.remove('hidden');
+        exitBtn.classList.remove('hidden');
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('gameOverScreen').classList.add('hidden');
+        window.WS_API.start();
+      },
+      onReturnToSetup: returnToWsMenu
+    });
+  }
 })();
 </script>
 <script id="ws-art-controls-events">

@@ -3520,7 +3520,7 @@ window.addEventListener('DOMContentLoaded',()=>{const local=document.querySelect
   }
   function render(){var m=mobile();shell.querySelector('.wp-mode-overlay')?.remove();art.inert=false;art.replaceChildren();art.style.backgroundImage='url("'+images['setup'+(m?'M':'D')]+'")';art.style.aspectRatio=m?'941 / 1672':'1876 / 1055';
  var arena=document.createElement('a');arena.className='wp-approved-back wp-arena-link';arena.href='./index.html';arena.textContent='← Arena';art.appendChild(arena);
- var back=document.createElement('button');back.className='wp-approved-back';back.textContent='Spielmodus ↔';back.onclick=function(){page='mode';render()};art.appendChild(back);
+ var back=document.createElement('button');back.className='wp-approved-back'+(play==='online'?' is-online':'');back.textContent=play==='online'?'⚔️ Online · wechseln':'🎮 Solo · wechseln';back.style.width='auto';back.style.padding='0 14px';if(play==='online'){back.style.background='linear-gradient(180deg,#ff9922,#d95204)';back.style.borderColor='#fff0b8';}back.onclick=function(){page='mode';render()};art.appendChild(back);
  if(m){var DM=[941,1672],RC='8.7% / 14.5%',RB='14.5% / 26%';
   hb('A1',[195,250,745,581],DM,RC,function(){chooseLevel('a1')},level==='a1');hb('A2',[193,587,747,892],DM,RC,function(){chooseLevel('a2')},level==='a2');hb('B1',[195,908,745,1215],DM,RC,function(){chooseLevel('b1')},level==='b1');
   hb('DE-DE',[87,1258,331,1396],DM,RB,function(){chooseType('dede')},type==='dede');hb('DE-VI',[349,1258,593,1396],DM,RB,function(){chooseType('devi')},type==='devi');hb('DE-BILD',[611,1258,855,1398],DM,RB,function(){chooseType('debild')},type==='debild');
@@ -3534,9 +3534,41 @@ window.addEventListener('DOMContentLoaded',()=>{const local=document.querySelect
  var overlay=document.createElement('div');overlay.className='wp-mode-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Spielmodus wählen');
  var panel=document.createElement('div');panel.className='wp-mode-panel';panel.style.aspectRatio=m?'726 / 1098':'849 / 544';
  var img=document.createElement('img');img.alt='Spielmodus wählen';img.src=m?'assets/wort-paar/wp_360_61793339f53b.png':'assets/wort-paar/wp_361_199f98363826.png';panel.appendChild(img);
- function option(label,mode,x,y,w,h){var btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label',label);btn.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';btn.onclick=function(){play=mode;page='setup';render()};panel.appendChild(btn)}
+ function option(label,mode,x,y,w,h){var btn=document.createElement('button');btn.type='button';btn.setAttribute('aria-label',label);btn.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%';btn.onclick=function(){play=mode;if(mode==='online'){page='onlineBranch';render();}else{page='setup';render();}};panel.appendChild(btn)}
  if(m){option('Gegen den Computer','offline',12,0,77,44);option('Online mit Freund','online',12,45,77,43)}else{option('Gegen den Computer','offline',0,0,49.5,74);option('Online mit Freund','online',50.5,0,49.5,74)}
  var exit=arena.cloneNode(true);overlay.appendChild(exit);overlay.appendChild(panel);shell.appendChild(overlay);
+ }else if(page==='onlineBranch'){
+ art.inert=true;
+ var ov2=document.createElement('div');ov2.className='wp-mode-overlay';ov2.setAttribute('role','dialog');ov2.setAttribute('aria-modal','true');ov2.setAttribute('aria-label','Online mit Freund');
+ var box=document.createElement('div');
+ box.style.cssText='position:relative;width:min(450px,92vw);padding:18px 18px 16px;border-radius:22px;background:linear-gradient(180deg,#fffdf6,#fff4d8);border:3px solid #e9ae3c;box-shadow:0 18px 48px rgba(0,10,28,.6);color:#12365d;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;box-sizing:border-box';
+ var savedName='';try{savedName=localStorage.getItem('wortpaar.name')||localStorage.getItem('arena.playerName')||''}catch(e){}
+ box.innerHTML=
+   '<button type="button" id="wpBrClose" aria-label="Schließen" style="position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:2px solid #e6a832;background:#fff8e4;color:#7c4d0f;font:900 16px/1 system-ui;cursor:pointer">✕</button>'+
+   '<div style="display:inline-block;margin:0 auto 12px;padding:7px 22px;border-radius:999px;background:linear-gradient(180deg,#2176d2,#0f4b96);border:2px solid #8bd0ff;color:#fff;font:900 19px/1.1 system-ui">⚔️ Wort-Paar</div>'+
+   '<button type="button" id="wpBrNew" style="width:100%;padding:13px 16px;border-radius:12px;border:2px solid #b8f26d;background:linear-gradient(180deg,#74d91a,#26a000 68%,#167c00);box-shadow:0 4px 0 #146900;color:#fff;font:900 16px/1.2 system-ui;cursor:pointer">➕ Neuen Raum erstellen<div style="font-size:11.5px;font-weight:700;opacity:.92;margin-top:2px">Niveau &amp; Kartenart wählen, dann Raumcode &amp; QR erhalten</div></button>'+
+   '<div style="display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:#8c6b3a;font:800 12px system-ui"><span style="flex:1;height:1.5px;background:#e5c68b"></span>oder<span style="flex:1;height:1.5px;background:#e5c68b"></span></div>'+
+   '<div style="font:900 13px system-ui;color:#12365d;text-align:left;margin-bottom:6px">🔑 Schon einen Raumcode?</div>'+
+   '<div style="display:grid;grid-template-columns:1fr 122px;gap:8px;margin-bottom:8px">'+
+     '<input id="wpBrName" maxlength="24" placeholder="Dein Name" autocomplete="off" style="min-width:0;width:100%;padding:11px 12px;border-radius:12px;border:2px solid #e4bf78;background:#fff;color:#12365d;font:700 14.5px system-ui;box-sizing:border-box">'+
+     '<input id="wpBrCode" maxlength="6" placeholder="Code" autocomplete="off" style="min-width:0;width:100%;padding:11px 10px;border-radius:12px;border:2px solid #e4bf78;background:#fff;color:#12365d;font:700 14.5px ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.14em;box-sizing:border-box">'+
+   '</div>'+
+   '<button type="button" id="wpBrJoin" style="width:100%;padding:11px 16px;border-radius:12px;border:2px solid #96e0ff;background:linear-gradient(180deg,#35c5ff,#097ce0 68%,#0054b2);box-shadow:0 4px 0 #004391;color:#fff;font:900 14.5px system-ui;cursor:pointer">Raum beitreten</button>'+
+   '<div id="wpBrMsg" style="margin-top:8px;font:800 12.5px system-ui;color:#b42318;min-height:16px"></div>';
+ ov2.appendChild(box);shell.appendChild(ov2);
+ var nmEl=box.querySelector('#wpBrName'),cdEl=box.querySelector('#wpBrCode'),msgEl=box.querySelector('#wpBrMsg');
+ if(nmEl&&savedName)nmEl.value=savedName;
+ box.querySelector('#wpBrClose').onclick=function(){page='mode';render();};
+ box.querySelector('#wpBrNew').onclick=function(){play='online';page='setup';render();};
+ box.querySelector('#wpBrJoin').onclick=function(){
+   var nm=nmEl.value.trim(),cd=cdEl.value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+   if(!nm||cd.length!==6){msgEl.textContent='Name und 6-stelligen Raumcode eingeben.';return;}
+   try{localStorage.setItem('wortpaar.name',nm);localStorage.setItem('arena.playerName',nm);}catch(e){}
+   var dN=document.getElementById('dvName'),dC=document.getElementById('dvCode'),dJ=document.getElementById('dvJoin');
+   if(dN)dN.value=nm; if(dC)dC.value=cd;
+   openWpOnlineRoom();
+   if(dJ)dJ.click();
+ };
  }
  }
  window.addEventListener('resize',function(){render()});
