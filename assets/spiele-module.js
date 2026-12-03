@@ -63,6 +63,7 @@ window.DLSpieleModule = (function () {
     if (bridgeBound) return;
     bridgeBound = true;
     window.addEventListener('message', function (ev) {
+      if (window.location.origin !== 'null' && ev.origin !== window.location.origin) return;
       if (!ev.data || typeof ev.data !== 'object') return;
       if (ev.data.type === 'DL_SPIELE_PAGE' && ev.data.page) {
         const item = findItem(ev.data.page);
