@@ -237,6 +237,10 @@ window.DLSprechenModule = (function () {
       }
     },
 
+    getTab() {
+      return sp.tab;
+    },
+
     count() {
       return phonCount() + shadowCount();
     },
