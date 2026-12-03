@@ -2712,7 +2712,147 @@
     }
   }
 
-  // Mobile slide-over drawer + bottom tab bar
+  // Mobile slide-over drawer + customizable 4-slot bottom tab bar
+  const MOB_BAR_KEY = 'dl_mobile_bar_v1';
+  const MOB_BAR_DEFAULT = ['grammatik', 'wortschatz', 'merkbox', 'results'];
+  const MOB_BAR_CATALOG = [
+    { id: 'hub', label: 'Start', full: 'Startseite', svg: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+    { id: 'grammatik', label: 'Grammatik', full: 'Grammatik', svg: '<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>' },
+    { id: 'wortschatz', label: 'Wortschatz', full: 'Wortschatz', svg: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>' },
+    { id: 'lesen', label: 'Lesen', full: 'Lesen', svg: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
+    { id: 'hoeren', label: 'Hören', full: 'Hören', svg: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>' },
+    { id: 'schreiben', label: 'Schreiben', full: 'Schreiben', svg: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>' },
+    { id: 'sprechen', label: 'Sprechen', full: 'Sprechen', svg: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>' },
+    { id: 'spiele', label: 'Spiele', full: 'Spiele', svg: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>' },
+    { id: 'sonstiges', label: 'Sonstiges', full: 'Sonstiges', svg: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>' },
+    { id: 'merkbox', label: 'Merkbox', full: 'Merkbox', svg: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>' },
+    { id: 'results', label: 'Ergebnisse', full: 'Meine Ergebnisse', svg: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>' }
+  ];
+
+  function loadMobBarSlots() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MOB_BAR_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length === 4 && saved.every(id => MOB_BAR_CATALOG.some(c => c.id === id))) {
+        return saved;
+      }
+    } catch (e) {}
+    return MOB_BAR_DEFAULT.slice();
+  }
+  function saveMobBarSlots(slots) {
+    try { localStorage.setItem(MOB_BAR_KEY, JSON.stringify(slots)); } catch (e) {}
+  }
+
+  let mobBarSlots = loadMobBarSlots();
+
+  function renderMobileBottomNav() {
+    const nav = $('mobileBottomNav');
+    if (!nav) return;
+    const gearSvg = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>';
+    nav.innerHTML =
+      mobBarSlots.map(id => {
+        const it = MOB_BAR_CATALOG.find(c => c.id === id) || MOB_BAR_CATALOG[0];
+        const dot = id === 'merkbox' ? '<span class="mbn-dot" id="merkCountMob" hidden>0</span>' : '';
+        return (
+          '<button type="button" class="mbn-item" data-mbnav="' + it.id + '">' +
+            '<span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + it.svg + '</svg>' + dot + '</span>' +
+            '<span>' + esc(it.label) + '</span>' +
+          '</button>'
+        );
+      }).join('') +
+      '<button type="button" class="mbn-gear" id="btnMbnGear" aria-label="Schnellleiste anpassen" title="Schnellleiste anpassen">' + gearSvg + '</button>';
+
+    nav.querySelectorAll('[data-mbnav]').forEach(btn => {
+      btn.onclick = () => {
+        setMobileDrawer(false);
+        sbKontoUserPref = null;
+        const k = btn.dataset.mbnav;
+        if (k === 'hub' || k === 'merkbox' || k === 'results' || k === 'sonstiges') go(k);
+        else openAreaStart(k);
+      };
+    });
+    const gear = $('btnMbnGear');
+    if (gear) gear.onclick = () => openMobileBarSheet();
+  }
+
+  function closeMobileBarSheet() {
+    const sh = $('mbnSheet');
+    const bd = $('mbnSheetBackdrop');
+    if (sh) sh.hidden = true;
+    if (bd) bd.hidden = true;
+  }
+
+  function openMobileBarSheet() {
+    const sh = $('mbnSheet');
+    const bd = $('mbnSheetBackdrop');
+    if (!sh || !bd) return;
+    setMobileDrawer(false);
+    let draft = mobBarSlots.slice();
+
+    function drawSheet() {
+      sh.innerHTML =
+        '<div class="mbn-sheet-handle" aria-hidden="true"></div>' +
+        '<div class="mbn-sheet-head">' +
+          '<h3>Schnellleiste anpassen</h3>' +
+          '<span class="badge">' + draft.length + ' / 4 gewählt</span>' +
+        '</div>' +
+        '<p class="mbn-sheet-sub">Wähle genau 4 Bereiche für deine untere Leiste aus:</p>' +
+        '<div class="mbn-sheet-grid">' +
+          MOB_BAR_CATALOG.map(it => {
+            const pos = draft.indexOf(it.id);
+            const picked = pos >= 0;
+            return (
+              '<button type="button" class="mbn-pick' + (picked ? ' is-picked' : '') + '" data-mbpick="' + it.id + '" aria-pressed="' + picked + '">' +
+                '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">' + it.svg + '</svg>' +
+                '<span>' + esc(it.full) + '</span>' +
+                (picked ? '<span class="mbn-pick-ord">' + (pos + 1) + '</span>' : '') +
+              '</button>'
+            );
+          }).join('') +
+        '</div>' +
+        '<div class="mbn-sheet-foot">' +
+          '<button type="button" class="btn btn-sm btn-soft" id="mbnResetDef">Standard</button>' +
+          '<button type="button" class="btn btn-sm" id="mbnCancel">Abbrechen</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" id="mbnSave"' + (draft.length !== 4 ? ' disabled' : '') + '>Speichern</button>' +
+        '</div>';
+
+      sh.querySelectorAll('[data-mbpick]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.mbpick;
+          const idx = draft.indexOf(id);
+          if (idx >= 0) {
+            draft.splice(idx, 1);
+          } else {
+            if (draft.length >= 4) {
+              showToast('Maximal 4 Plätze — zuerst einen Bereich abwählen.');
+              return;
+            }
+            draft.push(id);
+          }
+          drawSheet();
+        };
+      });
+      const bRst = $('mbnResetDef');
+      if (bRst) bRst.onclick = () => { draft = MOB_BAR_DEFAULT.slice(); drawSheet(); };
+      const bCan = $('mbnCancel');
+      if (bCan) bCan.onclick = closeMobileBarSheet;
+      const bSav = $('mbnSave');
+      if (bSav) bSav.onclick = () => {
+        if (draft.length !== 4) return;
+        mobBarSlots = draft.slice();
+        saveMobBarSlots(mobBarSlots);
+        renderMobileBottomNav();
+        syncChrome();
+        closeMobileBarSheet();
+        showToast('Schnellleiste gespeichert.');
+      };
+    }
+
+    drawSheet();
+    bd.hidden = false;
+    sh.hidden = false;
+    bd.onclick = closeMobileBarSheet;
+  }
+
   function setMobileDrawer(open) {
     if (document.body && document.body.classList) {
       document.body.classList.toggle('drawer-open', !!open);
@@ -2728,18 +2868,13 @@
   if (mobBackdrop) mobBackdrop.onclick = () => setMobileDrawer(false);
   if (document.addEventListener) {
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && document.body && document.body.classList.contains('drawer-open')) setMobileDrawer(false);
+      if (e.key === 'Escape') {
+        if (document.body && document.body.classList.contains('drawer-open')) setMobileDrawer(false);
+        closeMobileBarSheet();
+      }
     });
   }
-  document.querySelectorAll('[data-mbnav]').forEach(btn => {
-    btn.onclick = () => {
-      setMobileDrawer(false);
-      sbKontoUserPref = null;
-      const k = btn.dataset.mbnav;
-      if (k === 'merkbox' || k === 'results') go(k);
-      else openAreaStart(k);
-    };
-  });
+  renderMobileBottomNav();
 
   // Bind persistent sidebar & topbar navigation
   $('btnHome').onclick = () => { setMobileDrawer(false); go('hub'); };
