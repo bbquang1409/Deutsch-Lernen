@@ -440,7 +440,7 @@
     } else {
       const GOOGLE_G_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>';
       slot.innerHTML =
-        '<button type="button" class="btn btn-google btn-sm" id="btnAuthIn">' + GOOGLE_G_SVG + '<span>Mit Google anmelden</span></button>';
+        '<button type="button" class="btn btn-google btn-sm" id="btnAuthIn" aria-label="Mit Google anmelden" title="Mit Google anmelden">' + GOOGLE_G_SVG + '<span>Mit Google anmelden</span></button>';
       const bi = $('btnAuthIn');
       if (bi) bi.onclick = () => window.DLTracking.signInGoogle(showToast);
     }
@@ -534,6 +534,17 @@
     setTxt('sbCountRaetsel', rtCnt);
     setTxt('merkCountSb', st.merkbox.length);
     setTxt('merkCountTop', st.merkbox.length);
+    const merkMob = $('merkCountMob');
+    if (merkMob) {
+      merkMob.textContent = String(st.merkbox.length);
+      merkMob.hidden = st.merkbox.length === 0;
+    }
+    document.querySelectorAll('[data-mbnav]').forEach(btn => {
+      const k = btn.dataset.mbnav;
+      const on = k === area || (k === 'wortschatz' && area === 'raetsel');
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-current', on ? 'page' : 'false');
+    });
 
     let label = '';
     if (st.view === 'hub') label = 'Startseite';
@@ -2701,17 +2712,47 @@
     }
   }
 
+  // Mobile slide-over drawer + bottom tab bar
+  function setMobileDrawer(open) {
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle('drawer-open', !!open);
+    }
+    const bd = $('mobileDrawerBackdrop');
+    if (bd) bd.hidden = !open;
+    const mb = $('btnMobileMenu');
+    if (mb) mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  const mobMenuBtn = $('btnMobileMenu');
+  if (mobMenuBtn) mobMenuBtn.onclick = () => setMobileDrawer(!document.body.classList.contains('drawer-open'));
+  const mobBackdrop = $('mobileDrawerBackdrop');
+  if (mobBackdrop) mobBackdrop.onclick = () => setMobileDrawer(false);
+  if (document.addEventListener) {
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body && document.body.classList.contains('drawer-open')) setMobileDrawer(false);
+    });
+  }
+  document.querySelectorAll('[data-mbnav]').forEach(btn => {
+    btn.onclick = () => {
+      setMobileDrawer(false);
+      sbKontoUserPref = null;
+      const k = btn.dataset.mbnav;
+      if (k === 'merkbox' || k === 'results') go(k);
+      else openAreaStart(k);
+    };
+  });
+
   // Bind persistent sidebar & topbar navigation
-  $('btnHome').onclick = () => go('hub');
+  $('btnHome').onclick = () => { setMobileDrawer(false); go('hub'); };
   $('btnTopMerk').onclick = () => go('merkbox');
   const tutBtn = $('btnTopTutorial');
   if (tutBtn) tutBtn.onclick = () => { if (window.DLTutorial) window.DLTutorial.open(st.view); };
   document.querySelectorAll('[data-nav]').forEach(btn => {
     if (btn.classList.contains('sb-sub-item')) return;
-    btn.onclick = () => { sbKontoUserPref = null; openAreaStart(btn.dataset.nav); };
+    btn.onclick = () => { setMobileDrawer(false); sbKontoUserPref = null; openAreaStart(btn.dataset.nav); };
   });
   document.querySelectorAll('[data-sub]').forEach(btn => {
     btn.onclick = () => {
+      setMobileDrawer(false);
       sbKontoUserPref = null;
       const k = btn.dataset.sub;
       if (k === 'gram-rules') { st.gramLevel = 'start'; st.gramFilter = ''; save(); go('grammatik'); }
