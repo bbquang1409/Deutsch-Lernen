@@ -536,8 +536,8 @@ window.DLShadowingModule = (function () {
 
     const introBox = isStudioMode
       ? '<div class="context-box" style="margin-bottom:16px">' +
-          '<div class="context-who">Allein üben ohne Hemmungen · Modell → Ich</div>' +
-          '<div>Wähle eine Lektion aus und starte direkt im <strong>Aufnahmestudio</strong>: Zuerst den Satz im Original anhören, dann selbst ins Mikrofon sprechen und beide Aufnahmen sofort nacheinander vergleichen.</div>' +
+          '<div class="context-who">Wie klingt meine Stimme eigentlich auf Deutsch?</div>' +
+          '<div>Nimm dich kurz auf, vergleiche direkt mit dem Original (<strong>Modell → Ich</strong>) und sprich Schritt für Schritt sicherer!</div>' +
         '</div>'
       : '';
 
@@ -560,7 +560,7 @@ window.DLShadowingModule = (function () {
               '<div class="level-card-sub">' + esc(L.focus) + '</div>' +
               '<div class="level-card-foot">' +
                 '<span class="badge">' + (L.kind === 'dialog' ? 'Dialog · Rollenspiel' : 'Monolog / Vortrag') + ' · ' + L.lines.length + ' Sätze · ~' + L.duration + 's</span>' +
-                '<span>' + (isStudioMode ? 'Aufnehmen →' : 'Starten →') + '</span>' +
+                '<span>' + (isStudioMode ? 'Meine Stimme testen →' : 'Starten →') + '</span>' +
               '</div>' +
             '</div>' +
           '</button>'
@@ -601,7 +601,7 @@ window.DLShadowingModule = (function () {
 
       '<div class="mode-tabs sh-main-tabs" role="tablist" aria-label="Trainingsbereich wählen">' +
         '<button type="button" role="tab" class="mode-tab' + (isPractice ? ' is-active' : '') + '" data-shltab="practice">1 · Mitsprechen</button>' +
-        '<button type="button" role="tab" class="mode-tab' + (!isPractice ? ' is-active' : '') + '" data-shltab="studio">2 · Aufnehmen &amp; Vergleichen' + (recCount ? ' (' + recCount + '/' + L.lines.length + ')' : '') + '</button>' +
+        '<button type="button" role="tab" class="mode-tab' + (!isPractice ? ' is-active' : '') + '" data-shltab="studio">2 · Meine Stimme' + (recCount ? ' (' + recCount + '/' + L.lines.length + ')' : '') + '</button>' +
       '</div>';
 
     const textToggleBtn =

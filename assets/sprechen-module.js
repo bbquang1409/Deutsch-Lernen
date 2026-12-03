@@ -49,15 +49,15 @@ window.DLSprechenModule = (function () {
       : isSh
         ? 'Sprechen · Shadowing-Studio · ' + (canSeeC1() ? 'A1–B2 (+ C1 privat)' : 'A1–B2')
         : isAuf
-          ? 'Sprechen · Aufnehmen & Vergleichen · Modell → Ich'
-          : 'Sprechen · Phonetik · Shadowing · Aufnahmestudio';
+          ? 'Sprechen · Meine Stimme · Modell → Ich'
+          : 'Sprechen · Phonetik · Shadowing · Meine Stimme';
 
     const title = isPhon
       ? 'Phonetik &amp; Aussprache (' + pCnt + ' Module)'
       : isSh
         ? 'Shadowing-Studio (' + sCnt + ' Lektionen)'
         : isAuf
-          ? 'Aufnehmen &amp; Vergleichen (' + sCnt + ' Lektionen)'
+          ? 'Meine Stimme (' + sCnt + ' Lektionen)'
           : 'Sprechen-Studio';
 
     return (
@@ -70,7 +70,7 @@ window.DLSprechenModule = (function () {
           '<button type="button" role="tab" aria-selected="' + isStart + '" class="' + (isStart ? 'is-active' : '') + '" data-sptab="start">Übersicht</button>' +
           '<button type="button" role="tab" aria-selected="' + isPhon + '" class="' + (isPhon ? 'is-active' : '') + '" data-sptab="phonetik">1 · Phonetik (' + pCnt + ')</button>' +
           '<button type="button" role="tab" aria-selected="' + isSh + '" class="' + (isSh ? 'is-active' : '') + '" data-sptab="shadowing">2 · Shadowing (' + sCnt + ')</button>' +
-          '<button type="button" role="tab" aria-selected="' + isAuf + '" class="' + (isAuf ? 'is-active' : '') + '" data-sptab="aufnehmen">3 · Aufnehmen (' + sCnt + ')</button>' +
+          '<button type="button" role="tab" aria-selected="' + isAuf + '" class="' + (isAuf ? 'is-active' : '') + '" data-sptab="aufnehmen">3 · Meine Stimme (' + sCnt + ')</button>' +
         '</div>' +
       '</div>'
     );
@@ -144,14 +144,14 @@ window.DLSprechenModule = (function () {
             '<div class="level-card-band">' +
               '<div class="level-card-band-left">' +
                 '<span class="level-chip">A1–B2</span>' +
-                '<span class="level-card-heading">3 · Aufnehmen &amp; Vergleichen</span>' +
+                '<span class="level-card-heading">3 · Meine Stimme</span>' +
               '</div>' +
               '<span class="badge" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28)">' + sCnt + ' Lektionen</span>' +
             '</div>' +
             '<div class="level-card-body">' +
-              '<div class="level-card-sub">Sicher und ohne Druck allein sprechen: Original hören, selbst aufnehmen und <strong>„Modell → Ich“</strong> direkt vergleichen.</div>' +
+              '<div class="level-card-sub">Wie klingt meine Stimme eigentlich auf Deutsch? Nimm dich kurz auf, vergleiche direkt mit dem Original und sprich Schritt für Schritt sicherer!</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-                '<button type="button" class="btn btn-primary btn-sm" data-sptab="aufnehmen">Aufnahmestudio öffnen →</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-sptab="aufnehmen">Meine Stimme testen →</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -274,7 +274,7 @@ window.DLSprechenModule = (function () {
       if (view === 'sprechen') {
         if (sp.tab === 'phonetik') return 'Sprechen / Phonetik';
         if (sp.tab === 'shadowing') return 'Sprechen / Shadowing';
-        if (sp.tab === 'aufnehmen') return 'Sprechen / Aufnehmen & Vergleichen';
+        if (sp.tab === 'aufnehmen') return 'Sprechen / Meine Stimme';
         return 'Sprechen';
       }
       if (view === 'shadowing-lesson' && window.DLShadowingModule) {
