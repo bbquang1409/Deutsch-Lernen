@@ -556,7 +556,11 @@
     else if (st.view === 'wort-redewendungen') label = 'Wortschatz / Redewendungen & Ausdrücke';
     else if (st.view === 'schreiben') label = 'Schreiben';
     else if (st.view === 'schr-task') label = 'Schreiben ' + st.schrLevel;
-    else if (st.view === 'schreiben-werkstatt') label = 'Schreiben / Schreibwerkstatt';
+    else if (st.view === 'schreiben-werkstatt') {
+      label = (window.DLSchreibwerkstattModule && window.DLSchreibwerkstattModule.getCrumb)
+        ? window.DLSchreibwerkstattModule.getCrumb()
+        : 'Schreiben / Schreibwerkstatt';
+    }
     else if (st.view === 'sonstiges') label = 'Sonstiges & Extras';
     else if (st.view === 'merkbox') label = 'Merkbox';
     else if (st.view === 'results') label = 'Meine Ergebnisse';
@@ -580,7 +584,41 @@
 
     const crumb = $('crumb');
     if (crumb) {
-      crumb.innerHTML = '<span class="crumb-root">Deutsch-Lernen</span><span>/</span><strong>' + esc(label) + '</strong>';
+      const parts = String(label || '').split(' / ').filter(Boolean);
+      const htmlParts = [];
+      if (st.view === 'hub') {
+        htmlParts.push('<span class="crumb-root">Deutsch-Lernen</span>');
+      } else {
+        htmlParts.push('<button type="button" class="crumb-btn crumb-root" data-crumb-go="hub">Deutsch-Lernen</button>');
+      }
+      parts.forEach((seg, idx) => {
+        htmlParts.push('<span class="crumb-sep">/</span>');
+        if (idx < parts.length - 1) {
+          htmlParts.push('<button type="button" class="crumb-btn" data-crumb-idx="' + idx + '">' + esc(seg) + '</button>');
+        } else {
+          htmlParts.push('<strong>' + esc(seg) + '</strong>');
+        }
+      });
+      crumb.innerHTML = htmlParts.join('');
+      const rootBtn = crumb.querySelector('[data-crumb-go="hub"]');
+      if (rootBtn) rootBtn.onclick = () => go('hub');
+      crumb.querySelectorAll('[data-crumb-idx]').forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.crumbIdx);
+          if (st.view === 'schreiben-werkstatt' && idx === 1 && window.DLSchreibwerkstattModule) {
+            window.DLSchreibwerkstattModule.closeUnit(moduleApi());
+            return;
+          }
+          if (idx === 0) {
+            const areaTarget = activeAreaForView(st.view);
+            if (areaTarget && areaTarget !== 'hub') {
+              openAreaStart(areaTarget);
+              return;
+            }
+          }
+          goBackAction();
+        };
+      });
     }
 
     const back = $('btnBack');
@@ -588,11 +626,18 @@
     const floatRail = $('floatingRail');
     const floatBack = $('btnFloatBack');
     const floatTop = $('btnFloatTop');
-    const isDetail = ['gram-topic', 'gram-praefixe', 'gram-lab', 'wort-topic', 'wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen', 'schr-task', 'lesen-item', 'phon-item', 'shadowing-lesson', 'spiele-play', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
+    const isDetail = ['gram-topic', 'gram-praefixe', 'gram-lab', 'wort-topic', 'wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen', 'schr-task', 'schreiben-werkstatt', 'lesen-item', 'phon-item', 'shadowing-lesson', 'spiele-play', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
     const goBackAction = () => {
       if (st.view === 'gram-topic' || st.view === 'gram-praefixe' || st.view === 'gram-lab') go('grammatik');
       else if (st.view.startsWith('wort-')) go('wortschatz');
       else if (st.view === 'schr-task') go('schreiben');
+      else if (st.view === 'schreiben-werkstatt') {
+        if (window.DLSchreibwerkstattModule && window.DLSchreibwerkstattModule.inUnit()) {
+          window.DLSchreibwerkstattModule.closeUnit(moduleApi());
+        } else {
+          go('schreiben');
+        }
+      }
       else if (st.view === 'lesen-item') go('lesen');
       else if (st.view === 'phon-item' || st.view === 'shadowing-lesson') go('sprechen');
       else if (st.view === 'spiele-play') go('spiele');
@@ -2543,7 +2588,7 @@
 
   /* ── DISPATCH ─────────────────────────────────────────────────────────── */
   function moduleApi() {
-    return { st, esc, app: $('app'), save, go, render, addMerk, speakDe, showToast, openWortCrossword: id => openWortTopic(id, 0, 'kreuzwort') };
+    return { st, esc, app: $('app'), save, go, render, syncChrome, addMerk, speakDe, showToast, openWortCrossword: id => openWortTopic(id, 0, 'kreuzwort') };
   }
 
   function openAreaStart(area) {

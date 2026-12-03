@@ -309,6 +309,7 @@
       b.onclick = () => {
         sw.unitId = b.dataset.swopen;
         renderUnit(api);
+        if (api.syncChrome) api.syncChrome();
         window.scrollTo({ top: 0, behavior: 'instant' });
       };
     });
@@ -481,17 +482,34 @@
     };
 
     const btnBack = document.getElementById('swBackList');
-    if (btnBack) btnBack.onclick = () => { sw.unitId = null; renderHub(api); };
+    if (btnBack) btnBack.onclick = () => { sw.unitId = null; renderHub(api); if (api.syncChrome) api.syncChrome(); };
 
     const btnPrev = document.getElementById('swPrevUnit');
-    if (btnPrev) btnPrev.onclick = () => { sw.unitId = list[idx - 1].id; renderUnit(api); window.scrollTo({ top: 0, behavior: 'instant' }); };
+    if (btnPrev) btnPrev.onclick = () => { sw.unitId = list[idx - 1].id; renderUnit(api); if (api.syncChrome) api.syncChrome(); window.scrollTo({ top: 0, behavior: 'instant' }); };
 
     const btnNext = document.getElementById('swNextUnit');
-    if (btnNext) btnNext.onclick = () => { sw.unitId = list[idx + 1].id; renderUnit(api); window.scrollTo({ top: 0, behavior: 'instant' }); };
+    if (btnNext) btnNext.onclick = () => { sw.unitId = list[idx + 1].id; renderUnit(api); if (api.syncChrome) api.syncChrome(); window.scrollTo({ top: 0, behavior: 'instant' }); };
   }
 
   window.DLSchreibwerkstattModule = {
     count: totalUnitsCount,
+    inUnit() {
+      return Boolean(sw.unitId);
+    },
+    closeUnit(api) {
+      sw.unitId = null;
+      if (api) {
+        renderHub(api);
+        if (api.syncChrome) api.syncChrome();
+      }
+    },
+    getCrumb() {
+      if (sw.unitId) {
+        const found = findUnit(sw.unitId);
+        if (found) return 'Schreiben / Schreibwerkstatt / ' + found.unit.title;
+      }
+      return 'Schreiben / Schreibwerkstatt';
+    },
     openLevel(lv) {
       sw.tab = lv || 'A1';
       sw.unitId = null;
