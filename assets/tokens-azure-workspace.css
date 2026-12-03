@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Azure Workspace Refined — Design Tokens v2.0
+   Base aesthetic reference: SZM Azure Workspace Deep Edition
+   Engineering upgrades synthesized from:
+     - Radix Colors (12-step tinted semantic scale)
+     - Vercel Web Interface Guidelines (concentric radii, tabular-nums, touch targets)
+     - Impeccable (surface roles, typography rhythm, operate/read vs focus modes)
+     - Jakub Krehel / B2B SaaS UX (motion curves, reduced-motion, resilient states)
+
+   Usage:
+     - Standalone web app: default :root tokens apply automatically.
+     - Embedded module (tab inside host app): add data-embed="tab" on module root
+       to hide duplicate chrome and inherit host theme variables cleanly.
+     - Exam / Reading Focus mode: add data-mode="exam-focus" on workspace root.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. 12-Step Tinted Cool-Blue Neutral Scale (Hue ~215deg)
+        Eliminates ad-hoc pale blues and creates strict elevation hierarchy.
+     ------------------------------------------------------------------------ */
+  --az-1: #f9fbff;  /* Topbar / lightest elevated mist */
+  --az-2: #edf3fc;  /* Primary app canvas (SZM signature canvas) */
+  --az-3: #e5effb;  /* Subtle component fill / table head / chip default */
+  --az-4: #dce8f8;  /* Component hover fill */
+  --az-5: #cfe0f5;  /* Component active / selected soft fill */
+  --az-6: #dce6f4;  /* Passive border: cards, table rows, subtle dividers */
+  --az-7: #c5d7ee;  /* Interactive border: inputs, secondary buttons, controls */
+  --az-8: #9ebce2;  /* Strong / hover interactive border */
+  --az-9: #3b6dbb;  /* Primary solid accent (core cobalt) */
+  --az-10: #294e91; /* Deep accent / primary hover (deep azure) */
+  --az-11: #4a638a; /* Secondary / muted ink (WCAG AA >= 5.2:1 on --az-2 & white) */
+  --az-12: #142b50; /* Primary high-contrast ink (SZM signature navy) */
+
+  /* ------------------------------------------------------------------------
+     2. Semantic Surface, Ink & Border Aliases
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--az-2);
+  --bg-topbar: var(--az-1);
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: var(--az-3);
+  --bg-surface-hover: #f3f7fe;
+  --bg-surface-active: var(--az-5);
+
+  --ink-primary: var(--az-12);
+  --ink-secondary: var(--az-11);
+  --ink-subtle: #5c7499;         /* Use on #ffffff only (>= 4.6:1 AA) */
+  --ink-on-brand: #ffffff;
+  --ink-on-brand-muted: #dbeaff; /* High-legibility pale tint on deep azure */
+
+  --border-subtle: var(--az-6);
+  --border-control: var(--az-7);
+  --border-strong: var(--az-8);
+  --border-on-brand: rgba(255, 255, 255, 0.24);
+
+  /* ------------------------------------------------------------------------
+     3. Brand & Controlled-Depth Gradients (20-80% Visual Range)
+        Reserve gradients strictly for signature surfaces (sidebar, hero,
+        section band, primary CTA). Keep dense workspaces flat & crisp.
+     ------------------------------------------------------------------------ */
+  --brand-deep: #294e91;
+  --brand-mid: #3b6dbb;
+  --brand-soft: #5484c5;
+  --brand-highlight: #8dc4ff;
+
+  --grad-sidebar: linear-gradient(165deg, #294e91 0%, #3b6dbb 72%, #4a7ec2 100%);
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --grad-band: linear-gradient(115deg, #30599b 0%, #4d7ec0 100%);
+  --grad-cta: linear-gradient(110deg, #2f5a9e 0%, #4b7cc0 100%);
+  --grad-cta-hover: linear-gradient(110deg, #264c89 0%, #3d6eb3 100%);
+  --grad-progress: linear-gradient(90deg, #295ab8 0%, #63a2f7 100%);
+
+  /* ------------------------------------------------------------------------
+     4. Tab & Neutral Progress Tokens (Strict Azure Family)
+        Navigation, tabs, and pre-grading progress stay strictly within
+        dark/light shades of blue — never green/red/orange.
+     ------------------------------------------------------------------------ */
+  --tab-bar-bg: var(--az-3);
+  --tab-bar-border: var(--az-6);
+  --tab-idle-bg: transparent;
+  --tab-idle-ink: var(--az-11);
+  --tab-hover-bg: var(--az-4);
+  --tab-hover-ink: var(--brand-deep);
+  --tab-active-bg: var(--brand-deep);
+  --tab-active-ink: #ffffff;
+
+  --state-answered-bg: var(--az-4);
+  --state-answered-border: var(--brand-soft);
+  --state-answered-ink: var(--brand-deep);
+  --state-current-bg: var(--brand-deep);
+  --state-current-ink: #ffffff;
+
+  /* ------------------------------------------------------------------------
+     5. Semantic Feedback Colors (STRICT USAGE POLICY — WCAG AA Verified)
+        - Good (Green): ONLY for correct answers during grading/correction.
+        - Bad (Red): ONLY for wrong answers during grading or critical errors/warnings.
+        - Warn (Amber/Orange): ONLY for warnings (e.g., low timer, review flag, alerts).
+        - Info (Azure): Default neutral badge/notice in standard UI.
+     ------------------------------------------------------------------------ */
+  --status-good-bg: #e3f4ec;
+  --status-good-border: #b7e2ce;
+  --status-good-ink: #175e42;
+
+  --status-warn-bg: #fff2db;
+  --status-warn-border: #f0d096;
+  --status-warn-ink: #7d4d0b;
+
+  --status-bad-bg: #fce8ea;
+  --status-bad-border: #f2bfc5;
+  --status-bad-ink: #9e2b39;
+
+  --status-info-bg: #e6f0fd;
+  --status-info-border: #c2d8f6;
+  --status-info-ink: #244f94;
+
+  /* ------------------------------------------------------------------------
+     6. Pedagogical Article Badges (Default Azure Shades + Mandatory Text Label)
+        Keep Wortschatz/Grammatik UI cohesive in blue shades unless a specific
+        exercise explicitly requests color-coded gender hints.
+     ------------------------------------------------------------------------ */
+  --de-article-bg: var(--az-3);
+  --de-article-border: var(--az-7);
+  --de-article-ink: var(--brand-deep);
+
+  /* ------------------------------------------------------------------------
+     6. Typography (Vietnamese Diacritics + German Umlauts/ß Ready)
+     ------------------------------------------------------------------------ */
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type Scale — avoids unreadable 9-10px micro-text */
+  --text-xs: 0.75rem;      /* 12px: eyebrows, table headers, compact badges */
+  --text-sm: 0.875rem;     /* 14px: primary UI density, forms, tables */
+  --text-base: 0.9375rem;  /* 15px: comfortable learner body & explanations */
+  --text-read: 1rem;       /* 16px: long-form Lesen / Hören transcript passages */
+  --text-lg: 1.1875rem;    /* 19px: section headings (h2) */
+  --text-xl: 1.5rem;       /* 24px: sub-hero / modal headings */
+  --text-2xl: clamp(1.625rem, 1.35rem + 1vw, 2rem);      /* 26-32px: page h1 */
+  --text-hero-stat: clamp(2.75rem, 2rem + 2.5vw, 4.25rem);
+
+  --leading-tight: 1.2;
+  --leading-ui: 1.5;
+  --leading-read: 1.7;
+  --measure-read: 66ch;
+
+  /* ------------------------------------------------------------------------
+     7. Spacing Scale (4px Base Grid)
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ------------------------------------------------------------------------
+     8. Concentric Radius Scale (outer = inner + padding when nested)
+     ------------------------------------------------------------------------ */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* ------------------------------------------------------------------------
+     9. Elevation & Focus Craft (Tinted Navy Shadows, Never Muddy Black)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(20, 43, 80, 0.05);
+  --shadow-sm: 0 1px 2px rgba(20, 43, 80, 0.04), 0 6px 18px -4px rgba(29, 76, 147, 0.08);
+  --shadow-hero: 0 12px 28px -6px rgba(29, 76, 147, 0.22);
+  --shadow-dialog: 0 24px 64px -12px rgba(20, 43, 80, 0.28);
+
+  --focus-ring-color: rgba(59, 109, 187, 0.38);
+  --focus-ring: 0 0 0 3px var(--focus-ring-color);
+
+  /* ------------------------------------------------------------------------
+     10. Layout & Interactive Targets
+     ------------------------------------------------------------------------ */
+  --sidebar-width: 232px;
+  --topbar-height: 64px;
+  --content-max: 1440px;
+  --control-height: 38px;
+  --touch-min: 44px;
+
+  /* ------------------------------------------------------------------------
+     11. Motion Tokens (Intentional & Snappy)
+     ------------------------------------------------------------------------ */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+}
+
+/* ==========================================================================
+   Base & Accessibility Primitives
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums,
+[data-numeric],
+time,
+.stat-value,
+.score-input,
+.exam-timer {
+  font-variant-numeric: tabular-nums;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-mid);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+/* Comfortable touch targets on coarse pointer / mobile devices */
+@media (pointer: coarse) {
+  :root {
+    --control-height: 44px;
+  }
+}
+
+/* Respect reduced-motion preference globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Embed Mode Contract — Seamless Tab Integration
+   Apply data-embed="tab" on a standalone module root (e.g., Exam Prep A1-B2)
+   when mounted inside a host German-learning workspace tab.
+   ========================================================================== */
+[data-embed="tab"] {
+  --bg-canvas: transparent;
+  background: transparent;
+  min-height: 0;
+}
+
+[data-embed="tab"] .app-sidebar,
+[data-embed="tab"] .app-topbar,
+[data-embed="tab"] [data-standalone-only] {
+  display: none !important;
+}
+
+[data-embed="tab"] .app-shell {
+  display: block;
+  min-height: 0;
+}
+
+[data-embed="tab"] .app-content {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Exam / Reading Focus Mode — Calm High-Concentration Surface
+   Apply data-mode="exam-focus" during timed Prüfung / Lesen / Hören tasks.
+   ========================================================================== */
+[data-mode="exam-focus"] .app-sidebar,
+[data-mode="exam-focus"] [data-hide-in-focus] {
+  display: none !important;
+}
+
+[data-mode="exam-focus"] .reading-passage {
+  font-size: var(--text-read);
+  line-height: var(--leading-read);
+  max-width: var(--measure-read);
+}
+
+/* ==========================================================================
+   Skeleton Shimmer Utility (Loading State Standard)
+   ========================================================================== */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(
+    90deg,
+    var(--az-3) 25%,
+    var(--az-4) 50%,
+    var(--az-3) 75%
+  );
+  background-size: 200% 100%;
+  animation: az-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes az-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
