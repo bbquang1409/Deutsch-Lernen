@@ -842,7 +842,7 @@
   /* ── VIEW 2: GRAMMATIK LIST (STARTPAGE + DIMENSIONAL CARDS) & TRAINER ── */
   function renderGramList() {
     const showC1 = canSeeC1();
-    const levels = showC1 ? ['A1-A2', 'B1', 'B2', 'C1'] : ['A1-A2', 'B1', 'B2'];
+    const levels = showC1 ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2'];
     const visibleGram = showC1 ? GRAM : GRAM.filter(x => x.level !== 'C1');
     const isStart = !levels.includes(st.gramLevel);
     const v1Map = window.DL_GRAMMATIK_V1_UEB || {};
@@ -866,7 +866,8 @@
 
     if (isStart) {
       const levelDescs = {
-        'A1-A2': 'Grundlagen sicher beherrschen: Artikel, Nominativ/Akkusativ, Negation, Verbposition, Perfekt & Wechselpräpositionen.',
+        'A1': 'Grundlagen von Anfang an: Artikel, Nominativ/Akkusativ, Negation, Verbposition, Modalverben, Pronomen & Zeitangaben.',
+        'A2': 'Sicher im Alltag & Beruf: Kasus-Training (Dativ), Perfekt & Zeitformen, Verben mit Akk./Dat., Reflexivpronomen & Wechselpräpositionen.',
         'B1': 'Komplexer Satzbau für Alltag & Beruf: Nebensätze, Relativsätze, Passiv, Konjunktiv II, Adjektivdeklination & TeKaMoLo.',
         'B2': 'Präziser Ausdruck & Prüfungssprache: Indirekte Rede, zweiteilige Konnektoren, Partizipialattribute & Nominalisierung.',
         'C1': 'Akademisches & gehobenes Deutsch: Subjektive Modalverben, Funktionsverbgefüge, modales Partizip & Modalpartikeln.'
@@ -981,7 +982,7 @@
             '</section>';
           }).join('')
         : '<div class="empty-box"><p style="color:#526b91;margin:0">Kein passendes Grammatik-Thema gefunden.</p></div>') +
-      ((!q && ['A1-A2', 'B1', 'B2'].includes(st.gramLevel))
+      ((!q && ['A2', 'B1', 'B2'].includes(st.gramLevel))
         ? '<section class="group-block">' +
             '<div class="group-block-head"><h2>Visuelles Spezial-Modul</h2><span>A2 – B2</span></div>' +
             '<div class="card-grid is-2col">' +

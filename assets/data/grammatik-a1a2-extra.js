@@ -5,7 +5,7 @@
 (window.DL_GRAMMATIK = window.DL_GRAMMATIK || []).push(
   {
     id: 'a1-nomen-artikel',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Nomen & Artikel',
     title: 'Nomen & Artikel (der · die · das)',
     sub: 'Genus-Signale · Komposita · Pluralformen',
@@ -106,7 +106,7 @@
 
   {
     id: 'a1-artikel-best-unbest',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Nomen & Artikel',
     title: 'Bestimmte & unbestimmte Artikel',
     sub: 'ein/eine (neu) vs. der/die/das (bekannt) · Nullartikel',
@@ -206,7 +206,7 @@
 
   {
     id: 'a1-kasus-training',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Nomen & Artikel',
     title: 'Kasus-Training (Nom. · Akk. · Dat.)',
     sub: 'Alle drei Fälle sicher unterscheiden · Dativ-Signal -m / -r / -n',
@@ -302,7 +302,7 @@
 
   {
     id: 'a1-zahlen',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Grundlagen & Zeit',
     title: 'Zahlen (Kardinal- & Ordinalzahlen)',
     sub: 'Einer vor Zehner · Datum (am 3. Mai) · Brüche & Preise',
@@ -392,7 +392,7 @@
 
   {
     id: 'a1-personalpronomen',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Pronomen',
     title: 'Personalpronomen (Nom. · Akk. · Dat.)',
     sub: 'ich → mich → mir · du → dich → dir · er/sie/es',
@@ -485,7 +485,7 @@
 
   {
     id: 'a1-possessiv',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Pronomen',
     title: 'Possessivartikel (mein · dein · sein · ihr)',
     sub: 'Besitzer (Stamm) vs. Nomen (Endung)',
@@ -576,7 +576,7 @@
 
   {
     id: 'a2-welche-diese',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Pronomen',
     title: 'welche- & diese- (Frage & Hinweis)',
     sub: 'Gleiche Endungen wie der/die/das · welch- / dies-',
@@ -665,7 +665,7 @@
 
   {
     id: 'a2-reflexiv',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Pronomen',
     title: 'Reflexivpronomen (mich · dich · sich · mir)',
     sub: 'Akkusativ (Standard) vs. Dativ (mit zweitem Objekt)',
@@ -753,7 +753,7 @@
 
   {
     id: 'a2-verben-akk-dat',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Verben & Zeiten',
     title: 'Verben mit Akkusativ & Dativ',
     sub: 'Reine Dativ-Verben (helfen, danken, gehören) vs. Akkusativ-Verben',
@@ -837,7 +837,7 @@
 
   {
     id: 'a2-praepositionen',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Präpositionen',
     title: 'Präpositionen A1–A2 (Akk. & Dat.)',
     sub: 'für/ohne/durch/gegen/um (Akk.) · mit/nach/aus/zu/von/bei/seit (Dat.)',

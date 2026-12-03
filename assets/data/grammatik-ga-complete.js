@@ -13,7 +13,7 @@
     /* ── 1. A1–A2: MODALVERBEN & VOKALWECHSEL (GA A1–B1 Kap. 4–6) ────────── */
     {
       id: 'a1-modalverben',
-      level: 'A1-A2',
+      level: 'A1',
       group: 'Verben',
       title: 'Modalverben & Verben mit Vokalwechsel',
       sub: 'können · müssen · dürfen · sollen · wollen · mögen + e→i/ie, a→ä',
@@ -88,7 +88,7 @@
     /* ── 2. A1–A2: POSITIONS- & DIREKTIONALADVERBIEN (GA A1–B1 Kap. 43 / B2–C1 Kap. 76) */
     {
       id: 'a2-positions-direktional',
-      level: 'A1-A2',
+      level: 'A2',
       group: 'Präpositionen',
       title: 'Positions- & Direktionaladverbien (hin · her · rein · raus)',
       sub: 'da/dort vs. dahin/dorthin · drinnen/draußen vs. rein/raus/rauf/runter',

@@ -12,7 +12,7 @@ window.DL_GRAMMATIK = [
      ═══════════════════════════════════════════════════════════════════════ */
   {
     id: 'a1-nom-akk',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Nomen & Artikel',
     title: 'Nominativ & Akkusativ',
     sub: 'Subjekt (Wer?) vs. Objekt (Wen/Was?) · der → den',
@@ -109,7 +109,7 @@ window.DL_GRAMMATIK = [
 
   {
     id: 'a1-negation',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Nomen & Artikel',
     title: 'Negation: nicht vs. kein',
     sub: 'Nomen ohne Artikel verneinen vs. Verben & Adjektive',
@@ -208,7 +208,7 @@ window.DL_GRAMMATIK = [
 
   {
     id: 'a1-satzstruktur',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Satzbau',
     title: 'Verb auf Position 2 & Satzklammer',
     sub: 'Inversion · Trennbare Verben · Modalverben',
@@ -310,7 +310,7 @@ window.DL_GRAMMATIK = [
 
   {
     id: 'a2-perfekt',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Verben',
     title: 'Deutsche Zeitformen (Präsens · Perfekt · Präteritum · Futur)',
     sub: 'Alle Zeitformen mit interaktivem Zeitstrahl, Konjugation & 130 Übungen',
@@ -407,7 +407,7 @@ window.DL_GRAMMATIK = [
 
   {
     id: 'a2-wechselpraep',
-    level: 'A1-A2',
+    level: 'A2',
     group: 'Präpositionen',
     title: 'Wechselpräpositionen (Wo? / Wohin?)',
     sub: 'in, an, auf, unter, über, vor, hinter, neben, zwischen',
@@ -503,7 +503,7 @@ window.DL_GRAMMATIK = [
 
   {
     id: 'a1-zeitangaben',
-    level: 'A1-A2',
+    level: 'A1',
     group: 'Präpositionen',
     title: 'Zeitangaben: am · um · im',
     sub: 'Tage, Uhrzeiten, Monate & die Ausnahme „in der Nacht“',
