@@ -481,7 +481,10 @@
       const g = GRAM.find(x => x.id === st.gramId);
       label = 'Grammatik / ' + (g ? g.title : '');
     } else if (st.view === 'gram-praefixe') label = 'Grammatik / Trennbare Präfixe';
-    else if (st.view === 'wortschatz') label = 'Wortschatz';
+    else if (st.view === 'gram-lab') {
+      const lab = GRAM_LABS.find(x => x.id === st.gramLabId);
+      label = 'Grammatik / ' + (lab ? lab.title : 'Interaktives Labor');
+    } else if (st.view === 'wortschatz') label = 'Wortschatz';
     else if (st.view === 'wort-topic') {
       const t = findWortTopic(st.wortId);
       label = 'Wortschatz ' + (t ? t.level + ' / ' + t.title : '');
@@ -522,9 +525,9 @@
     const floatRail = $('floatingRail');
     const floatBack = $('btnFloatBack');
     const floatTop = $('btnFloatTop');
-    const isDetail = ['gram-topic', 'gram-praefixe', 'wort-topic', 'wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen', 'schr-task', 'lesen-item', 'phon-item', 'shadowing-lesson', 'spiele-play', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
+    const isDetail = ['gram-topic', 'gram-praefixe', 'gram-lab', 'wort-topic', 'wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen', 'schr-task', 'lesen-item', 'phon-item', 'shadowing-lesson', 'spiele-play', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
     const goBackAction = () => {
-      if (st.view === 'gram-topic' || st.view === 'gram-praefixe') go('grammatik');
+      if (st.view === 'gram-topic' || st.view === 'gram-praefixe' || st.view === 'gram-lab') go('grammatik');
       else if (st.view.startsWith('wort-')) go('wortschatz');
       else if (st.view === 'schr-task') go('schreiben');
       else if (st.view === 'lesen-item') go('lesen');
@@ -840,6 +843,49 @@
   }
 
   /* ── VIEW 2: GRAMMATIK LIST (STARTPAGE + DIMENSIONAL CARDS) & TRAINER ── */
+  const GRAM_LABS = [
+    {
+      id: 'adjektiv-ice',
+      tile: 'ICE',
+      levels: ['A2', 'B1', 'B2'],
+      badge: 'A2–B2 · Interaktiv',
+      title: 'Adjektivdeklination · ICE',
+      sub: '„Die Endung fährt mit.“ — Interaktive Zug-Metapher für bestimmte, unbestimmte & Nullartikel.',
+      src: 'assets/labs/adjektivdeklination-ice.html'
+    },
+    {
+      id: 'zeitangaben',
+      tile: '⏰',
+      levels: ['A1', 'A2'],
+      badge: 'A1–A2 · Interaktiv + Audio',
+      title: 'Zeitangaben & Uhrzeit Interaktiv',
+      sub: 'Interaktive Uhr (Viertel vor/nach, halb), Tageszeiten, Präpositionen am/um/im & Übungen.',
+      src: 'assets/labs/zeitangaben.html'
+    }
+  ];
+
+  function openGramLab(id) {
+    st.gramLabId = id;
+    go('gram-lab');
+  }
+
+  function renderGramLab() {
+    const lab = GRAM_LABS.find(x => x.id === st.gramLabId) || GRAM_LABS[0];
+    $('app').innerHTML =
+      '<div class="page-head is-start">' +
+        '<div class="page-head-main">' +
+          '<span class="page-eyebrow">Grammatik · Interaktives Labor · ' + esc(lab.badge) + '</span>' +
+          '<h1 class="page-title">' + esc(lab.title) + '</h1>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<a class="btn btn-sm" href="' + esc(lab.src) + '" target="_blank" rel="noopener" style="border-color:transparent">↗ Im neuen Tab</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="gram-lab-shell">' +
+        '<iframe class="gram-lab-frame" src="' + esc(lab.src) + '" title="' + esc(lab.title) + '" loading="eager"></iframe>' +
+      '</div>';
+  }
+
   function renderGramList() {
     const showC1 = canSeeC1();
     const levels = showC1 ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2'];
@@ -910,21 +956,36 @@
           '</div>' +
         '</section>' +
         '<section class="group-block">' +
-          '<div class="group-block-head"><h2>Visuelles Spezial-Modul</h2><span>A2 – B2</span></div>' +
-          '<div class="card-grid is-2col">' +
+          '<div class="group-block-head"><h2>Interaktive Grammatik-Labore</h2><span>3 Labore · A1 – B2</span></div>' +
+          '<div class="card-grid">' +
             '<button type="button" class="topic-card" id="btnGramPraefixe">' +
               '<div class="topic-card-top">' +
                 '<span class="topic-tile">10</span>' +
                 '<div>' +
                   '<div class="topic-card-title">Trennbare Präfixe (10 Grundrichtungen)</div>' +
-                  '<div class="topic-card-sub">an-, ein-, auf-, ab-, zu-, aus-, mit-, vor-, nach-, um- mit Illustrationen, Raum-Diagrammen &amp; Vergleichstabelle</div>' +
+                  '<div class="topic-card-sub">an-, ein-, auf-, ab-, zu-, aus-, mit-, vor-, nach-, um- mit Illustrationen, Raum-Diagrammen &amp; Vergleich</div>' +
                 '</div>' +
               '</div>' +
               '<div class="topic-card-foot">' +
-                '<span class="badge">Visuell · 10 Präfixe + Vergleich</span>' +
+                '<span class="badge">A2–B2 · 10 Präfixe + Vergleich</span>' +
                 '<span>Öffnen →</span>' +
               '</div>' +
             '</button>' +
+            GRAM_LABS.map(lab =>
+              '<button type="button" class="topic-card" data-glab="' + lab.id + '">' +
+                '<div class="topic-card-top">' +
+                  '<span class="topic-tile">' + lab.tile + '</span>' +
+                  '<div>' +
+                    '<div class="topic-card-title">' + esc(lab.title) + '</div>' +
+                    '<div class="topic-card-sub">' + esc(lab.sub) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="topic-card-foot">' +
+                  '<span class="badge">' + esc(lab.badge) + '</span>' +
+                  '<span>Öffnen →</span>' +
+                '</div>' +
+              '</button>'
+            ).join('') +
           '</div>' +
         '</section>';
 
@@ -933,6 +994,9 @@
       });
       const btnPf = $('btnGramPraefixe');
       if (btnPf) btnPf.onclick = () => go('gram-praefixe');
+      document.querySelectorAll('[data-glab]').forEach(b => {
+        b.onclick = () => openGramLab(b.dataset.glab);
+      });
       return;
     }
 
@@ -2384,7 +2448,7 @@
 
     const isFocusTask = ['gram-topic', 'wort-topic', 'schr-task', 'merkbox', 'shadowing-lesson', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
     $('app').classList.toggle('is-focus-task', isFocusTask);
-    $('app').classList.toggle('is-wide', st.view === 'lesen-item' || st.view.startsWith('spiele'));
+    $('app').classList.toggle('is-wide', st.view === 'lesen-item' || st.view === 'gram-lab' || st.view.startsWith('spiele'));
 
     syncChrome();
 
@@ -2392,6 +2456,7 @@
     else if (st.view === 'grammatik') renderGramList();
     else if (st.view === 'gram-topic') renderGramTopic();
     else if (st.view === 'gram-praefixe' && window.DLPraefixe) window.DLPraefixe.render(moduleApi());
+    else if (st.view === 'gram-lab') renderGramLab();
     else if (st.view === 'wortschatz') renderWortList();
     else if (st.view === 'wort-topic') renderWortTopic();
     else if (['wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen'].includes(st.view) && window.DLWortExtra) {
