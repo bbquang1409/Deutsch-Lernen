@@ -5,7 +5,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-arbeit-und-beruf-a1",
     "level": "A1",
     "title": "Arbeit und Beruf",
-    "sourceFile": "A1A2/Wortschatz/A1/Arbeit-und-Beruf-A1.html",
     "words": [
       {
         "art": "",
@@ -385,7 +384,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-datum-jahreszeiten-wetter-a1",
     "level": "A1",
     "title": "Datum – Jahreszeiten – Wetter",
-    "sourceFile": "A1A2/Wortschatz/A1/Datum-Jahreszeiten-Wetter-A1.html",
     "words": [
       {
         "art": "die",
@@ -621,7 +619,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-einkaufen-a1",
     "level": "A1",
     "title": "Essen und Trinken: Einkaufen",
-    "sourceFile": "A1A2/Wortschatz/A1/Einkaufen-A1.html",
     "words": [
       {
         "art": "das",
@@ -1175,7 +1172,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-restaurant-imbiss-einladung-a1",
     "level": "A1",
     "title": "Essen und Trinken: Restaurant – Imbiss – Einladung",
-    "sourceFile": "A1A2/Wortschatz/A1/Restaurant-Imbiss-Einladung-A1.html",
     "words": [
       {
         "art": "das",
@@ -1573,7 +1569,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-familie-und-freunde-a1",
     "level": "A1",
     "title": "Familie und Freunde",
-    "sourceFile": "A1A2/Wortschatz/A1/Familie-und-Freunde-A1.html",
     "words": [
       {
         "art": "die",
@@ -1923,7 +1918,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-kommunikation-freizeit-a1",
     "level": "A1",
     "title": "Kommunikation – Freizeit",
-    "sourceFile": "A1A2/Wortschatz/A1/Kommunikation-Freizeit-A1.html",
     "words": [
       {
         "art": "der",
@@ -2459,7 +2453,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-koerper-gesundheit-a1",
     "level": "A1",
     "title": "Körper – Hygiene – Gesundheit – Krankheit",
-    "sourceFile": "A1A2/Wortschatz/A1/Koerper-Gesundheit-A1.html",
     "words": [
       {
         "art": "der",
@@ -2725,7 +2718,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-lernen-a1",
     "level": "A1",
     "title": "Lernen",
-    "sourceFile": "A1A2/Wortschatz/A1/Lernen-A1.html",
     "words": [
       {
         "art": "die",
@@ -3123,7 +3115,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-personen-a1",
     "level": "A1",
     "title": "Person",
-    "sourceFile": "A1A2/Wortschatz/A1/Personen-A1.html",
     "words": [
       {
         "art": "der",
@@ -3413,7 +3404,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-post-telefon-bank-polizei-a1",
     "level": "A1",
     "title": "Post – Telefon – Bank – Ämter – Polizei",
-    "sourceFile": "A1A2/Wortschatz/A1/Post-Telefon-Bank-Polizei-A1.html",
     "words": [
       {
         "art": "die",
@@ -3733,7 +3723,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-verkehr-a1",
     "level": "A1",
     "title": "Verkehr",
-    "sourceFile": "A1A2/Wortschatz/A1/Verkehr-A1.html",
     "words": [
       {
         "art": "das",
@@ -4083,7 +4072,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-wohnen-a1",
     "level": "A1",
     "title": "Wohnen",
-    "sourceFile": "A1A2/Wortschatz/A1/Wohnen-A1.html",
     "words": [
       {
         "art": "das",
@@ -4475,7 +4463,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-woerter-und-grammatik-a1",
     "level": "A1",
     "title": "Wörter und Grammatik",
-    "sourceFile": "A1A2/Wortschatz/A1/Woerter-und-Grammatik-A1.html",
     "words": [
       {
         "art": "",
@@ -4825,7 +4812,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-zahlen-daten-masse-gewichte-a1",
     "level": "A1",
     "title": "Zahlen – Daten – Maße – Gewichte",
-    "sourceFile": "A1A2/Wortschatz/A1/Zahlen-Daten-Masse-Gewichte-A1.html",
     "words": [
       {
         "art": "",
@@ -4911,7 +4897,6 @@ window.DL_WORTSCHATZ["A1"] = [
     "id": "a1-zeit-uhr-woche-a1",
     "level": "A1",
     "title": "Zeit – Uhr – Woche",
-    "sourceFile": "A1A2/Wortschatz/A1/Zeit-Uhr-Woche-A1.html",
     "words": [
       {
         "art": "die",

@@ -5,7 +5,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel6-auto-und-verkehr-a2",
     "level": "A2",
     "title": "Auto und Verkehr",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel6-Auto-und-Verkehr-A2.html",
     "words": [
       {
         "art": "das",
@@ -331,7 +330,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel9-berufausbildung",
     "level": "A2",
     "title": "Beruf und Ausbildung",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel9-BerufAusbildung.html",
     "words": [
       {
         "art": "der/die",
@@ -639,7 +637,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel10-dienstleistungenbehoerden",
     "level": "A2",
     "title": "Dienstleistungen und Behörden",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel10-DienstleistungenBehoerden.html",
     "words": [
       {
         "art": "das",
@@ -953,7 +950,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel7-einkaufen-a2",
     "level": "A2",
     "title": "Einkaufen: Lebensmittel, Kleidung, andere Produkte",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel7-Einkaufen-A2.html",
     "words": [
       {
         "art": "der",
@@ -1363,7 +1359,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel2-familie-eigenschaften-personen-a2",
     "level": "A2",
     "title": "Familie – Eigenschaften – Personen",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel2-Familie-Eigenschaften-Personen-A2.html",
     "words": [
       {
         "art": "die",
@@ -1581,7 +1576,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel11-freizeitunterhaltung",
     "level": "A2",
     "title": "Freizeit und Unterhaltung",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel11-FreizeitUnterhaltung.html",
     "words": [
       {
         "art": "das",
@@ -1907,7 +1901,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel3-koerper-und-gesundheit-a2",
     "level": "A2",
     "title": "Körper und Gesundheit",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel3-Koerper-und-Gesundheit-A2.html",
     "words": [
       {
         "art": "der",
@@ -2263,7 +2256,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel1-miteinander-sprechen-a2",
     "level": "A2",
     "title": "Miteinander sprechen",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel1-Miteinander-sprechen-A2.html",
     "words": [
       {
         "art": "die",
@@ -2493,7 +2485,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel12-reisennatur",
     "level": "A2",
     "title": "Reisen und Natur",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel12-ReisenNatur.html",
     "words": [
       {
         "art": "der",
@@ -2843,7 +2834,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel8-wirtschaftpolitik",
     "level": "A2",
     "title": "Wirtschaft und Politik",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel8-WirtschaftPolitik.html",
     "words": [
       {
         "art": "die",
@@ -3193,7 +3183,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel4-wohnen-a2",
     "level": "A2",
     "title": "Wohnen",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel4-Wohnen-A2.html",
     "words": [
       {
         "art": "das",
@@ -3591,7 +3580,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel13-woertergrammatik",
     "level": "A2",
     "title": "Zeit – Ort – Art und Weise",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel13-WoerterGrammatik.html",
     "words": [
       {
         "art": "",
@@ -4073,7 +4061,6 @@ window.DL_WORTSCHATZ["A2"] = [
     "id": "a2-kapitel5-zu-hause-a2",
     "level": "A2",
     "title": "Zu Hause",
-    "sourceFile": "A1A2/Wortschatz/A2/Kapitel5-Zu-Hause-A2.html",
     "words": [
       {
         "art": "der",

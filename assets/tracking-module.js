@@ -23,6 +23,9 @@ window.DLTracking = (function () {
     hoeren: 'Hören',
     schreiben: 'Schreiben',
     phonetik: 'Phonetik',
+    sprechen: 'Sprechen',
+    spiele: 'Spiele',
+    raetsel: 'Rätsel',
     merkbox: 'Merkbox'
   };
 
@@ -31,7 +34,8 @@ window.DLTracking = (function () {
     check: 'Übung',
     test: 'Schnelltest',
     exam: 'Prüfung',
-    diktat: 'Diktat'
+    diktat: 'Diktat',
+    finish: 'Abgeschlossen'
   };
 
   let sb = null;
