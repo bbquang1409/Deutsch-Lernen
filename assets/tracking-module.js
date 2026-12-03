@@ -13,6 +13,7 @@ window.DLTracking = (function () {
     anonKey: 'sb_publishable_2JeMwCrxuFXoDDeVqlnGDg_6eOw2Efk'
   };
   const ADMIN_EMAIL = 'baoquang@gmail.com';
+  const ADMIN_EMAILS = ['baoquang@gmail.com', 'baoquangbbq@gmail.com'];
   const GUEST_KEY = 'dl_studio_v2_guest_id';
   const LOCAL_LOG_KEY = 'dl_studio_v2_local_logs';
 
@@ -103,7 +104,7 @@ window.DLTracking = (function () {
   }
 
   function isAdmin() {
-    return !!(currentUser && String(currentUser.email || '').trim().toLowerCase() === ADMIN_EMAIL);
+    return !!(currentUser && ADMIN_EMAILS.includes(String(currentUser.email || '').trim().toLowerCase()));
   }
 
   function notifyAuth() {
@@ -591,7 +592,7 @@ window.DLTracking = (function () {
     app.innerHTML =
       '<div class="page-head">' +
         '<div class="page-head-main">' +
-          '<span class="page-eyebrow">Admin · ' + esc(ADMIN_EMAIL) + ' · Alle Lernenden &amp; Gäste</span>' +
+          '<span class="page-eyebrow">Admin · ' + esc((currentUser && currentUser.email) || ADMIN_EMAIL) + ' · Alle Lernenden &amp; Gäste</span>' +
           '<h1 class="page-title">Lehrer-Dashboard</h1>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
