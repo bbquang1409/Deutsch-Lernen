@@ -14,6 +14,8 @@ window.DLTracking = (function () {
   };
   const ADMIN_EMAIL = 'baoquang@gmail.com';
   const ADMIN_EMAILS = ['baoquang@gmail.com', 'baoquangbbq@gmail.com'];
+  // Freigeschaltete E-Mails für den privaten C1-Bereich (bei Bedarf weitere Lernende ergänzen):
+  const C1_ALLOWED_EMAILS = ['baoquang@gmail.com', 'baoquangbbq@gmail.com'];
   const GUEST_KEY = 'dl_studio_v2_guest_id';
   const LOCAL_LOG_KEY = 'dl_studio_v2_local_logs';
 
@@ -107,6 +109,11 @@ window.DLTracking = (function () {
 
   function isAdmin() {
     return !!(currentUser && ADMIN_EMAILS.includes(String(currentUser.email || '').trim().toLowerCase()));
+  }
+
+  function canAccessC1() {
+    if (isAdmin()) return true;
+    return !!(currentUser && C1_ALLOWED_EMAILS.includes(String(currentUser.email || '').trim().toLowerCase()));
   }
 
   function notifyAuth() {
@@ -718,6 +725,7 @@ window.DLTracking = (function () {
     signOut,
     getUserInfo,
     isAdmin,
+    canAccessC1,
     getGuestId,
     guestLabel,
     log,

@@ -44,6 +44,10 @@
   }
   window.DLShuffledEntries = shuffledEntries;
 
+  function canSeeC1() {
+    return !!(window.DLTracking && window.DLTracking.canAccessC1 && window.DLTracking.canAccessC1());
+  }
+
   /* ── STATE ────────────────────────────────────────────────────────────── */
   function loadState() {
     const def = {
@@ -180,7 +184,9 @@
 
   function totalWortStats() {
     let topics = 0, words = 0;
-    Object.values(WORT).forEach(arr => {
+    const lvs = canSeeC1() ? Object.keys(WORT) : Object.keys(WORT).filter(k => k !== 'C1');
+    lvs.forEach(k => {
+      const arr = WORT[k] || [];
       topics += arr.length;
       arr.forEach(t => { words += t.words.length; });
     });
@@ -559,12 +565,13 @@
     if ('redewendungen ausdrücke umgangssprache idiome'.includes(q) || q.includes('redewendung')) {
       results.push({ kind: 'Wortschatz', level: 'B2–C1', title: 'Redewendungen & Ausdrücke', sub: '51 authentische Ausdrücke mit Beispielen', action: () => go('wort-redewendungen') });
     }
-    for (const g of GRAM) {
+    const gramVisible = canSeeC1() ? GRAM : GRAM.filter(g => g.level !== 'C1');
+    for (const g of gramVisible) {
       if (g.title.toLowerCase().includes(q) || g.sub.toLowerCase().includes(q) || g.group.toLowerCase().includes(q)) {
         results.push({ kind: 'Grammatik', level: g.level, title: g.title, sub: g.sub, action: () => openGramTopic(g.id) });
       }
     }
-    for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+    for (const lv of (canSeeC1() ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2'])) {
       for (const t of (WORT[lv] || [])) {
         if (t.title.toLowerCase().includes(q)) {
           results.push({ kind: 'Wortschatz', level: lv, title: t.title, sub: t.words.length + ' Wörter', action: () => openWortTopic(t.id) });
@@ -592,7 +599,7 @@
     if (q.length >= 2) {
       let wordHits = 0;
       outer:
-      for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) {
+      for (const lv of (canSeeC1() ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2'])) {
         for (const t of (WORT[lv] || [])) {
           for (let wi = 0; wi < t.words.length; wi++) {
             const w = t.words[wi];
@@ -643,10 +650,10 @@
             '</g>' +
           '</svg>' +
           '<div>' +
-            '<div class="hub-eyebrow">Gezieltes Training · A1 – C1</div>' +
+            '<div class="hub-eyebrow">Gezieltes Training · A1 – B2</div>' +
             '<div class="hub-banner-top">' +
               '<h1>Was möchtest du heute trainieren?</h1>' +
-              '<span class="badge">A1 – C1</span>' +
+              '<span class="badge">A1 – B2</span>' +
             '</div>' +
           '</div>' +
           '<div class="search-wrap">' +
@@ -689,23 +696,23 @@
       '<div class="section-kicker"><h2>Lernbereiche</h2><span>Direkt einsteigen</span></div>' +
       '<div class="hub-grid">' +
         '<button type="button" class="hub-card" data-open-area="grammatik">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.gram + '</span><span class="hub-title">Grammatik</span></span><span class="badge">A1 – C1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.gram + '</span><span class="hub-title">Grammatik</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Verstehen · Übungen · Echte Praxis · Schnelltest</div>' +
-            '<div class="hub-foot"><span>' + GRAM.length + ' Module</span><span>Öffnen →</span></div>' +
+            '<div class="hub-foot"><span>' + (canSeeC1() ? GRAM.length : GRAM.filter(g => g.level !== 'C1').length) + ' Module</span><span>Öffnen →</span></div>' +
           '</div>' +
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="wortschatz">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.wort + '</span><span class="hub-title">Wortschatz</span></span><span class="badge">A1 – C1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.wort + '</span><span class="hub-title">Wortschatz</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Karten · Lückentext · Zuordnung · Kreuzworträtsel · Redemittel</div>' +
-            '<div class="hub-foot"><span>' + ws.topics + ' Themen + 4 Extras</span><span>Öffnen →</span></div>' +
+            '<div class="hub-foot"><span>' + ws.topics + ' Themen + 5 Extras</span><span>Öffnen →</span></div>' +
           '</div>' +
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="lesen">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.lesen + '</span><span class="hub-title">Lesen</span></span><span class="badge">A1 – B1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.lesen + '</span><span class="hub-title">Lesen</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Split-Pane Lesetexte · Richtig/Falsch · Reihenfolge · Prüfung</div>' +
             '<div class="hub-foot"><span>' + ls.texts + ' Texte · ' + ls.exams + ' Prüfungen</span><span>Öffnen →</span></div>' +
@@ -713,15 +720,15 @@
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="hoeren">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.hoeren + '</span><span class="hub-title">Hören</span></span><span class="badge">A1 – B1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.hoeren + '</span><span class="hub-title">Hören</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
-            '<div class="hub-sub">Hör-Training · 42 Diktate · Hörtexte · Prüfungen A1–B1</div>' +
+            '<div class="hub-sub">Hör-Training · 42 Diktate · Hörtexte · Prüfungen A2–B2</div>' +
             '<div class="hub-foot"><span>' + hs.trainCount + ' Clips · ' + hs.diktatCount + ' Diktate</span><span>Öffnen →</span></div>' +
           '</div>' +
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="schreiben">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.schreiben + '</span><span class="hub-title">Schreiben</span></span><span class="badge">A1 – B1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.schreiben + '</span><span class="hub-title">Schreiben</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Goethe / ÖSD &amp; telc · Formulare · Ideen-Stepper · Fokus-Timer</div>' +
             '<div class="hub-foot"><span>' + schrCount + ' Aufgaben</span><span>Öffnen →</span></div>' +
@@ -729,7 +736,7 @@
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="sprechen">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.phonetik + '</span><span class="hub-title">Sprechen</span></span><span class="badge">A1 – C1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.phonetik + '</span><span class="hub-title">Sprechen</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Phonetik &amp; Aussprache · Shadowing-Studio (Echo · Synchron · Rollen · Aufnahme)</div>' +
             '<div class="hub-foot"><span>' + spSprCnt + ' Module &amp; Lektionen</span><span>Öffnen →</span></div>' +
@@ -737,7 +744,7 @@
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="spiele">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.spiele + '</span><span class="hub-title">Spiele</span></span><span class="badge">A1 – B1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.spiele + '</span><span class="hub-title">Spiele</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Wort-Paar (Solo &amp; Online-Duell) · Wort-Jagd · Wort-Schnitt · Wort-Rennen 3D</div>' +
             '<div class="hub-foot"><span>' + spCnt + ' Lernspiele</span><span>Öffnen →</span></div>' +
@@ -745,7 +752,7 @@
         '</button>' +
 
         '<button type="button" class="hub-card" data-open-area="raetsel">' +
-          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.raetsel + '</span><span class="hub-title">Rätsel</span></span><span class="badge">A1 – C1</span></div>' +
+          '<div class="hub-card-band"><span class="hub-card-lead"><span class="hub-ico">' + ICONS.raetsel + '</span><span class="hub-title">Rätsel</span></span><span class="badge">A1 – B2</span></div>' +
           '<div class="hub-card-body">' +
             '<div class="hub-sub">Kreuzwort · Wortsuche · Silben · Wort-Knacker · 4×4 Logik · Komposita</div>' +
             '<div class="hub-foot"><span>' + rtCnt + ' Rätsel &amp; Denkspiele</span><span>Öffnen →</span></div>' +
@@ -834,22 +841,25 @@
 
   /* ── VIEW 2: GRAMMATIK LIST (STARTPAGE + DIMENSIONAL CARDS) & TRAINER ── */
   function renderGramList() {
-    const levels = ['A1-A2', 'B1', 'B2', 'C1'];
+    const showC1 = canSeeC1();
+    const levels = showC1 ? ['A1-A2', 'B1', 'B2', 'C1'] : ['A1-A2', 'B1', 'B2'];
+    const visibleGram = showC1 ? GRAM : GRAM.filter(x => x.level !== 'C1');
     const isStart = !levels.includes(st.gramLevel);
     const v1Map = window.DL_GRAMMATIK_V1_UEB || {};
-    const totalV1All = Object.values(v1Map).reduce((s, bls) => s + bls.reduce((bs, b) => bs + b.items.length, 0), 0);
+    const totalV1All = visibleGram.reduce((s, m) => s + (v1Map[m.id] || []).reduce((bs, b) => bs + b.items.length, 0), 0);
 
     const headHtml =
       '<div class="page-head ' + (isStart ? 'is-start' : levelCls(st.gramLevel)) + '">' +
         '<div class="page-head-main">' +
           '<span class="page-eyebrow">Grammatik · Verstehen → Übungen → Praxis → Schnelltest</span>' +
-          '<h1 class="page-title">' + (isStart ? 'Grammatik-Studio (' + GRAM.length + ' Module)' : 'Grammatik ' + st.gramLevel.replace('-', '–')) + '</h1>' +
+          '<h1 class="page-title">' + (isStart ? 'Grammatik-Studio (' + visibleGram.length + ' Module)' : 'Grammatik ' + st.gramLevel.replace('-', '–')) + '</h1>' +
         '</div>' +
         '<div class="pill-bar" role="group" aria-label="Niveau wählen">' +
           '<button type="button" class="' + (isStart ? 'is-active' : '') + '" data-glv="start">Übersicht</button>' +
           levels.map(lv => {
             const cnt = GRAM.filter(x => x.level === lv).length;
-            return '<button type="button" class="' + (st.gramLevel === lv ? 'is-active' : '') + '" data-glv="' + lv + '">' + lv.replace('-', '–') + ' (' + cnt + ')</button>';
+            const privCls = lv === 'C1' ? ' is-c1-private' : '';
+            return '<button type="button" class="' + (st.gramLevel === lv ? 'is-active' : '') + privCls + '" data-glv="' + lv + '">' + lv.replace('-', '–') + (lv === 'C1' ? ' 🔒' : '') + ' (' + cnt + ')</button>';
           }).join('') +
         '</div>' +
       '</div>';
@@ -863,7 +873,7 @@
       };
       $('app').innerHTML = headHtml +
         '<section class="start-intro">' +
-          '<p class="start-intro-lead">Hier lernst du deutsche Grammatik <strong>visuell und strukturiert</strong> statt durch trockenes Auswendiglernen: Jedes der <strong>' + GRAM.length + ' Module</strong> (plus über <strong>' + totalV1All.toLocaleString('de-DE') + ' Übungsaufgaben</strong>) folgt dem 4-Schritte-Prinzip.</p>' +
+          '<p class="start-intro-lead">Hier lernst du deutsche Grammatik <strong>visuell und strukturiert</strong> statt durch trockenes Auswendiglernen: Jedes der <strong>' + visibleGram.length + ' Module</strong> (plus über <strong>' + totalV1All.toLocaleString('de-DE') + ' Übungsaufgaben</strong>) folgt dem 4-Schritte-Prinzip.</p>' +
           '<div class="start-steps">' +
             '<div class="start-step"><span class="start-step-num">Schritt 1 · Verstehen</span><strong>Visuelle Szenen &amp; Kernregeln</strong><span>Echte Alltagssituationen mit Bild, interaktiven Markierungen, kompakten Tabellen &amp; typischen Fehlern.</span></div>' +
             '<div class="start-step"><span class="start-step-num">Schritt 2 &amp; 3 · Üben &amp; Praxis</span><strong>Übungsblöcke &amp; Satzbau-Praxis</strong><span>Intensive Aufgabensets pro Thema plus freies Satzbilden im Alltagskontext mit Analyse-Hilfe.</span></div>' +
@@ -871,20 +881,21 @@
           '</div>' +
         '</section>' +
         '<section class="group-block">' +
-          '<div class="group-block-head"><h2>Niveau wählen</h2><span>A1 – C1</span></div>' +
+          '<div class="group-block-head"><h2>Niveau wählen</h2><span>' + (showC1 ? 'A1 – B2 (+ C1 privat)' : 'A1 – B2') + '</span></div>' +
           '<div class="card-grid is-2col">' +
             levels.map(lv => {
               const mods = GRAM.filter(x => x.level === lv);
               const done = mods.filter(x => st.passedGram.includes(x.id)).length;
               const v1Cnt = mods.reduce((s, m) => s + (v1Map[m.id] || []).reduce((bs, b) => bs + b.items.length, 0), 0);
               const lbl = lv.replace('-', '–');
-              return '<button type="button" class="level-card ' + levelCls(lv) + '" data-glv="' + lv + '">' +
+              const isPriv = lv === 'C1';
+              return '<button type="button" class="level-card ' + levelCls(lv) + (isPriv ? ' is-c1-private' : '') + '" data-glv="' + lv + '">' +
                 '<div class="level-card-band">' +
                   '<div class="level-card-band-left">' +
                     '<span class="level-chip">' + lbl + '</span>' +
                     '<span class="level-card-heading">Grammatik Niveau ' + lbl + '</span>' +
                   '</div>' +
-                  levelBarsHtml(lv) +
+                  (isPriv ? '<span class="c1-priv-tag">🔒 Privat</span>' : levelBarsHtml(lv)) +
                 '</div>' +
                 '<div class="level-card-body">' +
                   '<div class="level-card-sub">' + esc(levelDescs[lv]) + '</div>' +
@@ -1524,7 +1535,8 @@
 
   /* ── VIEW 3: WORTSCHATZ LIST (STARTPAGE + 57 THEMEN + 4 SPEZIAL) ────── */
   function renderWortList() {
-    const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+    const showC1 = canSeeC1();
+    const levels = showC1 ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2'];
     const isStart = !levels.includes(st.wortLevel);
     const ws = totalWortStats();
 
@@ -1533,7 +1545,7 @@
         '<div class="page-head-main"><span class="page-eyebrow">Wortschatz · Karten · Lückentext · Zuordnung · Kreuzwort</span><h1 class="page-title">' + (isStart ? 'Wortschatz-Studio (' + ws.words.toLocaleString('de-DE') + ' Wörter)' : 'Wortschatz ' + st.wortLevel + ' (' + (WORT[st.wortLevel] || []).reduce((s, t) => s + t.words.length, 0).toLocaleString('de-DE') + ' Wörter)') + '</h1></div>' +
         '<div class="pill-bar" role="group" aria-label="Niveau wählen">' +
           '<button type="button" class="' + (isStart ? 'is-active' : '') + '" data-wlv="start">Übersicht</button>' +
-          levels.map(lv => '<button type="button" class="' + (st.wortLevel === lv ? 'is-active' : '') + '" data-wlv="' + lv + '">' + lv + '</button>').join('') +
+          levels.map(lv => '<button type="button" class="' + (st.wortLevel === lv ? 'is-active' : '') + (lv === 'C1' ? ' is-c1-private' : '') + '" data-wlv="' + lv + '">' + lv + (lv === 'C1' ? ' 🔒' : '') + '</button>').join('') +
         '</div>' +
       '</div>';
 
@@ -1555,19 +1567,20 @@
           '</div>' +
         '</section>' +
         '<section class="group-block">' +
-          '<div class="group-block-head"><h2>Niveau wählen</h2><span>A1 – C1</span></div>' +
+          '<div class="group-block-head"><h2>Niveau wählen</h2><span>' + (showC1 ? 'A1 – B2 (+ C1 privat)' : 'A1 – B2') + '</span></div>' +
           '<div class="card-grid">' +
             levels.map(lv => {
               const list = WORT[lv] || [];
               const wCnt = list.reduce((s, t) => s + t.words.length, 0);
               const done = list.filter(t => st.passedWort.includes(t.id)).length;
-              return '<button type="button" class="level-card ' + levelCls(lv) + '" data-wlv="' + lv + '">' +
+              const isPriv = lv === 'C1';
+              return '<button type="button" class="level-card ' + levelCls(lv) + (isPriv ? ' is-c1-private' : '') + '" data-wlv="' + lv + '">' +
                 '<div class="level-card-band">' +
                   '<div class="level-card-band-left">' +
                     '<span class="level-chip">' + lv + '</span>' +
                     '<span class="level-card-heading">Wortschatz ' + lv + '</span>' +
                   '</div>' +
-                  levelBarsHtml(lv) +
+                  (isPriv ? '<span class="c1-priv-tag">🔒 Privat</span>' : levelBarsHtml(lv)) +
                 '</div>' +
                 '<div class="level-card-body">' +
                   '<div class="level-card-sub">' + esc(lvSub[lv]) + '</div>' +

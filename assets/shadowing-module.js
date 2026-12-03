@@ -519,27 +519,33 @@ window.DLShadowingModule = (function () {
     });
   }
 
+  function canSeeC1() {
+    return !!(window.DLTracking && window.DLTracking.canAccessC1 && window.DLTracking.canAccessC1());
+  }
+
   /* ── RENDER 1: SHADOWING BRANCH LIST (MOUNTED INSIDE SPRECHEN-STUDIO) ── */
   function renderList(headHtml, api, onHeaderBound) {
     stopAll();
     const { esc, app } = api;
-    const lessons = allLessons();
-    const levels = ['Alle', 'A1', 'A2', 'B1', 'B2', 'C1'];
+    const showC1 = canSeeC1();
+    const lessons = showC1 ? allLessons() : allLessons().filter(l => l.level !== 'C1');
+    const levels = showC1 ? ['Alle', 'A1', 'A2', 'B1', 'B2', 'C1'] : ['Alle', 'A1', 'A2', 'B1', 'B2'];
+    if (!levels.includes(ep.shLevel)) ep.shLevel = 'Alle';
     const shown = ep.shLevel === 'Alle' ? lessons : lessons.filter(l => l.level === ep.shLevel);
 
     app.innerHTML = (headHtml || '') +
       '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px">' +
         '<div class="pill-bar">' +
-          levels.map(lv => '<button type="button" class="' + (ep.shLevel === lv ? 'is-active' : '') + '" data-shlv="' + lv + '">' + lv + '</button>').join('') +
+          levels.map(lv => '<button type="button" class="' + (ep.shLevel === lv ? 'is-active' : '') + (lv === 'C1' ? ' is-c1-private' : '') + '" data-shlv="' + lv + '">' + lv + (lv === 'C1' ? ' 🔒' : '') + '</button>').join('') +
         '</div>' +
         '<span class="badge tabular-nums">' + shown.length + ' Studio-Lektionen</span>' +
       '</div>' +
       '<div class="card-grid is-2col">' +
         shown.map(L =>
-          '<button type="button" class="level-card ' + levelCls(L.level) + '" data-shopen="' + L.id + '">' +
+          '<button type="button" class="level-card ' + levelCls(L.level) + (L.level === 'C1' ? ' is-c1-private' : '') + '" data-shopen="' + L.id + '">' +
             '<div class="level-card-band">' +
               '<div class="level-card-band-left"><span class="level-chip">' + esc(L.level) + '</span><span class="level-card-heading">' + esc(L.title) + '</span></div>' +
-              levelBarsHtml(L.level) +
+              (L.level === 'C1' ? '<span class="c1-priv-tag">🔒 Privat</span>' : levelBarsHtml(L.level)) +
             '</div>' +
             '<div class="level-card-body">' +
               '<div class="level-card-sub">' + esc(L.focus) + '</div>' +
@@ -925,7 +931,8 @@ window.DLShadowingModule = (function () {
 
     search(q, api) {
       const hits = [];
-      for (const L of allLessons()) {
+      const list = canSeeC1() ? allLessons() : allLessons().filter(l => l.level !== 'C1');
+      for (const L of list) {
         if ((L.title + ' ' + L.topic + ' ' + L.level + ' shadowing sprechen').toLowerCase().includes(q)) {
           hits.push({
             kind: 'Shadowing',

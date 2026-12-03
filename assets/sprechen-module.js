@@ -27,11 +27,13 @@ window.DLSprechenModule = (function () {
     return window.DLPhonetikModule ? window.DLPhonetikModule.count() : PHON_CARDS.length;
   }
 
+  function canSeeC1() {
+    return !!(window.DLTracking && window.DLTracking.canAccessC1 && window.DLTracking.canAccessC1());
+  }
+
   function shadowCount() {
-    if (window.DLShadowingModule && window.DLShadowingModule.lessonCount) {
-      return window.DLShadowingModule.lessonCount();
-    }
-    return (window.DL_SHADOWING || []).length;
+    const all = window.DL_SHADOWING || [];
+    return canSeeC1() ? all.length : all.filter(x => x.level !== 'C1').length;
   }
 
   function buildHeader(esc) {
@@ -44,7 +46,7 @@ window.DLSprechenModule = (function () {
     const eyebrow = isPhon
       ? 'Sprechen · Phonetik & Aussprache · A1–B1'
       : isSh
-        ? 'Sprechen · Shadowing-Studio · A1–C1'
+        ? 'Sprechen · Shadowing-Studio · ' + (canSeeC1() ? 'A1–B2 (+ C1 privat)' : 'A1–B2')
         : 'Sprechen · Phonetik · Shadowing · Aussprache';
 
     const title = isPhon
@@ -87,13 +89,13 @@ window.DLSprechenModule = (function () {
         '<p class="start-intro-lead">Sicher und natürlich Deutsch sprechen besteht aus mehreren Bausteinen: klare <strong>Phonetik &amp; Aussprache</strong>, flüssiger Rhythmus im <strong>Shadowing-Studio</strong> und freies Sprechen im Alltag.</p>' +
         '<div class="start-steps">' +
           '<div class="start-step"><span class="start-step-num">1 · Phonetik &amp; Laute</span><strong>Klar aussprechen &amp; verstehen</strong><span>Alphabet mit Original-Audio, Ausspracheregeln, Betonung, Problemlaute &amp; 41 echte B1-Clips.</span></div>' +
-          '<div class="start-step"><span class="start-step-num">2 · Shadowing-Studio</span><strong>Flüssig mitsprechen (A1–C1)</strong><span>15 Studio-Lektionen mit Wort-Karaoke, Echo-Pause, Rollenspiel &amp; eigenem Aufnahmestudio.</span></div>' +
+          '<div class="start-step"><span class="start-step-num">2 · Shadowing-Studio</span><strong>Flüssig mitsprechen (A1–B2)</strong><span>Studio-Lektionen mit Wort-Karaoke, Echo-Pause, Rollenspiel &amp; eigenem Aufnahmestudio.</span></div>' +
           '<div class="start-step"><span class="start-step-num">3 · Dialog &amp; Prüfung</span><strong>Frei sprechen (Ausbau)</strong><span>Prüfungstraining Sprechen (A1–B2), Redemittel-Dialoge &amp; Kurzvorträge als nächster Baustein.</span></div>' +
         '</div>' +
       '</section>' +
 
       '<section class="group-block">' +
-        '<div class="group-block-head"><h2>Trainingsbereich wählen</h2><span>2 aktive Bereiche · A1 – C1</span></div>' +
+        '<div class="group-block-head"><h2>Trainingsbereich wählen</h2><span>2 aktive Bereiche · A1 – B2</span></div>' +
         '<div class="card-grid is-2col">' +
 
           '<div class="level-card lvl-a1" style="cursor:default">' +
@@ -117,7 +119,7 @@ window.DLSprechenModule = (function () {
           '<div class="level-card lvl-b1" style="cursor:default">' +
             '<div class="level-card-band">' +
               '<div class="level-card-band-left">' +
-                '<span class="level-chip">A1–C1</span>' +
+                '<span class="level-chip">A1–B2</span>' +
                 '<span class="level-card-heading">2 · Shadowing-Studio</span>' +
               '</div>' +
               '<span class="badge" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28)">' + sCnt + ' Lektionen</span>' +
@@ -126,8 +128,8 @@ window.DLSprechenModule = (function () {
               '<div class="level-card-sub">Aktives Mitsprechen mit <strong>D–A–CH-Studioaufnahmen</strong>: Wort-für-Wort-Karaoke, Sprechpause (Echo), Rollenspiel &amp; <strong>Aufnehmen &amp; Vergleichen</strong>.</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' +
                 '<button type="button" class="btn btn-primary btn-sm" data-shjump="Alle">Shadowing öffnen →</button>' +
-                ['A1', 'A2', 'B1', 'B2', 'C1'].map(lv =>
-                  '<button type="button" class="btn btn-soft btn-sm" data-shjump="' + lv + '">' + lv + '</button>'
+                (canSeeC1() ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2']).map(lv =>
+                  '<button type="button" class="btn btn-soft btn-sm' + (lv === 'C1' ? ' is-c1-private' : '') + '" data-shjump="' + lv + '">' + lv + (lv === 'C1' ? ' 🔒' : '') + '</button>'
                 ).join('') +
               '</div>' +
             '</div>' +
