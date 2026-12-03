@@ -398,13 +398,8 @@
   }
 
   /* ── SIDEBAR & TOPBAR CHROME SYNC ─────────────────────────────────────── */
-  function isSchrLabId(id) {
-    return typeof SCHR_LABS !== 'undefined' && SCHR_LABS.some(x => x.id === id);
-  }
-
   function activeAreaForView(view) {
     if (view === 'hub') return 'hub';
-    if (view === 'gram-lab' && isSchrLabId(st.gramLabId)) return 'schreiben';
     if (view.startsWith('gram')) return 'grammatik';
     if (view.startsWith('wort')) return 'wortschatz';
     if (view.startsWith('lesen')) return 'lesen';
@@ -496,8 +491,8 @@
         (k === 'hoeren-training' && area === 'hoeren' && (st.view === 'hoer-stage' || st.view === 'hoer-unit' || st.view === 'hoer-story' || (st.view === 'hoeren' && hoerTab === 'training'))) ||
         (k === 'hoeren-diktat' && area === 'hoeren' && (st.view === 'diktat-lesson' || (st.view === 'hoeren' && hoerTab === 'diktat'))) ||
         (k === 'hoeren-pruefung' && area === 'hoeren' && (st.view === 'hoer-exam' || st.view === 'hoer-exam-a2b1' || (st.view === 'hoeren' && hoerTab === 'pruefung'))) ||
-        (k === 'schreiben-werkstatt' && (st.view === 'schreiben-werkstatt' || (st.view === 'gram-lab' && isSchrLabId(st.gramLabId)))) ||
-        (k === 'schreiben-pruefung' && area === 'schreiben' && st.view !== 'schreiben-werkstatt' && !(st.view === 'gram-lab' && isSchrLabId(st.gramLabId))) ||
+        (k === 'schreiben-werkstatt' && st.view === 'schreiben-werkstatt') ||
+        (k === 'schreiben-pruefung' && area === 'schreiben' && st.view !== 'schreiben-werkstatt') ||
         (k === 'sprechen-phon' && isSprPhon) ||
         (k === 'sprechen-shadow' && isSprSh) ||
         (k === 'sprechen-aufnehmen' && isSprAuf);
@@ -548,9 +543,8 @@
       label = 'Grammatik / ' + (g ? g.title : '');
     } else if (st.view === 'gram-praefixe') label = 'Grammatik / Trennbare Präfixe';
     else if (st.view === 'gram-lab') {
-      const sLab = isSchrLabId(st.gramLabId) ? SCHR_LABS.find(x => x.id === st.gramLabId) : null;
-      const gLab = GRAM_LABS.find(x => x.id === st.gramLabId);
-      label = sLab ? ('Schreiben / ' + sLab.title) : ('Grammatik / ' + (gLab ? gLab.title : 'Interaktives Labor'));
+      const lab = GRAM_LABS.find(x => x.id === st.gramLabId);
+      label = 'Grammatik / ' + (lab ? lab.title : 'Interaktives Labor');
     } else if (st.view === 'wortschatz') label = 'Wortschatz';
     else if (st.view === 'wort-topic') {
       const t = findWortTopic(st.wortId);
@@ -596,8 +590,7 @@
     const floatTop = $('btnFloatTop');
     const isDetail = ['gram-topic', 'gram-praefixe', 'gram-lab', 'wort-topic', 'wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen', 'schr-task', 'lesen-item', 'phon-item', 'shadowing-lesson', 'spiele-play', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
     const goBackAction = () => {
-      if (st.view === 'gram-lab' && isSchrLabId(st.gramLabId)) go('schreiben-werkstatt');
-      else if (st.view === 'gram-topic' || st.view === 'gram-praefixe' || st.view === 'gram-lab') go('grammatik');
+      if (st.view === 'gram-topic' || st.view === 'gram-praefixe' || st.view === 'gram-lab') go('grammatik');
       else if (st.view.startsWith('wort-')) go('wortschatz');
       else if (st.view === 'schr-task') go('schreiben');
       else if (st.view === 'lesen-item') go('lesen');
@@ -949,13 +942,11 @@
   }
 
   function renderGramLab() {
-    const sLab = SCHR_LABS.find(x => x.id === st.gramLabId);
-    const lab = sLab || GRAM_LABS.find(x => x.id === st.gramLabId) || GRAM_LABS[0];
-    const eyebrowPrefix = sLab ? 'Schreiben · Schreibwerkstatt · ' : 'Grammatik · Interaktives Labor · ';
+    const lab = GRAM_LABS.find(x => x.id === st.gramLabId) || GRAM_LABS[0];
     $('app').innerHTML =
       '<div class="page-head is-start">' +
         '<div class="page-head-main">' +
-          '<span class="page-eyebrow">' + eyebrowPrefix + esc(lab.badge) + '</span>' +
+          '<span class="page-eyebrow">Grammatik · Interaktives Labor · ' + esc(lab.badge) + '</span>' +
           '<h1 class="page-title">' + esc(lab.title) + '</h1>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
@@ -2573,53 +2564,12 @@
     go(area);
   }
 
-  const SCHR_LABS = [
-    {
-      id: 'schreibwerkstatt-a1',
-      tile: 'SW',
-      badge: 'A1+ · Satzbau & Ideen',
-      title: 'Schreibwerkstatt A1+',
-      sub: 'Schrittweise vom Stichpunkt zum vollständigen deutschen Satz — mit Satzbau-Hilfe und typischen Strukturen.',
-      src: 'assets/labs/schreibwerkstatt-a1.html'
-    },
-    {
-      id: 'uebersetzen-a1',
-      tile: 'VN→DE',
-      badge: 'A1+ · Übersetzen',
-      title: 'Übersetzen Vietnamesisch – Deutsch',
-      sub: 'Gezieltes Satz-Übersetzungstraining (Vietnamesisch → Deutsch) für sichere Wortstellung und Verben im Alltag.',
-      src: 'assets/labs/uebersetzen-a1.html'
-    }
-  ];
-
   function renderSchrWerkstatt() {
-    $('app').innerHTML =
-      '<div class="page-head is-start">' +
-        '<div class="page-head-main">' +
-          '<span class="page-eyebrow">Schreiben · Satzbau &amp; Übersetzungstraining</span>' +
-          '<h1 class="page-title">Schreibwerkstatt (A1+)</h1>' +
-        '</div>' +
-      '</div>' +
-      '<section class="start-intro" style="margin-bottom:18px">' +
-        '<p class="start-intro-lead">Bevor man ganze E-Mails schreibt, hilft gezieltes <strong>Satz- und Übersetzungstraining</strong>, um Ideen schnell in korrektes Deutsch umzusetzen.</p>' +
-      '</section>' +
-      '<section class="group-block">' +
-        '<div class="group-block-head"><h2>Werkstatt-Module</h2><span>2 interaktive Trainer</span></div>' +
-        '<div class="card-grid is-2col">' +
-          SCHR_LABS.map(lab =>
-            '<button type="button" class="topic-card" data-swlab="' + lab.id + '">' +
-              '<div class="topic-card-top">' +
-                '<span class="topic-tile">' + lab.tile + '</span>' +
-                '<div><div class="topic-card-title">' + esc(lab.title) + '</div><div class="topic-card-sub">' + esc(lab.sub) + '</div></div>' +
-              '</div>' +
-              '<div class="topic-card-foot"><span class="badge">' + esc(lab.badge) + '</span><span>Öffnen →</span></div>' +
-            '</button>'
-          ).join('') +
-        '</div>' +
-      '</section>';
-    document.querySelectorAll('[data-swlab]').forEach(b => {
-      b.onclick = () => { st.gramLabId = b.dataset.swlab; go('gram-lab'); };
-    });
+    if (window.DLSchreibwerkstattModule) {
+      window.DLSchreibwerkstattModule.render(moduleApi());
+    } else {
+      $('app').innerHTML = '<div class="empty-box"><p>Schreibwerkstatt wird geladen …</p></div>';
+    }
   }
 
   function renderSonstiges() {
