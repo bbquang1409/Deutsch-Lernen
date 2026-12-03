@@ -398,13 +398,18 @@
   }
 
   /* ── SIDEBAR & TOPBAR CHROME SYNC ─────────────────────────────────────── */
+  function isSchrLabId(id) {
+    return typeof SCHR_LABS !== 'undefined' && SCHR_LABS.some(x => x.id === id);
+  }
+
   function activeAreaForView(view) {
     if (view === 'hub') return 'hub';
+    if (view === 'gram-lab' && isSchrLabId(st.gramLabId)) return 'schreiben';
     if (view.startsWith('gram')) return 'grammatik';
     if (view.startsWith('wort')) return 'wortschatz';
     if (view.startsWith('lesen')) return 'lesen';
     if (/^hoer|^diktat/.test(view)) return 'hoeren';
-    if (view.startsWith('schr')) return 'schreiben';
+    if (view.startsWith('schr') || view === 'schreiben-werkstatt') return 'schreiben';
     if (view.startsWith('phon') || view === 'sprechen' || view.startsWith('shadowing')) return 'sprechen';
     if (view.startsWith('spiele')) return 'spiele';
     if (view.startsWith('raetsel')) return 'raetsel';
@@ -446,7 +451,7 @@
     }
   }
 
-  let sbKontoOpen = false;
+  let sbKontoUserPref = null; // null = auto (open when no submenu is expanded, folded when any submenu is open)
 
   function syncChrome() {
     const area = activeAreaForView(st.view);
@@ -459,15 +464,26 @@
     // Collapsible sidebar submenus
     const subGram = $('sbSubGram');
     const subWort = $('sbSubWort');
+    const subLesen = $('sbSubLesen');
+    const subHoer = $('sbSubHoeren');
+    const subSchr = $('sbSubSchreiben');
     const subSpr = $('sbSubSprechen');
     if (subGram) subGram.hidden = area !== 'grammatik';
     if (subWort) subWort.hidden = !(area === 'wortschatz' || area === 'raetsel');
+    if (subLesen) subLesen.hidden = area !== 'lesen';
+    if (subHoer) subHoer.hidden = area !== 'hoeren';
+    if (subSchr) subSchr.hidden = area !== 'schreiben';
     if (subSpr) subSpr.hidden = area !== 'sprechen';
 
+    const anySubOpen = ['grammatik', 'wortschatz', 'raetsel', 'lesen', 'hoeren', 'schreiben', 'sprechen'].includes(area);
+
     const isGramInteraktiv = st.view === 'gram-praefixe' || st.view === 'gram-lab' || (st.view === 'grammatik' && st.gramLevel === 'interaktiv');
+    const lesenTab = (window.DLLesenModule && window.DLLesenModule.getTab) ? window.DLLesenModule.getTab() : 'texte';
+    const hoerTab = st.hoerTab || 'training';
     const sprTab = (window.DLSprechenModule && window.DLSprechenModule.getTab) ? window.DLSprechenModule.getTab() : 'start';
     const isSprPhon = st.view.startsWith('phon') || (st.view === 'sprechen' && sprTab === 'phonetik');
-    const isSprSh = st.view.startsWith('shadowing') || (st.view === 'sprechen' && sprTab === 'shadowing');
+    const isSprSh = (st.view === 'sprechen' && sprTab === 'shadowing') || (st.view === 'shadowing-lesson' && sprTab !== 'aufnehmen');
+    const isSprAuf = (st.view === 'sprechen' && sprTab === 'aufnehmen') || (st.view === 'shadowing-lesson' && sprTab === 'aufnehmen');
 
     document.querySelectorAll('[data-sub]').forEach(btn => {
       const k = btn.dataset.sub;
@@ -475,16 +491,24 @@
         (k === 'gram-rules' && area === 'grammatik' && !isGramInteraktiv) ||
         (k === 'wort-raetsel' && area === 'raetsel') ||
         (k === 'wort-themen' && area === 'wortschatz') ||
+        (k === 'lesen-texte' && area === 'lesen' && lesenTab !== 'pruefung') ||
+        (k === 'lesen-pruefung' && area === 'lesen' && lesenTab === 'pruefung') ||
+        (k === 'hoeren-training' && area === 'hoeren' && (st.view === 'hoer-stage' || st.view === 'hoer-unit' || st.view === 'hoer-story' || (st.view === 'hoeren' && hoerTab === 'training'))) ||
+        (k === 'hoeren-diktat' && area === 'hoeren' && (st.view === 'diktat-lesson' || (st.view === 'hoeren' && hoerTab === 'diktat'))) ||
+        (k === 'hoeren-pruefung' && area === 'hoeren' && (st.view === 'hoer-exam' || st.view === 'hoer-exam-a2b1' || (st.view === 'hoeren' && hoerTab === 'pruefung'))) ||
+        (k === 'schreiben-werkstatt' && (st.view === 'schreiben-werkstatt' || (st.view === 'gram-lab' && isSchrLabId(st.gramLabId)))) ||
+        (k === 'schreiben-pruefung' && area === 'schreiben' && st.view !== 'schreiben-werkstatt' && !(st.view === 'gram-lab' && isSchrLabId(st.gramLabId))) ||
         (k === 'sprechen-phon' && isSprPhon) ||
-        (k === 'sprechen-shadow' && isSprSh);
+        (k === 'sprechen-shadow' && isSprSh) ||
+        (k === 'sprechen-aufnehmen' && isSprAuf);
       btn.classList.toggle('is-active', on);
     });
 
-    // Folded Fortschritt & Konto section (auto-expands if active)
+    // Smart Fortschritt & Konto: expanded when no submenu is open, auto-folded when any submenu opens
     const kontoNav = $('sbKontoNav');
     const kontoTgl = $('sbKontoToggle');
     const inKonto = ['merkbox', 'results', 'admin'].includes(area);
-    const showKonto = sbKontoOpen || inKonto;
+    const showKonto = inKonto ? true : (sbKontoUserPref !== null ? sbKontoUserPref : !anySubOpen);
     if (kontoNav) kontoNav.hidden = !showKonto;
     if (kontoTgl) {
       kontoTgl.classList.toggle('is-open', showKonto);
@@ -509,6 +533,7 @@
     setTxt('sbCountSchr', totalSchrTasks());
     setTxt('sbCountSprechen', spSprCnt);
     setTxt('sbCountShadow', shCnt);
+    setTxt('sbCountAufnehmen', shCnt);
     setTxt('sbCountPhon', spSprCnt);
     setTxt('sbCountSpiele', spCnt);
     setTxt('sbCountRaetsel', rtCnt);
@@ -523,8 +548,9 @@
       label = 'Grammatik / ' + (g ? g.title : '');
     } else if (st.view === 'gram-praefixe') label = 'Grammatik / Trennbare Präfixe';
     else if (st.view === 'gram-lab') {
-      const lab = GRAM_LABS.find(x => x.id === st.gramLabId);
-      label = 'Grammatik / ' + (lab ? lab.title : 'Interaktives Labor');
+      const sLab = isSchrLabId(st.gramLabId) ? SCHR_LABS.find(x => x.id === st.gramLabId) : null;
+      const gLab = GRAM_LABS.find(x => x.id === st.gramLabId);
+      label = sLab ? ('Schreiben / ' + sLab.title) : ('Grammatik / ' + (gLab ? gLab.title : 'Interaktives Labor'));
     } else if (st.view === 'wortschatz') label = 'Wortschatz';
     else if (st.view === 'wort-topic') {
       const t = findWortTopic(st.wortId);
@@ -536,6 +562,7 @@
     else if (st.view === 'wort-redewendungen') label = 'Wortschatz / Redewendungen & Ausdrücke';
     else if (st.view === 'schreiben') label = 'Schreiben';
     else if (st.view === 'schr-task') label = 'Schreiben ' + st.schrLevel;
+    else if (st.view === 'schreiben-werkstatt') label = 'Schreiben / Schreibwerkstatt';
     else if (st.view === 'sonstiges') label = 'Sonstiges & Extras';
     else if (st.view === 'merkbox') label = 'Merkbox';
     else if (st.view === 'results') label = 'Meine Ergebnisse';
@@ -569,7 +596,8 @@
     const floatTop = $('btnFloatTop');
     const isDetail = ['gram-topic', 'gram-praefixe', 'gram-lab', 'wort-topic', 'wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen', 'schr-task', 'lesen-item', 'phon-item', 'shadowing-lesson', 'spiele-play', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
     const goBackAction = () => {
-      if (st.view === 'gram-topic' || st.view === 'gram-praefixe' || st.view === 'gram-lab') go('grammatik');
+      if (st.view === 'gram-lab' && isSchrLabId(st.gramLabId)) go('schreiben-werkstatt');
+      else if (st.view === 'gram-topic' || st.view === 'gram-praefixe' || st.view === 'gram-lab') go('grammatik');
       else if (st.view.startsWith('wort-')) go('wortschatz');
       else if (st.view === 'schr-task') go('schreiben');
       else if (st.view === 'lesen-item') go('lesen');
@@ -921,11 +949,13 @@
   }
 
   function renderGramLab() {
-    const lab = GRAM_LABS.find(x => x.id === st.gramLabId) || GRAM_LABS[0];
+    const sLab = SCHR_LABS.find(x => x.id === st.gramLabId);
+    const lab = sLab || GRAM_LABS.find(x => x.id === st.gramLabId) || GRAM_LABS[0];
+    const eyebrowPrefix = sLab ? 'Schreiben · Schreibwerkstatt · ' : 'Grammatik · Interaktives Labor · ';
     $('app').innerHTML =
       '<div class="page-head is-start">' +
         '<div class="page-head-main">' +
-          '<span class="page-eyebrow">Grammatik · Interaktives Labor · ' + esc(lab.badge) + '</span>' +
+          '<span class="page-eyebrow">' + eyebrowPrefix + esc(lab.badge) + '</span>' +
           '<h1 class="page-title">' + esc(lab.title) + '</h1>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
@@ -2543,6 +2573,55 @@
     go(area);
   }
 
+  const SCHR_LABS = [
+    {
+      id: 'schreibwerkstatt-a1',
+      tile: 'SW',
+      badge: 'A1+ · Satzbau & Ideen',
+      title: 'Schreibwerkstatt A1+',
+      sub: 'Schrittweise vom Stichpunkt zum vollständigen deutschen Satz — mit Satzbau-Hilfe und typischen Strukturen.',
+      src: 'assets/labs/schreibwerkstatt-a1.html'
+    },
+    {
+      id: 'uebersetzen-a1',
+      tile: 'VN→DE',
+      badge: 'A1+ · Übersetzen',
+      title: 'Übersetzen Vietnamesisch – Deutsch',
+      sub: 'Gezieltes Satz-Übersetzungstraining (Vietnamesisch → Deutsch) für sichere Wortstellung und Verben im Alltag.',
+      src: 'assets/labs/uebersetzen-a1.html'
+    }
+  ];
+
+  function renderSchrWerkstatt() {
+    $('app').innerHTML =
+      '<div class="page-head is-start">' +
+        '<div class="page-head-main">' +
+          '<span class="page-eyebrow">Schreiben · Satzbau &amp; Übersetzungstraining</span>' +
+          '<h1 class="page-title">Schreibwerkstatt (A1+)</h1>' +
+        '</div>' +
+      '</div>' +
+      '<section class="start-intro" style="margin-bottom:18px">' +
+        '<p class="start-intro-lead">Bevor man ganze E-Mails schreibt, hilft gezieltes <strong>Satz- und Übersetzungstraining</strong>, um Ideen schnell in korrektes Deutsch umzusetzen.</p>' +
+      '</section>' +
+      '<section class="group-block">' +
+        '<div class="group-block-head"><h2>Werkstatt-Module</h2><span>2 interaktive Trainer</span></div>' +
+        '<div class="card-grid is-2col">' +
+          SCHR_LABS.map(lab =>
+            '<button type="button" class="topic-card" data-swlab="' + lab.id + '">' +
+              '<div class="topic-card-top">' +
+                '<span class="topic-tile">' + lab.tile + '</span>' +
+                '<div><div class="topic-card-title">' + esc(lab.title) + '</div><div class="topic-card-sub">' + esc(lab.sub) + '</div></div>' +
+              '</div>' +
+              '<div class="topic-card-foot"><span class="badge">' + esc(lab.badge) + '</span><span>Öffnen →</span></div>' +
+            '</button>'
+          ).join('') +
+        '</div>' +
+      '</section>';
+    document.querySelectorAll('[data-swlab]').forEach(b => {
+      b.onclick = () => { st.gramLabId = b.dataset.swlab; go('gram-lab'); };
+    });
+  }
+
   function renderSonstiges() {
     const items = [
       { view: 'wort-redewendungen', tile: 'RW', badge: 'B2 · 51 Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: 'Authentische Alltagssprache & Idiome mit Deutsch-Deutsch-Erklärung, Beispielen & Übersetzung auf Klick.' },
@@ -2604,6 +2683,7 @@
       window.DLWortExtra.renderStandalone(st.view, moduleApi());
     } else if (st.view === 'schreiben') renderSchrList();
     else if (st.view === 'schr-task') renderSchrTask();
+    else if (st.view === 'schreiben-werkstatt') renderSchrWerkstatt();
     else if (st.view === 'sonstiges') renderSonstiges();
     else if (st.view === 'merkbox') renderMerkbox();
     else if (st.view === 'results' && window.DLTracking) window.DLTracking.renderResults(moduleApi());
@@ -2633,20 +2713,43 @@
   if (tutBtn) tutBtn.onclick = () => { if (window.DLTutorial) window.DLTutorial.open(st.view); };
   document.querySelectorAll('[data-nav]').forEach(btn => {
     if (btn.classList.contains('sb-sub-item')) return;
-    btn.onclick = () => openAreaStart(btn.dataset.nav);
+    btn.onclick = () => { sbKontoUserPref = null; openAreaStart(btn.dataset.nav); };
   });
   document.querySelectorAll('[data-sub]').forEach(btn => {
     btn.onclick = () => {
+      sbKontoUserPref = null;
       const k = btn.dataset.sub;
       if (k === 'gram-rules') { st.gramLevel = 'start'; st.gramFilter = ''; save(); go('grammatik'); }
       else if (k === 'gram-interaktiv') { st.gramLevel = 'interaktiv'; st.gramFilter = ''; save(); go('grammatik'); }
       else if (k === 'wort-themen') { st.wortLevel = 'start'; st.wortFilter = ''; save(); go('wortschatz'); }
       else if (k === 'wort-raetsel') { openAreaStart('raetsel'); }
-      else if (k === 'sprechen-phon') {
+      else if (k === 'lesen-texte') {
+        if (window.DLLesenModule && window.DLLesenModule.openTab) window.DLLesenModule.openTab('texte', 'Alle');
+        go('lesen');
+      } else if (k === 'lesen-pruefung') {
+        if (window.DLLesenModule && window.DLLesenModule.openTab) window.DLLesenModule.openTab('pruefung', 'Alle');
+        go('lesen');
+      } else if (k === 'hoeren-training') {
+        if (!['A1', 'A2', 'B1', 'B2'].includes(st.hoerLevel)) st.hoerLevel = 'A1';
+        st.hoerTab = 'training'; save(); go('hoeren');
+      } else if (k === 'hoeren-diktat') {
+        if (!['A1', 'A2', 'B1', 'B2'].includes(st.hoerLevel)) st.hoerLevel = 'A1';
+        st.hoerTab = 'diktat'; save(); go('hoeren');
+      } else if (k === 'hoeren-pruefung') {
+        if (!['A1', 'A2', 'B1', 'B2'].includes(st.hoerLevel)) st.hoerLevel = 'B1';
+        st.hoerTab = 'pruefung'; save(); go('hoeren');
+      } else if (k === 'schreiben-pruefung') {
+        st.schrLevel = 'start'; save(); go('schreiben');
+      } else if (k === 'schreiben-werkstatt') {
+        go('schreiben-werkstatt');
+      } else if (k === 'sprechen-phon') {
         if (window.DLSprechenModule) window.DLSprechenModule.openTab('phonetik');
         go('sprechen');
       } else if (k === 'sprechen-shadow') {
         if (window.DLSprechenModule) window.DLSprechenModule.openTab('shadowing');
+        go('sprechen');
+      } else if (k === 'sprechen-aufnehmen') {
+        if (window.DLSprechenModule) window.DLSprechenModule.openTab('aufnehmen');
         go('sprechen');
       }
     };
@@ -2654,7 +2757,8 @@
   const kontoTglBtn = $('sbKontoToggle');
   if (kontoTglBtn) {
     kontoTglBtn.onclick = () => {
-      sbKontoOpen = !sbKontoOpen;
+      const kontoNav = $('sbKontoNav');
+      sbKontoUserPref = kontoNav ? kontoNav.hidden : true;
       syncChrome();
     };
   }

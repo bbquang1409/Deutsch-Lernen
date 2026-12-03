@@ -40,6 +40,7 @@ window.DLSprechenModule = (function () {
     const isStart = sp.tab === 'start';
     const isPhon = sp.tab === 'phonetik';
     const isSh = sp.tab === 'shadowing';
+    const isAuf = sp.tab === 'aufnehmen';
     const pCnt = phonCount();
     const sCnt = shadowCount();
 
@@ -47,16 +48,20 @@ window.DLSprechenModule = (function () {
       ? 'Sprechen · Phonetik & Aussprache · A1–B1'
       : isSh
         ? 'Sprechen · Shadowing-Studio · ' + (canSeeC1() ? 'A1–B2 (+ C1 privat)' : 'A1–B2')
-        : 'Sprechen · Phonetik · Shadowing · Aussprache';
+        : isAuf
+          ? 'Sprechen · Aufnehmen & Vergleichen · Modell → Ich'
+          : 'Sprechen · Phonetik · Shadowing · Aufnahmestudio';
 
     const title = isPhon
       ? 'Phonetik &amp; Aussprache (' + pCnt + ' Module)'
       : isSh
         ? 'Shadowing-Studio (' + sCnt + ' Lektionen)'
-        : 'Sprechen-Studio';
+        : isAuf
+          ? 'Aufnehmen &amp; Vergleichen (' + sCnt + ' Lektionen)'
+          : 'Sprechen-Studio';
 
     return (
-      '<div class="page-head ' + (isStart ? 'is-start' : (isPhon ? 'lvl-a1' : 'lvl-b1')) + '">' +
+      '<div class="page-head ' + (isStart ? 'is-start' : (isPhon ? 'lvl-a1' : (isAuf ? 'lvl-a2' : 'lvl-b1'))) + '">' +
         '<div class="page-head-main">' +
           '<span class="page-eyebrow">' + eyebrow + '</span>' +
           '<h1 class="page-title">' + title + '</h1>' +
@@ -65,6 +70,7 @@ window.DLSprechenModule = (function () {
           '<button type="button" role="tab" aria-selected="' + isStart + '" class="' + (isStart ? 'is-active' : '') + '" data-sptab="start">Übersicht</button>' +
           '<button type="button" role="tab" aria-selected="' + isPhon + '" class="' + (isPhon ? 'is-active' : '') + '" data-sptab="phonetik">1 · Phonetik (' + pCnt + ')</button>' +
           '<button type="button" role="tab" aria-selected="' + isSh + '" class="' + (isSh ? 'is-active' : '') + '" data-sptab="shadowing">2 · Shadowing (' + sCnt + ')</button>' +
+          '<button type="button" role="tab" aria-selected="' + isAuf + '" class="' + (isAuf ? 'is-active' : '') + '" data-sptab="aufnehmen">3 · Aufnehmen (' + sCnt + ')</button>' +
         '</div>' +
       '</div>'
     );
@@ -95,8 +101,8 @@ window.DLSprechenModule = (function () {
       '</section>' +
 
       '<section class="group-block">' +
-        '<div class="group-block-head"><h2>Trainingsbereich wählen</h2><span>2 aktive Bereiche · A1 – B2</span></div>' +
-        '<div class="card-grid is-2col">' +
+        '<div class="group-block-head"><h2>Trainingsbereich wählen</h2><span>3 aktive Bereiche · A1 – B2</span></div>' +
+        '<div class="card-grid">' +
 
           '<div class="level-card lvl-a1" style="cursor:default">' +
             '<div class="level-card-band">' +
@@ -107,11 +113,10 @@ window.DLSprechenModule = (function () {
               '<span class="badge" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28)">' + pCnt + ' Module</span>' +
             '</div>' +
             '<div class="level-card-body">' +
-              '<div class="level-card-sub">Von den 30 Buchstaben über Ausspracheregeln, Wortakzent &amp; A1-Problemlaute bis zu <strong>B1-Gesprochenes Deutsch (41 Original-Clips von Muttersprachlern)</strong>.</div>' +
+              '<div class="level-card-sub">Alphabet (Original-Audio), Ausspracheregeln, Betonung, A1-Problemlaute &amp; <strong>06 · B1-Gesprochenes Deutsch (41 Original-Clips)</strong>.</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-                '<button type="button" class="btn btn-primary btn-sm" data-sptab="phonetik">Alle ' + pCnt + ' Module öffnen →</button>' +
-                '<button type="button" class="btn btn-soft btn-sm" data-spphon="phon-alphabet">Alphabet (Audio)</button>' +
-                '<button type="button" class="btn btn-soft btn-sm" data-spphon="phon-gesprochen">06 · B1-Gesprochenes Deutsch</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-sptab="phonetik">Phonetik öffnen →</button>' +
+                '<button type="button" class="btn btn-soft btn-sm" data-spphon="phon-gesprochen">41 B1-Clips</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -125,12 +130,28 @@ window.DLSprechenModule = (function () {
               '<span class="badge" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28)">' + sCnt + ' Lektionen</span>' +
             '</div>' +
             '<div class="level-card-body">' +
-              '<div class="level-card-sub">Aktives Mitsprechen mit <strong>D–A–CH-Studioaufnahmen</strong>: Wort-für-Wort-Karaoke, Sprechpause (Echo), Rollenspiel &amp; <strong>Aufnehmen &amp; Vergleichen</strong>.</div>' +
+              '<div class="level-card-sub">Aktives Mitsprechen mit <strong>D–A–CH-Studioaufnahmen</strong>: Wort-Karaoke, Sprechpause (Echo), Tempo-Wahl &amp; Rollenspiel.</div>' +
               '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">' +
                 '<button type="button" class="btn btn-primary btn-sm" data-shjump="Alle">Shadowing öffnen →</button>' +
                 (canSeeC1() ? ['A1', 'A2', 'B1', 'B2', 'C1'] : ['A1', 'A2', 'B1', 'B2']).map(lv =>
                   '<button type="button" class="btn btn-soft btn-sm' + (lv === 'C1' ? ' is-c1-private' : '') + '" data-shjump="' + lv + '">' + lv + (lv === 'C1' ? ' 🔒' : '') + '</button>'
                 ).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="level-card lvl-a2" style="cursor:default">' +
+            '<div class="level-card-band">' +
+              '<div class="level-card-band-left">' +
+                '<span class="level-chip">A1–B2</span>' +
+                '<span class="level-card-heading">3 · Aufnehmen &amp; Vergleichen</span>' +
+              '</div>' +
+              '<span class="badge" style="background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.28)">' + sCnt + ' Lektionen</span>' +
+            '</div>' +
+            '<div class="level-card-body">' +
+              '<div class="level-card-sub">Sicher und ohne Druck allein sprechen: Original hören, selbst aufnehmen und <strong>„Modell → Ich“</strong> direkt vergleichen.</div>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+                '<button type="button" class="btn btn-primary btn-sm" data-sptab="aufnehmen">Aufnahmestudio öffnen →</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -216,7 +237,11 @@ window.DLSprechenModule = (function () {
       return;
     }
     if (sp.tab === 'shadowing' && window.DLShadowingModule && window.DLShadowingModule.renderList) {
-      window.DLShadowingModule.renderList(headHtml, api, () => bindHeaderTabs(api.app, api));
+      window.DLShadowingModule.renderList(headHtml, api, () => bindHeaderTabs(api.app, api), { mode: 'practice' });
+      return;
+    }
+    if (sp.tab === 'aufnehmen' && window.DLShadowingModule && window.DLShadowingModule.renderList) {
+      window.DLShadowingModule.renderList(headHtml, api, () => bindHeaderTabs(api.app, api), { mode: 'studio' });
       return;
     }
     renderStart(headHtml, api);
@@ -249,6 +274,7 @@ window.DLSprechenModule = (function () {
       if (view === 'sprechen') {
         if (sp.tab === 'phonetik') return 'Sprechen / Phonetik';
         if (sp.tab === 'shadowing') return 'Sprechen / Shadowing';
+        if (sp.tab === 'aufnehmen') return 'Sprechen / Aufnehmen & Vergleichen';
         return 'Sprechen';
       }
       if (view === 'shadowing-lesson' && window.DLShadowingModule) {

@@ -172,6 +172,16 @@ window.DLLesenModule = (function () {
       ep.search = '';
     },
 
+    openTab(tab, level) {
+      ep.tab = tab || 'texte';
+      ep.level = level || (tab === 'pruefung' ? 'Alle' : 'Alle');
+      ep.search = '';
+    },
+
+    getTab() {
+      return ep.tab;
+    },
+
     getStats() {
       const list = window.DL_LESEN || [];
       return {

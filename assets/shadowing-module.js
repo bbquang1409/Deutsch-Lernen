@@ -202,13 +202,13 @@ window.DLShadowingModule = (function () {
     }
   }
 
-  function openLesson(id, api) {
+  function openLesson(id, api, initialTab) {
     stopAll();
     const L = allLessons().find(x => x.id === id);
     if (!L) return;
     revokeAllRecs();
     ep.activeId = id;
-    ep.lessonTab = 'practice';
+    ep.lessonTab = initialTab === 'studio' ? 'studio' : 'practice';
     ep.lineIdx = 0;
     ep.flow = (L.level === 'A1' || L.level === 'A2') ? 'pause' : 'flow';
     ep.loopLine = false;
@@ -523,22 +523,31 @@ window.DLShadowingModule = (function () {
     return !!(window.DLTracking && window.DLTracking.canAccessC1 && window.DLTracking.canAccessC1());
   }
 
-  /* ── RENDER 1: SHADOWING BRANCH LIST (MOUNTED INSIDE SPRECHEN-STUDIO) ── */
-  function renderList(headHtml, api, onHeaderBound) {
+  /* ── RENDER 1: SHADOWING / AUFNEHMEN BRANCH LIST ──────────────────────── */
+  function renderList(headHtml, api, onHeaderBound, opts) {
     stopAll();
     const { esc, app } = api;
+    const isStudioMode = !!(opts && opts.mode === 'studio');
     const showC1 = canSeeC1();
     const lessons = showC1 ? allLessons() : allLessons().filter(l => l.level !== 'C1');
     const levels = showC1 ? ['Alle', 'A1', 'A2', 'B1', 'B2', 'C1'] : ['Alle', 'A1', 'A2', 'B1', 'B2'];
     if (!levels.includes(ep.shLevel)) ep.shLevel = 'Alle';
     const shown = ep.shLevel === 'Alle' ? lessons : lessons.filter(l => l.level === ep.shLevel);
 
+    const introBox = isStudioMode
+      ? '<div class="context-box" style="margin-bottom:16px">' +
+          '<div class="context-who">Allein üben ohne Hemmungen · Modell → Ich</div>' +
+          '<div>Wähle eine Lektion aus und starte direkt im <strong>Aufnahmestudio</strong>: Zuerst den Satz im Original anhören, dann selbst ins Mikrofon sprechen und beide Aufnahmen sofort nacheinander vergleichen.</div>' +
+        '</div>'
+      : '';
+
     app.innerHTML = (headHtml || '') +
+      introBox +
       '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px">' +
         '<div class="pill-bar">' +
           levels.map(lv => '<button type="button" class="' + (ep.shLevel === lv ? 'is-active' : '') + (lv === 'C1' ? ' is-c1-private' : '') + '" data-shlv="' + lv + '">' + lv + (lv === 'C1' ? ' 🔒' : '') + '</button>').join('') +
         '</div>' +
-        '<span class="badge tabular-nums">' + shown.length + ' Studio-Lektionen</span>' +
+        '<span class="badge tabular-nums">' + shown.length + (isStudioMode ? ' Aufnahme-Lektionen' : ' Studio-Lektionen') + '</span>' +
       '</div>' +
       '<div class="card-grid is-2col">' +
         shown.map(L =>
@@ -551,7 +560,7 @@ window.DLShadowingModule = (function () {
               '<div class="level-card-sub">' + esc(L.focus) + '</div>' +
               '<div class="level-card-foot">' +
                 '<span class="badge">' + (L.kind === 'dialog' ? 'Dialog · Rollenspiel' : 'Monolog / Vortrag') + ' · ' + L.lines.length + ' Sätze · ~' + L.duration + 's</span>' +
-                '<span>Starten →</span>' +
+                '<span>' + (isStudioMode ? 'Aufnehmen →' : 'Starten →') + '</span>' +
               '</div>' +
             '</div>' +
           '</button>'
@@ -562,11 +571,11 @@ window.DLShadowingModule = (function () {
     app.querySelectorAll('[data-shlv]').forEach(b => {
       b.onclick = () => {
         ep.shLevel = b.dataset.shlv;
-        renderList(headHtml, api, onHeaderBound);
+        renderList(headHtml, api, onHeaderBound, opts);
       };
     });
     app.querySelectorAll('[data-shopen]').forEach(b => {
-      b.onclick = () => openLesson(b.dataset.shopen, api);
+      b.onclick = () => openLesson(b.dataset.shopen, api, isStudioMode ? 'studio' : 'practice');
     });
   }
 
