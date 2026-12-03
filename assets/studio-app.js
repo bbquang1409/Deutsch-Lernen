@@ -861,6 +861,15 @@
       title: 'Zeitangaben & Uhrzeit Interaktiv',
       sub: 'Interaktive Uhr (Viertel vor/nach, halb), Tageszeiten, Präpositionen am/um/im & Übungen.',
       src: 'assets/labs/zeitangaben.html'
+    },
+    {
+      id: 'personalpronomen',
+      tile: 'du',
+      levels: ['A1', 'A2'],
+      badge: 'A1–A2 · 7 Rollen-Stimmen',
+      title: 'Personalpronomen (Nom. · Akk. · Dat.)',
+      sub: 'du → dich → dir: Interaktive Bildgeschichte (Lukas & Mia) mit 40 deutschen Rollen-Audios & Übungen.',
+      src: 'assets/labs/personalpronomen.html'
     }
   ];
 
@@ -956,8 +965,8 @@
           '</div>' +
         '</section>' +
         '<section class="group-block">' +
-          '<div class="group-block-head"><h2>Interaktive Grammatik-Labore</h2><span>3 Labore · A1 – B2</span></div>' +
-          '<div class="card-grid">' +
+          '<div class="group-block-head"><h2>Interaktive Grammatik-Labore</h2><span>4 Labore · A1 – B2</span></div>' +
+          '<div class="card-grid is-2col">' +
             '<button type="button" class="topic-card" id="btnGramPraefixe">' +
               '<div class="topic-card-top">' +
                 '<span class="topic-tile">10</span>' +
