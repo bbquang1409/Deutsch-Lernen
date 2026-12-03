@@ -452,7 +452,9 @@
     const area = activeAreaForView(st.view);
     document.querySelectorAll('[data-nav]').forEach(btn => {
       if (btn.classList.contains('sb-sub-item')) return;
-      const isActive = btn.dataset.nav === area || (btn.dataset.nav === 'wortschatz' && area === 'raetsel');
+      const isActive = btn.dataset.nav === area ||
+        (btn.dataset.nav === 'wortschatz' && area === 'raetsel') ||
+        (btn.dataset.nav === 'results' && area === 'merkbox');
       btn.classList.toggle('is-active', isActive);
     });
 
@@ -532,7 +534,11 @@
     setTxt('sbCountPhon', spSprCnt);
     setTxt('sbCountSpiele', spCnt);
     setTxt('sbCountRaetsel', rtCnt);
-    setTxt('merkCountSb', st.merkbox.length);
+    const merkSb = $('merkCountSb');
+    if (merkSb) {
+      merkSb.textContent = String(st.merkbox.length);
+      merkSb.hidden = st.merkbox.length === 0;
+    }
     setTxt('merkCountTop', st.merkbox.length);
     const merkMob = $('merkCountMob');
     if (merkMob) {
@@ -541,7 +547,7 @@
     }
     document.querySelectorAll('[data-mbnav]').forEach(btn => {
       const k = btn.dataset.mbnav;
-      const on = k === area || (k === 'wortschatz' && area === 'raetsel');
+      const on = k === area || (k === 'wortschatz' && area === 'raetsel') || (k === 'results' && area === 'merkbox');
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-current', on ? 'page' : 'false');
     });
@@ -573,7 +579,7 @@
         : 'Schreiben / Schreibwerkstatt';
     }
     else if (st.view === 'sonstiges') label = 'Sonstiges & Extras';
-    else if (st.view === 'merkbox') label = 'Merkbox';
+    else if (st.view === 'merkbox') label = 'Meine Ergebnisse / Merkbox';
     else if (st.view === 'results') label = 'Meine Ergebnisse';
     else if (st.view === 'about') label = aboutLang === 'vi' ? 'Về tôi · Bùi Bảo Quang' : 'Über mich · Bùi Bảo Quang';
     else if (st.view === 'admin') label = 'Lehrer-Dashboard';
@@ -621,6 +627,7 @@
             return;
           }
           if (idx === 0) {
+            if (st.view === 'merkbox') { go('results'); return; }
             const areaTarget = activeAreaForView(st.view);
             if (areaTarget && areaTarget !== 'hub') {
               openAreaStart(areaTarget);
@@ -2432,23 +2439,36 @@
     }
   }
 
-  /* ── VIEW 5: MERKBOX ──────────────────────────────────────────────────── */
+  /* ── VIEW 5: MERKBOX (TAB IN MEINE ERGEBNISSE) ────────────────────────── */
   function renderMerkbox() {
     const items = st.merkbox;
+    const headHtml =
+      '<div class="page-head">' +
+        '<div class="page-head-main">' +
+          '<span class="page-eyebrow">Meine Ergebnisse · Active Recall</span>' +
+          '<h1 class="page-title">Merkbox (' + items.length + ')</h1>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+          '<div class="pill-bar" role="tablist" aria-label="Fortschritt wählen">' +
+            '<button type="button" role="tab" aria-selected="false" data-merktab="results">Verlauf</button>' +
+            '<button type="button" role="tab" aria-selected="true" class="is-active" data-merktab="merkbox">Merkbox (' + items.length + ')</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
     if (!items.length) {
-      $('app').innerHTML =
-        '<div class="page-head"><div class="page-head-main"><span class="page-eyebrow">Active Recall</span><h1 class="page-title">Merkbox</h1></div><span class="badge">0 offen</span></div>' +
+      $('app').innerHTML = headHtml +
         '<section class="empty-box"><h2 style="margin:0 0 8px;font-size:18px">Keine offenen Karten</h2><p style="margin:0 auto 20px;max-width:44ch;color:#526b91">Wörter mit „☆ Merken“ und Fehler aus Grammatik &amp; Wortschatz landen automatisch hier.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="btnMToGram">Zur Grammatik →</button><button type="button" class="btn btn-soft" id="btnMToWort">Zum Wortschatz</button></div></section>';
       $('btnMToGram').onclick = () => go('grammatik');
       $('btnMToWort').onclick = () => go('wortschatz');
+      document.querySelectorAll('[data-merktab="results"]').forEach(b => { b.onclick = () => go('results'); });
       return;
     }
     merkIdx = merkIdx % items.length;
     const card = items[merkIdx];
-    $('app').innerHTML =
-      '<div class="page-head"><div class="page-head-main"><span class="page-eyebrow">Active Recall</span><h1 class="page-title">Merkbox</h1></div><span class="badge tabular-nums">Karte ' + (merkIdx + 1) + ' / ' + items.length + '</span></div>' +
+    $('app').innerHTML = headHtml +
       '<section class="work-card">' +
-        '<div class="work-top"><span class="kicker">' + esc(card.source) + '</span><span class="badge">' + esc(card.level) + '</span></div>' +
+        '<div class="work-top"><span class="kicker">' + esc(card.source) + '</span><span class="badge tabular-nums">' + esc(card.level) + ' · Karte ' + (merkIdx + 1) + ' / ' + items.length + '</span></div>' +
         '<div class="word-stage"><h2 class="word-main" style="font-size:clamp(1.25rem,3vw,1.65rem)">' + esc(card.front) + '</h2><div class="inline-actions"><button type="button" class="btn btn-soft btn-sm" id="btnMerkSpeak">🔊 Anhören</button></div>' +
           (merkRevealed ? '<div class="word-def" style="margin-top:16px"><strong>' + esc(card.back) + '</strong>' + (card.note ? '<div style="margin-top:6px;font-size:12.5px;color:#526b91">' + esc(card.note) + '</div>' : '') + '</div>' : '') +
         '</div>' +
@@ -2457,6 +2477,7 @@
         '</div>' +
       '</section>';
 
+    document.querySelectorAll('[data-merktab="results"]').forEach(b => { b.onclick = () => go('results'); });
     $('btnMerkSpeak').onclick = () => speakDe(card.front);
     const rev = $('btnMerkReveal'); if (rev) rev.onclick = () => { merkRevealed = true; render(); };
     const ag = $('btnMerkAgain'); if (ag) ag.onclick = () => { merkIdx = (merkIdx + 1) % items.length; merkRevealed = false; render(); };
@@ -2714,7 +2735,7 @@
 
   // Mobile slide-over drawer + customizable 4-slot bottom tab bar
   const MOB_BAR_KEY = 'dl_mobile_bar_v1';
-  const MOB_BAR_DEFAULT = ['grammatik', 'wortschatz', 'merkbox', 'results'];
+  const MOB_BAR_DEFAULT = ['grammatik', 'wortschatz', 'sprechen', 'results'];
   const MOB_BAR_CATALOG = [
     { id: 'hub', label: 'Start', full: 'Startseite', svg: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
     { id: 'grammatik', label: 'Grammatik', full: 'Grammatik', svg: '<path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>' },
@@ -2725,8 +2746,7 @@
     { id: 'sprechen', label: 'Sprechen', full: 'Sprechen', svg: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>' },
     { id: 'spiele', label: 'Spiele', full: 'Spiele', svg: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>' },
     { id: 'sonstiges', label: 'Sonstiges', full: 'Sonstiges', svg: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>' },
-    { id: 'merkbox', label: 'Merkbox', full: 'Merkbox', svg: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>' },
-    { id: 'results', label: 'Ergebnisse', full: 'Meine Ergebnisse', svg: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>' }
+    { id: 'results', label: 'Ergebnisse', full: 'Ergebnisse & Merkbox', svg: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>' }
   ];
 
   function loadMobBarSlots() {
@@ -2751,7 +2771,7 @@
     nav.innerHTML =
       mobBarSlots.map(id => {
         const it = MOB_BAR_CATALOG.find(c => c.id === id) || MOB_BAR_CATALOG[0];
-        const dot = id === 'merkbox' ? '<span class="mbn-dot" id="merkCountMob" hidden>0</span>' : '';
+        const dot = id === 'results' ? '<span class="mbn-dot" id="merkCountMob" hidden>0</span>' : '';
         return (
           '<button type="button" class="mbn-item" data-mbnav="' + it.id + '">' +
             '<span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + it.svg + '</svg>' + dot + '</span>' +
@@ -2878,7 +2898,8 @@
 
   // Bind persistent sidebar & topbar navigation
   $('btnHome').onclick = () => { setMobileDrawer(false); go('hub'); };
-  $('btnTopMerk').onclick = () => go('merkbox');
+  const btnTopMerk = $('btnTopMerk');
+  if (btnTopMerk) btnTopMerk.onclick = () => go('merkbox');
   const tutBtn = $('btnTopTutorial');
   if (tutBtn) tutBtn.onclick = () => { if (window.DLTutorial) window.DLTutorial.open(st.view); };
   document.querySelectorAll('[data-nav]').forEach(btn => {

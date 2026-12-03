@@ -425,6 +425,8 @@ window.DLTracking = (function () {
       return { key: k, label: AREA_LABELS[k], count: list.length, graded: gr.length, avg };
     });
 
+    const merkCnt = (api.st && Array.isArray(api.st.merkbox)) ? api.st.merkbox.length : 0;
+
     app.innerHTML =
       '<div class="page-head">' +
         '<div class="page-head-main">' +
@@ -432,6 +434,10 @@ window.DLTracking = (function () {
           '<h1 class="page-title">Meine Ergebnisse</h1>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+          '<div class="pill-bar" role="tablist" aria-label="Fortschritt wählen">' +
+            '<button type="button" role="tab" aria-selected="true" class="is-active" data-restab="results">Verlauf</button>' +
+            '<button type="button" role="tab" aria-selected="false" data-restab="merkbox">Merkbox (' + merkCnt + ')</button>' +
+          '</div>' +
           (u
             ? '<button type="button" class="btn btn-soft btn-sm" id="btnResRefresh">Aktualisieren</button>'
             : '<button type="button" class="btn btn-google btn-sm" id="btnResGoogle">' + GOOGLE_G_SVG + '<span>Mit Google anmelden</span></button>') +
@@ -507,6 +513,11 @@ window.DLTracking = (function () {
 
     const refBtn = document.getElementById('btnResRefresh');
     if (refBtn) refBtn.onclick = () => fetchOwnRows(api);
+    app.querySelectorAll('[data-restab]').forEach(b => {
+      b.onclick = () => {
+        if (b.dataset.restab === 'merkbox' && api.go) api.go('merkbox');
+      };
+    });
     const g1 = document.getElementById('btnResGoogle');
     if (g1) g1.onclick = () => signInGoogle(api.showToast);
     const g2 = document.getElementById('btnResGoogleCard');
