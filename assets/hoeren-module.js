@@ -1001,7 +1001,7 @@ window.DLHoerenModule = (function () {
             return '<div class="test-item">' +
               '<p class="q-prompt" style="font-size:var(--text-base);margin-bottom:10px">' + esc(g.q) + '</p>' +
               '<div class="opt-stack">' +
-                g.opts.map((opt, oi) => {
+                (window.DLShuffledEntries ? window.DLShuffledEntries(g.opts, u.id + '_g_' + gi + g.q) : g.opts.map((opt, oi) => ({ opt, oi }))).map(({ opt, oi }) => {
                   let cls = 'opt-btn';
                   if (ep.unitGistGraded) {
                     if (oi === g.a) cls += ' is-good';
@@ -1674,14 +1674,15 @@ window.DLHoerenModule = (function () {
 
       let qBody = '';
       if (q.type === 'mc') {
+        const sList = window.DLShuffledEntries ? window.DLShuffledEntries(q.options, (q.q || q.prompt || '') + '_st') : q.options.map((opt, oi) => ({ opt, oi }));
         qBody = '<div class="opt-stack">' +
-          q.options.map((opt, oi) => {
+          sList.map(({ opt, oi }, di) => {
             let cls = 'opt-btn';
             if (graded) {
               if (oi === q.answer) cls += ' is-good';
               else if (oi === pick && oi !== q.answer) cls += ' is-bad';
             } else if (oi === pick) cls += ' is-selected';
-            return '<button type="button" class="' + cls + '" data-stmc="' + oi + '"><strong>' + 'ABCD'[oi] + ') </strong>' + esc(opt) + '</button>';
+            return '<button type="button" class="' + cls + '" data-stmc="' + oi + '"><strong>' + 'ABCD'[di] + ') </strong>' + esc(opt) + '</button>';
           }).join('') +
         '</div>';
       } else if (q.type === 'tf') {
@@ -1841,7 +1842,7 @@ window.DLHoerenModule = (function () {
           return '<div class="test-item" style="margin-bottom:14px">' +
             '<p class="q-prompt" style="font-size:15px;margin-bottom:8px">' + esc(it.prompt) + '</p>' +
             '<div class="opt-stack">' +
-              (it.options || []).map((opt, oi) => {
+              (window.DLShuffledEntries ? window.DLShuffledEntries(it.options || [], it.id + it.prompt) : (it.options || []).map((opt, oi) => ({ opt, oi }))).map(({ opt, oi }) => {
                 let cls = 'opt-btn';
                 if (ep.a2b1Graded) {
                   if (oi === it.answer) cls += ' is-good';

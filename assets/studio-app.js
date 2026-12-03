@@ -25,6 +25,25 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[c]));
 
+  function shuffledEntries(opts, seed) {
+    const arr = (opts || []).map((opt, oi) => ({ opt, oi }));
+    if (arr.length < 3 || arr.some(x => /^[a-dA-D]\)\s/.test(String(x.opt || '')))) return arr;
+    let h = 2166136261;
+    const s = String(seed || '') + '|' + arr.map(x => x.opt).join('|');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    let x = h >>> 0;
+    for (let i = arr.length - 1; i > 0; i--) {
+      x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
+      const j = x % (i + 1);
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  window.DLShuffledEntries = shuffledEntries;
+
   /* ── STATE ────────────────────────────────────────────────────────────── */
   function loadState() {
     const def = {
@@ -1113,7 +1132,7 @@
             return '<div class="luecke-item">' +
               '<div class="luecke-prompt">' + (ii + 1) + '. ' + esc(it.prompt) + '</div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:7px">' +
-                it.options.map((opt, oi) => {
+                shuffledEntries(it.options, ik + it.prompt).map(({ opt, oi }) => {
                   let cls = 'btn btn-sm';
                   if (graded) {
                     if (oi === it.answer) cls += ' is-good';
@@ -1173,7 +1192,7 @@
           subBar +
           '<p class="q-prompt">' + esc(item.prompt) + '</p>' +
           '<div class="opt-stack">' +
-            item.options.map((opt, i) => {
+            shuffledEntries(item.options, g.id + '_r_' + gramRegelIdx + item.prompt).map(({ opt, oi: i }) => {
               let cls = 'opt-btn';
               if (graded) {
                 if (i === item.answer) cls += ' is-good';
@@ -1228,7 +1247,7 @@
         '</div>' +
         '<p class="q-prompt">' + esc(item.prompt) + '</p>' +
         '<div class="opt-stack">' +
-          item.options.map((opt, i) => {
+          shuffledEntries(item.options, g.id + '_p_' + gramPraxisIdx + item.prompt).map(({ opt, oi: i }) => {
             let cls = 'opt-btn';
             if (graded) {
               if (i === item.answer) cls += ' is-good';
@@ -1261,7 +1280,7 @@
           return '<div class="test-item">' +
             '<p class="q-prompt" style="font-size:15.5px;margin-bottom:10px">' + (qi + 1) + '. ' + esc(q.prompt) + '</p>' +
             '<div class="opt-stack">' +
-              q.options.map((opt, oi) => {
+              shuffledEntries(q.options, g.id + '_t_' + qi + q.prompt).map(({ opt, oi }) => {
                 let cls = 'opt-btn';
                 if (gramTestGraded) {
                   if (oi === q.answer) cls += ' is-good';
@@ -1757,7 +1776,7 @@
           return '<div class="test-item">' +
             '<p class="q-prompt" style="font-size:15.5px;margin-bottom:10px">' + (qi + 1) + '. ' + esc(q.prompt) + '</p>' +
             '<div class="opt-stack">' +
-              q.options.map((opt, oi) => {
+              shuffledEntries(q.options, t.id + '_wt_' + qi + q.prompt).map(({ opt, oi }) => {
                 let cls = 'opt-btn';
                 if (wortTestGraded) { if (oi === q.answer) cls += ' is-good'; else if (oi === picked && oi !== q.answer) cls += ' is-bad'; }
                 else if (oi === picked) cls += ' is-selected';

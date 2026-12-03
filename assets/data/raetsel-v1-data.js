@@ -1,5 +1,3 @@
-/* Extracted v1 Wortschatz Raetsel Collection (A1-B2)
-   Includes Treppen-Kreuzwortraetsel, 2D-Kreuzwortraetsel, Wortsuchen, Silbenraetsel & Buchstabenketten */
 window.DL_RAETSEL_V1 = [
   {
     "id": "a1-ws-familie-und-freunde",
@@ -1186,7 +1184,7 @@ window.DL_RAETSEL_V1 = [
     "level": "B2",
     "topic": "Kapitel J · Zusammenleben & Kultur",
     "title": "J6 · Rätsel · Zusammenleben & Kultur",
-    "loesung": "MITEINAN",
+    "loesung": "POLITIK",
     "loesungHint": "Lösungswort:",
     "words": [
       {
@@ -1197,7 +1195,7 @@ window.DL_RAETSEL_V1 = [
       {
         "clue": "2. An welchen Gott die Menschen glauben, hängt von ihrer ... ab.",
         "answer": "RELIGION",
-        "markPos": 2
+        "markPos": 7
       },
       {
         "clue": "3. Jede Gesellschaft hat ihre Sprache, Kunst und Musik, also ihre ...",
@@ -1207,12 +1205,12 @@ window.DL_RAETSEL_V1 = [
       {
         "clue": "4. Verhaltensweisen, die in einer Gesellschaft schon eine bestimmte Zeit üblich sind, werden ... genannt.",
         "answer": "TRADITIONEN",
-        "markPos": 1
+        "markPos": 5
       },
       {
         "clue": "5. Kinder, Eltern und Großeltern gehören zu verschiedenen ...",
         "answer": "GENERATIONEN",
-        "markPos": 3
+        "markPos": 7
       },
       {
         "clue": "6. Für die ... spielen Produktion, Handel und Konsum eine Rolle.",
@@ -1222,7 +1220,7 @@ window.DL_RAETSEL_V1 = [
       {
         "clue": "7. Alle Einwohnerinnen und Einwohner einer Region oder eines Landes bilden die ...",
         "answer": "BEVÖLKERUNG",
-        "markPos": 1
+        "markPos": 6
       }
     ]
   },
@@ -1237,18 +1235,18 @@ window.DL_RAETSEL_V1 = [
       "AUF",
       "BEN",
       "BER",
-      "BO",
       "DER",
+      "FEL",
       "GA",
       "GAR",
       "GEL",
-      "GEN",
       "HAUS",
       "KIN",
       "KU",
       "PA",
       "PIER",
       "SCHREI",
+      "TA",
       "TEN",
       "WORT"
     ],
@@ -1274,8 +1272,8 @@ window.DL_RAETSEL_V1 = [
         "answer": "Antwort"
       },
       {
-        "prompt": "Wir fahren mit dem ___ über den See.",
-        "answer": "Boot"
+        "prompt": "Die Lehrerin schreibt das neue Wort an die ___.",
+        "answer": "Tafel"
       }
     ]
   },
@@ -1662,24 +1660,24 @@ window.DL_RAETSEL_V1 = [
     "dir": "H",
     "level": "B1",
     "topic": "Umwelt",
-    "title": "Rätsel · Umwelt & Energie (9 Begriffe)",
+    "title": "Rätsel · Umwelt & Energie (6 Begriffe)",
     "loesung": "UMWELT",
     "loesungHint": "Ausgewählte Umweltbegriffe aus dem Kapitel „Umwelt B1“.",
     "words": [
       {
-        "clue": "1. So sollte man mit Wasser und Energie umgehen.",
-        "answer": "SPARSAM",
-        "markPos": 3
+        "clue": "1. Wälder, Flüsse, Berge und Pflanzen gehören zur …",
+        "answer": "NATUR",
+        "markPos": 4
       },
       {
-        "clue": "2. Das machen wir im Winter, aber es verbraucht viel Energie.",
-        "answer": "HEIZEN",
-        "markPos": 2
+        "clue": "2. Das langfristige Wetter auf der Erde nennt man …",
+        "answer": "KLIMA",
+        "markPos": 4
       },
       {
-        "clue": "3. So ist unsere Umwelt leider oft.",
-        "answer": "VERSCHMUTZT",
-        "markPos": 7
+        "clue": "3. Saubere Energie aus dem Wind heißt …",
+        "answer": "WINDKRAFT",
+        "markPos": 1
       },
       {
         "clue": "4. Das macht man fachgerecht mit Müll oder Abfall.",

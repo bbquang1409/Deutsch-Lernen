@@ -106,15 +106,16 @@ window.DLLesenModule = (function () {
 
   function renderQuestionBody(q, qi, pick, isGraded, esc) {
     if (q.type === 'mc') {
+      const list = window.DLShuffledEntries ? window.DLShuffledEntries(q.options || [], (q.q || q.prompt || '') + '_' + qi) : (q.options || []).map((opt, oi) => ({ opt, oi }));
       return '<div class="opt-stack">' +
-        (q.options || []).map((opt, oi) => {
+        list.map(({ opt, oi }, di) => {
           let cls = 'opt-btn';
           if (isGraded) {
             if (oi === q.answer) cls += ' is-good';
             else if (oi === pick && oi !== q.answer) cls += ' is-bad';
           } else if (oi === pick) cls += ' is-selected';
           return '<button type="button" class="' + cls + '" data-lmc="' + oi + '">' +
-            '<strong>' + 'ABCD'[oi] + ') </strong>' + esc(opt) +
+            '<strong>' + 'ABCD'[di] + ') </strong>' + esc(opt) +
           '</button>';
         }).join('') +
       '</div>';
