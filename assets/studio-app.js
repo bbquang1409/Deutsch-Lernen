@@ -2891,10 +2891,151 @@
       if (e.key === 'Escape') {
         if (document.body && document.body.classList.contains('drawer-open')) setMobileDrawer(false);
         closeMobileBarSheet();
+        closeQrAppModal();
       }
     });
   }
   renderMobileBottomNav();
+
+  // Corner QR code + bilingual (DE / VI) iOS & Android save-to-phone guide modal
+  let qrLang = 'de';
+  let deferredInstallPrompt = null;
+  if (window.addEventListener) {
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+  }
+
+  function closeQrAppModal() {
+    const m = $('qrAppModal');
+    if (m) m.hidden = true;
+  }
+
+  function renderQrAppModal() {
+    const body = $('qrAppModalBody');
+    if (!body) return;
+    const isVi = qrLang === 'vi';
+    const appUrl = 'https://bbquang1409.github.io/Deutsch-Lernen/';
+    const t = isVi ? {
+      title: 'Quét mã QR & Lưu về điện thoại',
+      scanSub: 'Dùng camera điện thoại quét mã QR để mở ngay Deutsch-Lernen:',
+      copyBtn: 'Sao chép link',
+      copied: 'Đã sao chép đường dẫn.',
+      installNow: 'Cài đặt ứng dụng ngay',
+      iosTitle: 'iPhone / iPad (Safari)',
+      iosSteps: [
+        'Mở trang này bằng trình duyệt <strong>Safari</strong>.',
+        'Bấm nút <strong>Chia sẻ (↑)</strong> ở thanh công cụ phía dưới.',
+        'Kéo xuống và chọn <strong>„Thêm vào MH chính“</strong> (<em>Zum Home-Bildschirm</em>).',
+        'Bấm <strong>„Thêm“</strong> ở góc trên bên phải — biểu tượng app sẽ hiện ngay ngoài màn hình chính.'
+      ],
+      andTitle: 'Android (Chrome)',
+      andSteps: [
+        'Mở trang này bằng trình duyệt <strong>Google Chrome</strong>.',
+        'Bấm dấu <strong>3 chấm (⋮)</strong> ở góc trên bên phải.',
+        'Chọn <strong>„Thêm vào màn hình chính“</strong> hoặc <strong>„Cài đặt ứng dụng“</strong>.',
+        'Bấm <strong>„Thêm / Cài đặt“</strong> để mở toàn màn hình như một ứng dụng.'
+      ],
+      note: 'Mẹo: Khi mở từ màn hình chính, giao diện sẽ hiển thị toàn màn hình gọn gàng như một app thực thụ.'
+    } : {
+      title: 'QR-Code & Auf dem Handy speichern',
+      scanSub: 'Scanne den QR-Code mit deiner Handykamera, um Deutsch-Lernen sofort zu öffnen:',
+      copyBtn: 'Link kopieren',
+      copied: 'Link kopiert.',
+      installNow: 'App direkt installieren',
+      iosTitle: 'iPhone / iPad (Safari)',
+      iosSteps: [
+        'Öffne diese Seite im Browser <strong>Safari</strong>.',
+        'Tippe unten in der Leiste auf das <strong>Teilen-Symbol (↑)</strong>.',
+        'Scrolle nach unten und wähle <strong>„Zum Home-Bildschirm“</strong>.',
+        'Tippe oben rechts auf <strong>„Hinzufügen“</strong> — das App-Symbol erscheint direkt auf deinem Startbildschirm.'
+      ],
+      andTitle: 'Android (Chrome)',
+      andSteps: [
+        'Öffne diese Seite im Browser <strong>Google Chrome</strong>.',
+        'Tippe oben rechts auf das <strong>Menü (⋮)</strong>.',
+        'Wähle <strong>„Zum Startbildschirm hinzufügen“</strong> oder <strong>„App installieren“</strong>.',
+        'Bestätige mit <strong>„Hinzufügen / Installieren“</strong> — fertig!'
+      ],
+      note: 'Tipp: Über das Symbol auf dem Startbildschirm öffnet sich Deutsch-Lernen im Vollbild wie eine echte App.'
+    };
+
+    body.innerHTML =
+      '<div class="qr-modal-head">' +
+        '<h2>' + esc(t.title) + '</h2>' +
+        '<div class="qr-head-actions">' +
+          '<div class="qr-lang-toggle" role="group" aria-label="Sprache wählen">' +
+            '<button type="button" class="' + (!isVi ? 'is-active' : '') + '" data-qrlang="de">Deutsch</button>' +
+            '<button type="button" class="' + (isVi ? 'is-active' : '') + '" data-qrlang="vi">Tiếng Việt</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-soft" id="btnQrClose" aria-label="Schließen">✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="qr-hero">' +
+        '<p style="margin:0 0 12px;font-size:13.5px;color:#415b85">' + esc(t.scanSub) + '</p>' +
+        '<div class="qr-frame"><img src="assets/brand/qr-deutsch-lernen.svg" alt="QR-Code für Deutsch-Lernen" width="210" height="210"></div>' +
+        '<div class="qr-url-row">' +
+          '<span class="qr-url-code">bbquang1409.github.io/Deutsch-Lernen</span>' +
+          '<button type="button" class="btn btn-sm btn-soft" id="btnQrCopy">' + esc(t.copyBtn) + '</button>' +
+          (deferredInstallPrompt ? '<button type="button" class="btn btn-sm btn-primary" id="btnQrInstall">' + esc(t.installNow) + '</button>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="qr-guide-grid">' +
+        '<section class="qr-os-card">' +
+          '<div class="qr-os-head"><span class="qr-os-badge">iOS</span><strong>' + esc(t.iosTitle) + '</strong></div>' +
+          '<ol class="qr-os-steps">' + t.iosSteps.map(s => '<li>' + s + '</li>').join('') + '</ol>' +
+        '</section>' +
+        '<section class="qr-os-card">' +
+          '<div class="qr-os-head"><span class="qr-os-badge">Android</span><strong>' + esc(t.andTitle) + '</strong></div>' +
+          '<ol class="qr-os-steps">' + t.andSteps.map(s => '<li>' + s + '</li>').join('') + '</ol>' +
+        '</section>' +
+      '</div>' +
+      '<p class="qr-note">' + esc(t.note) + '</p>';
+
+    body.querySelectorAll('[data-qrlang]').forEach(btn => {
+      btn.onclick = () => { qrLang = btn.dataset.qrlang; renderQrAppModal(); };
+    });
+    const bClose = $('btnQrClose');
+    if (bClose) bClose.onclick = closeQrAppModal;
+    const bCopy = $('btnQrCopy');
+    if (bCopy) {
+      bCopy.onclick = () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(appUrl).then(() => showToast(t.copied)).catch(() => showToast(appUrl));
+        } else {
+          showToast(appUrl);
+        }
+      };
+    }
+    const bInst = $('btnQrInstall');
+    if (bInst && deferredInstallPrompt) {
+      bInst.onclick = async () => {
+        try {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+        } catch (e) {}
+        deferredInstallPrompt = null;
+        renderQrAppModal();
+      };
+    }
+  }
+
+  function openQrAppModal() {
+    const m = $('qrAppModal');
+    if (!m) return;
+    setMobileDrawer(false);
+    closeMobileBarSheet();
+    renderQrAppModal();
+    m.hidden = false;
+  }
+
+  const cornerQrBtn = $('btnCornerQr');
+  if (cornerQrBtn) cornerQrBtn.onclick = openQrAppModal;
+  const qrBackdrop = $('qrAppModal');
+  if (qrBackdrop) {
+    qrBackdrop.onclick = e => { if (e.target === qrBackdrop) closeQrAppModal(); };
+  }
 
   // Bind persistent sidebar & topbar navigation
   $('btnHome').onclick = () => { setMobileDrawer(false); go('hub'); };
