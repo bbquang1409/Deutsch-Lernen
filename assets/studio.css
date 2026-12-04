@@ -332,8 +332,9 @@ button, input, textarea, select { font: inherit; }
   top: 0;
   z-index: 30;
   height: 62px;
-  background: #f9fbff;
-  border-bottom: 1px solid #dce6f5;
+  background: linear-gradient(180deg, #f1f7ff 0%, #e5effd 100%);
+  border-bottom: 1px solid #c9dbf5;
+  box-shadow: 0 3px 12px rgba(20, 43, 80, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4030,33 +4031,36 @@ button, input, textarea, select { font: inherit; }
     flex: none;
   }
 
-  /* Wrapping, overflow-proof mobile topbar */
+  /* Single-row, overflow-proof mobile topbar */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 35;
-    padding: 8px 12px;
-    height: auto;
-    min-height: 52px;
-    flex-wrap: wrap;
-    gap: 6px 8px;
+    padding: 0 10px;
+    height: 52px;
+    flex-wrap: nowrap;
+    gap: 6px;
     max-width: 100%;
   }
   .topbar-left {
-    flex: 1 1 auto;
+    flex: 1 1 0;
     min-width: 0;
+    overflow: hidden;
     gap: 6px;
   }
   .topbar-right {
-    flex: 0 1 auto;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-width: 100%;
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 5px;
   }
-  .crumb { font-size: 12.5px; gap: 5px; }
+  .crumb { font-size: 12.5px; gap: 4px; flex: 1 1 0; min-width: 0; }
+  .crumb .crumb-root,
+  .crumb .crumb-root + .crumb-sep { display: none; }
+  .crumb-btn { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; max-width: 105px; }
+  #btnBack { padding: 5px 8px; font-size: 12px; flex: none; }
   #btnTopMerk { display: none; }
   .btn-google { max-width: 100%; }
-  .auth-user-pill { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .auth-user-pill { max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
 
   /* Azure sidebar-gradient bottom tab bar (4 customizable slots + gear button) */
   .mobile-bottom-nav {
@@ -4240,7 +4244,7 @@ button, input, textarea, select { font: inherit; }
     margin-left: auto;
   }
 
-  .floating-rail { bottom: calc(134px + env(safe-area-inset-bottom)); }
+  .floating-rail { bottom: calc(82px + env(safe-area-inset-bottom)); }
   .sh-bar { position: static; }
   .sh-studio-deck { grid-template-columns: 1fr; }
   .sh-stage-text { font-size: 18px; }
@@ -6011,48 +6015,47 @@ button, input, textarea, select { font: inherit; }
   .sw-sent-card { padding: 14px; }
 }
 
-/* Corner QR Widget & Enlarged QR + iOS/Android Install Modal */
-.floating-rail {
-  bottom: 98px;
+/* Topbar QR Widget (next to Google Login, subtle breathe pulse) & Enlarged Modal */
+@keyframes qrBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(36, 80, 154, 0.14);
+  }
+  50% {
+    transform: scale(1.09);
+    box-shadow: 0 4px 14px rgba(59, 109, 187, 0.34);
+  }
 }
-.qr-corner-btn {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 44;
-  display: flex;
-  flex-direction: column;
+.qr-topbar-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 6px 6px 5px;
-  border-radius: 14px;
-  border: 1.5px solid #c7dbf4;
+  justify-content: center;
+  flex: none;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1.5px solid #b8d2f4;
   background: #ffffff;
-  color: #24509a;
-  box-shadow: 0 8px 22px rgba(20, 43, 80, 0.14);
   cursor: pointer;
-  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+  animation: qrBreathe 2.8s ease-in-out infinite;
+  transition: border-color 0.16s ease, transform 0.16s ease;
 }
-.qr-corner-btn img {
+.qr-topbar-btn img {
   display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
 }
-.qr-corner-btn span {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
+.qr-topbar-btn:hover {
+  animation-play-state: paused;
+  transform: scale(1.12);
+  border-color: #294e91;
 }
-.qr-corner-btn:hover {
-  transform: translateY(-2px) scale(1.04);
-  border-color: #3b6dbb;
-  box-shadow: 0 12px 26px rgba(20, 43, 80, 0.2);
-}
-.qr-corner-btn:focus-visible {
+.qr-topbar-btn:focus-visible {
   outline: 3px solid #3b6dbb;
   outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qr-topbar-btn { animation: none; }
 }
 
 .qr-backdrop {
@@ -6204,14 +6207,7 @@ button, input, textarea, select { font: inherit; }
   text-align: center;
 }
 @media (max-width: 768px) {
-  .qr-corner-btn {
-    right: 12px;
-    bottom: calc(78px + env(safe-area-inset-bottom));
-    padding: 4px;
-    border-radius: 12px;
-  }
-  .qr-corner-btn img { width: 34px; height: 34px; }
-  .qr-corner-btn span { display: none; }
+  .qr-topbar-btn img { width: 24px; height: 24px; }
   .qr-dialog { padding: 16px; border-radius: 16px; }
   .qr-frame img { width: 186px; height: 186px; }
   .qr-guide-grid { grid-template-columns: 1fr; }
