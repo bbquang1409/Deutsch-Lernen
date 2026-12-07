@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Deutsch-Lernen Studio v2 — Lern-Coach (Virtual Assistant)
-   - Minimalist Azure icon synchronized with the Deutsch-Lernen logo
-   - First-visit 3-step onboarding (Level, Goal, Skill) + Google Sign-In invite
+   Deutsch-Lernen Studio v2 — An · Lern-Coach (Virtual Assistant)
+   - Avatar: assets/brand/coach-an.jpg (switchable via DLAssistant.setIcon)
+   - First-visit 3-step onboarding as a centered welcome modal with soft backdrop
+   - In-app learning mode as a calm bottom-right avatar + speech bubble + chat drawer/sheet
    - Returning learner briefing (recent activity, weak spots, saved items, next steps)
-   - Contextual area tips (replaces topbar "Anleitung") with subtle bubble nudge
+   - Contextual area tips (replaces topbar "Anleitung")
    - Optional Vietnamese helper toggle (hidden by default: VN einblenden / ausblenden)
    ========================================================================== */
 window.DLAssistant = (function () {
@@ -11,13 +12,7 @@ window.DLAssistant = (function () {
 
   const VN_PREF_KEY = 'dl_coach_vn_v1';
   const DISMISS_ONBOARD_KEY = 'dl_coach_onboard_later_v1';
-
-  const DEFAULT_ICON_SVG =
-    '<svg viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">' +
-      '<path d="M7.5 11.5C7.5 9.84 8.84 8.5 10.5 8.5H17V26.5H10.5C8.84 26.5 7.5 25.16 7.5 23.5V11.5Z" fill="#ffffff" fill-opacity="0.92"/>' +
-      '<path d="M28.5 11.5C28.5 9.84 27.16 8.5 25.5 8.5H19V26.5H25.5C27.16 26.5 28.5 25.16 28.5 23.5V11.5Z" fill="#cfe2ff" fill-opacity="0.95"/>' +
-      '<path d="M18 6L19.4 9.6L23 11L19.4 12.4L18 16L16.6 12.4L13 11L16.6 9.6L18 6Z" fill="#294e91"/>' +
-    '</svg>';
+  const DEFAULT_AVATAR_URL = 'assets/brand/coach-an.jpg';
 
   const AREA_META = {
     hub: { de: 'Startseite', vi: 'Trang chủ', viTip: 'Chọn 1–2 kỹ năng để luyện 15–20 phút mỗi ngày thay vì làm dàn trải quá nhiều.' },
@@ -52,7 +47,7 @@ window.DLAssistant = (function () {
   ];
 
   let apiRef = null;
-  let customIconHtml = DEFAULT_ICON_SVG;
+  let avatarHtml = '<img src="' + DEFAULT_AVATAR_URL + '" alt="An · Lern-Coach" class="coach-av-img">';
   let currentView = 'hub';
   let lastNudgedKey = '';
   let nudgeTimer = null;
@@ -158,11 +153,12 @@ window.DLAssistant = (function () {
     root.id = 'coachRoot';
     root.className = 'coach-root';
     root.innerHTML =
-      '<div class="coach-panel" id="coachPanel" hidden role="dialog" aria-label="Lern-Coach"></div>' +
-      '<div class="coach-dock">' +
+      '<div class="coach-backdrop" id="coachBackdrop" hidden></div>' +
+      '<div class="coach-panel" id="coachPanel" hidden role="dialog" aria-modal="true" aria-label="An · Lern-Coach"></div>' +
+      '<div class="coach-dock" id="coachDock">' +
         '<button type="button" class="coach-bubble" id="coachBubble" hidden></button>' +
-        '<button type="button" class="coach-fab" id="coachFab" aria-label="Lern-Coach öffnen" aria-expanded="false">' +
-          '<span class="coach-fab-ico" id="coachFabIco">' + customIconHtml + '</span>' +
+        '<button type="button" class="coach-fab" id="coachFab" aria-label="An · Lern-Coach öffnen" aria-expanded="false">' +
+          '<span class="coach-fab-ico" id="coachFabIco">' + avatarHtml + '</span>' +
           '<span class="coach-fab-dot" id="coachFabDot" hidden></span>' +
         '</button>' +
       '</div>';
@@ -170,6 +166,7 @@ window.DLAssistant = (function () {
 
     const fab = document.getElementById('coachFab');
     const bubble = document.getElementById('coachBubble');
+    const backdrop = document.getElementById('coachBackdrop');
     fab.onclick = () => {
       if (panelOpen) closePanel();
       else openPanel(getProfile() ? activeTab : 'onboard');
@@ -177,6 +174,12 @@ window.DLAssistant = (function () {
     bubble.onclick = () => {
       hideBubble();
       openPanel('tip');
+    };
+    backdrop.onclick = () => {
+      if (activeTab === 'onboard') {
+        try { sessionStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
+      }
+      closePanel();
     };
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape' && panelOpen) closePanel();
@@ -189,7 +192,10 @@ window.DLAssistant = (function () {
     const dot = document.getElementById('coachFabDot');
     const fab = document.getElementById('coachFab');
     if (!bubble || panelOpen) return;
-    bubble.innerHTML = '<span>' + esc(text) + '</span>' + (showVi && viSub ? '<small>' + esc(viSub) + '</small>' : '');
+    bubble.innerHTML =
+      '<span class="coach-bubble-name">An</span>' +
+      '<span class="coach-bubble-txt">' + esc(text) + '</span>' +
+      (showVi && viSub ? '<small>' + esc(viSub) + '</small>' : '');
     bubble.hidden = false;
     if (dot) dot.hidden = false;
     if (fab) {
@@ -201,7 +207,7 @@ window.DLAssistant = (function () {
     nudgeTimer = setTimeout(() => {
       bubble.hidden = true;
       if (fab) fab.classList.remove('is-nudge');
-    }, 4800);
+    }, 5200);
   }
 
   function hideBubble() {
@@ -220,8 +226,10 @@ window.DLAssistant = (function () {
     panelOpen = true;
     if (tab) activeTab = tab;
     const panel = document.getElementById('coachPanel');
+    const backdrop = document.getElementById('coachBackdrop');
     const fab = document.getElementById('coachFab');
     if (panel) panel.hidden = false;
+    if (backdrop) backdrop.hidden = false;
     if (fab) fab.setAttribute('aria-expanded', 'true');
     if (!rowsLoaded) refreshActivity();
     renderPanel();
@@ -230,8 +238,16 @@ window.DLAssistant = (function () {
   function closePanel() {
     panelOpen = false;
     const panel = document.getElementById('coachPanel');
+    const backdrop = document.getElementById('coachBackdrop');
     const fab = document.getElementById('coachFab');
-    if (panel) panel.hidden = true;
+    if (panel) {
+      panel.hidden = true;
+      panel.classList.remove('is-welcome-modal');
+    }
+    if (backdrop) {
+      backdrop.hidden = true;
+      backdrop.classList.remove('is-strong');
+    }
     if (fab) fab.setAttribute('aria-expanded', 'false');
   }
 
@@ -263,15 +279,36 @@ window.DLAssistant = (function () {
     closePanel();
   }
 
+  function speechRow(innerHtml) {
+    return (
+      '<div class="coach-speech-row">' +
+        '<span class="coach-speech-av">' + avatarHtml + '</span>' +
+        '<div class="coach-speech-box">' + innerHtml + '</div>' +
+      '</div>'
+    );
+  }
+
   function renderOnboardingBody() {
     const u = getUser();
+    const stepDots =
+      '<div class="coach-steps" aria-label="Fortschritt">' +
+        [0, 1, 2].map(i =>
+          '<span class="coach-step-dot' + (onboardStep >= i ? ' is-on' : '') + '"></span>'
+        ).join('') +
+      '</div>';
+
     if (onboardStep === 0) {
       return (
-        '<div class="coach-msg">' +
-          '<p class="coach-q"><strong>Willkommen bei Deutsch-Lernen!</strong> Welches Niveau hast du aktuell?' +
-            viLine('Chào mừng bạn đến với Deutsch-Lernen! Hiện tại trình độ tiếng Đức của bạn ở mức nào?') +
-          '</p>' +
-          '<div class="coach-chips">' +
+        '<div class="coach-ob-wrap">' +
+          '<div class="coach-ob-hero">' +
+            '<span class="coach-ob-av">' + avatarHtml + '</span>' +
+            '<h2>Hallo, ich bin An!</h2>' +
+            '<p>Deine Lernbegleiterin bei Deutsch-Lernen. Welches Niveau hast du aktuell?' +
+              viLine('Xin chào, mình là An — trợ lý học tập của bạn tại Deutsch-Lernen. Trình độ tiếng Đức hiện tại của bạn ở mức nào?') +
+            '</p>' +
+            stepDots +
+          '</div>' +
+          '<div class="coach-chips is-center">' +
             ['A1', 'A2', 'B1', 'B2', 'Unsicher'].map(lv =>
               '<button type="button" class="coach-chip' + (draftProfile.level === lv ? ' is-active' : '') + '" data-ob-lv="' + lv + '">' +
                 (lv === 'Unsicher' ? 'Noch unsicher' : lv) +
@@ -287,10 +324,15 @@ window.DLAssistant = (function () {
     }
     if (onboardStep === 1) {
       return (
-        '<div class="coach-msg">' +
-          '<p class="coach-q"><strong>Was ist dein Hauptziel?</strong>' +
-            viLine('Mục tiêu chính khi học tiếng Đức của bạn là gì?') +
-          '</p>' +
+        '<div class="coach-ob-wrap">' +
+          '<div class="coach-ob-hero">' +
+            '<span class="coach-ob-av">' + avatarHtml + '</span>' +
+            '<h2>Was ist dein Hauptziel?</h2>' +
+            '<p>So kann ich dir passende Übungen und Tipps vorschlagen.' +
+              viLine('Mục tiêu chính khi học tiếng Đức của bạn là gì để An gợi ý bài tập phù hợp nhất?') +
+            '</p>' +
+            stepDots +
+          '</div>' +
           '<div class="coach-stack">' +
             Object.keys(GOAL_LABELS).map(k =>
               '<button type="button" class="coach-choice' + (draftProfile.goal === k ? ' is-active' : '') + '" data-ob-goal="' + k + '">' +
@@ -308,11 +350,16 @@ window.DLAssistant = (function () {
     }
     if (onboardStep === 2) {
       return (
-        '<div class="coach-msg">' +
-          '<p class="coach-q"><strong>Welche Fähigkeit möchtest du zuerst verbessern?</strong>' +
-            viLine('Bạn muốn cải thiện kỹ năng nào trước tiên?') +
-          '</p>' +
-          '<div class="coach-chips">' +
+        '<div class="coach-ob-wrap">' +
+          '<div class="coach-ob-hero">' +
+            '<span class="coach-ob-av">' + avatarHtml + '</span>' +
+            '<h2>Womit möchtest du starten?</h2>' +
+            '<p>Wähle die Fähigkeit, die du zuerst stärken möchtest.' +
+              viLine('Bạn muốn ưu tiên cải thiện kỹ năng nào trước tiên?') +
+            '</p>' +
+            stepDots +
+          '</div>' +
+          '<div class="coach-chips is-center">' +
             SKILL_OPTIONS.map(s =>
               '<button type="button" class="coach-chip' + (draftProfile.skill === s.id ? ' is-active' : '') + '" data-ob-skill="' + s.id + '">' +
                 esc(s.de) + (showVi ? ' · ' + esc(s.vi) : '') +
@@ -321,7 +368,7 @@ window.DLAssistant = (function () {
           '</div>' +
           '<div class="coach-ob-foot">' +
             '<button type="button" class="btn btn-soft btn-sm" id="btnCoachBack2">← Zurück</button>' +
-            '<button type="button" class="btn btn-primary btn-sm" id="btnCoachFinish">Plan erstellen ✓</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btnCoachFinish">Startplan erstellen ✓</button>' +
           '</div>' +
         '</div>'
       );
@@ -330,21 +377,25 @@ window.DLAssistant = (function () {
     const lvShow = draftProfile.level === 'Unsicher' ? 'A1' : draftProfile.level;
     const skObj = SKILL_OPTIONS.find(s => s.id === draftProfile.skill) || SKILL_OPTIONS[0];
     return (
-      '<div class="coach-msg">' +
-        '<p class="coach-q"><strong>Perfekt! Dein Startplan steht:</strong> Niveau <b>' + esc(lvShow) + '</b> · Fokus <b>' + esc(skObj.de) + '</b>.' +
-          viLine('Tuyệt vời! Lộ trình khởi đầu của bạn đã sẵn sàng: Trình độ ' + lvShow + ' · Ưu tiên ' + skObj.vi + '.') +
-        '</p>' +
+      '<div class="coach-ob-wrap">' +
+        '<div class="coach-ob-hero">' +
+          '<span class="coach-ob-av">' + avatarHtml + '</span>' +
+          '<h2>Dein Startplan steht!</h2>' +
+          '<p>Niveau <strong>' + esc(lvShow) + '</strong> · Fokus <strong>' + esc(skObj.de) + '</strong>' +
+            viLine('Lộ trình của bạn đã sẵn sàng: Trình độ ' + lvShow + ' · Ưu tiên ' + skObj.vi + '.') +
+          '</p>' +
+        '</div>' +
         (!u
           ? '<div class="coach-login-box">' +
-              '<p><strong>Tipp: Mit Google anmelden</strong> — so merke ich mir beim nächsten Besuch deinen Lernstand und deine Fehler auf allen Geräten.' +
-                viLine('Mẹo: Đăng nhập Google để lưu lại trình độ và lịch sử học — lần sau bạn quay lại, mình sẽ nhớ đúng chỗ bạn đã học và gợi ý bài tiếp theo.') +
+              '<p><strong>Mit Google anmelden (empfohlen)</strong> — damit ich mir beim nächsten Besuch deinen Lernstand auf allen Geräten merke. Ohne Konto bleiben deine Angaben nur lokal auf diesem Gerät gespeichert.' +
+                viLine('Đăng nhập Google (khuyên dùng) để An nhớ trình độ và lịch sử học trên mọi thiết bị. Nếu không đăng nhập, thông tin chỉ lưu tạm trên trình duyệt/thiết bị này.') +
               '</p>' +
               '<button type="button" class="btn btn-google btn-sm" id="btnCoachGoogle">Mit Google anmelden</button>' +
             '</div>'
           : '') +
         '<div class="coach-actions">' +
           '<button type="button" class="btn btn-primary btn-sm" id="btnCoachStartNow">Jetzt mit ' + esc(skObj.de) + ' (' + esc(lvShow) + ') starten →</button>' +
-          '<button type="button" class="btn btn-soft btn-sm" id="btnCoachToPlan">Zum Lernplan</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btnCoachToPlan">Erst die Übersicht ansehen</button>' +
         '</div>' +
       '</div>'
     );
@@ -359,9 +410,11 @@ window.DLAssistant = (function () {
     if (!prof) {
       return (
         '<div class="coach-msg">' +
-          '<p class="coach-q"><strong>Hallo! Ich bin dein Lern-Coach.</strong> In 3 kurzen Klicks erstelle ich deinen persönlichen Lernplan.' +
-            viLine('Xin chào! Mình là trợ lý học tập của bạn. Chỉ cần 3 bước chọn nhanh để mình gợi ý đúng trình độ và kỹ năng cho bạn.') +
-          '</p>' +
+          speechRow(
+            '<p style="margin:0"><strong>Hallo, ich bin An!</strong> In 3 kurzen Klicks stelle ich deinen persönlichen Lernplan zusammen.' +
+              viLine('Xin chào, mình là An! Chỉ cần 3 bước chọn nhanh để mình tạo lộ trình học phù hợp cho bạn.') +
+            '</p>'
+          ) +
           '<div class="coach-actions">' +
             '<button type="button" class="btn btn-primary btn-sm" id="btnCoachStartOb">Lernplan einrichten →</button>' +
           '</div>' +
@@ -373,6 +426,11 @@ window.DLAssistant = (function () {
     const skObj = SKILL_OPTIONS.find(s => s.id === prof.skill) || SKILL_OPTIONS[0];
     const goalObj = GOAL_LABELS[prof.goal] || GOAL_LABELS.basics;
 
+    let greetingHtml =
+      '<strong>' + (firstName ? 'Willkommen zurück, ' + esc(firstName) + '!' : 'Hallo! Schön, dass du da bist.') + '</strong>' +
+      '<div style="margin-top:4px"><span class="coach-prof-pill">' + esc(lvShow) + ' · ' + esc(goalObj.de) + '</span></div>' +
+      viLine((firstName ? 'Chào mừng ' + firstName + ' quay lại! ' : 'Chào bạn! ') + 'Mục tiêu hiện tại: ' + goalObj.vi + ' (' + lvShow + ').');
+
     let statusHtml = '';
     if (stat.last) {
       const lastArea = (AREA_META[stat.last.area] && AREA_META[stat.last.area].de) || stat.last.area;
@@ -382,10 +440,10 @@ window.DLAssistant = (function () {
           '<div class="coach-stat-row"><span>Zuletzt geübt:</span><strong>' + esc(lastArea) + (stat.last.title ? ' · ' + esc(stat.last.title) : '') + esc(lastScore) + '</strong></div>' +
           (stat.avgAll !== null ? '<div class="coach-stat-row"><span>Ø Trefferquote:</span><strong class="tabular-nums">' + stat.avgAll + ' % (' + stat.gradedCnt + ' Übungen)</strong></div>' : '') +
           (stat.weakest && stat.weakest.avg < 75
-            ? '<div class="coach-stat-row is-warn"><span>Verbesserungspotenzial:</span><strong>' + esc((AREA_META[stat.weakest.area] && AREA_META[stat.weakest.area].de) || stat.weakest.area) + ' (Ø ' + stat.weakest.avg + ' %)</strong></div>'
+            ? '<div class="coach-stat-row is-warn"><span>Zum Verbessern:</span><strong>' + esc((AREA_META[stat.weakest.area] && AREA_META[stat.weakest.area].de) || stat.weakest.area) + ' (Ø ' + stat.weakest.avg + ' %)</strong></div>'
             : '') +
           (stat.savedCnt > 0
-            ? '<div class="coach-stat-row"><span>Gespeichert zum Wiederholen:</span><strong class="tabular-nums">' + stat.savedCnt + ' Einträge</strong></div>'
+            ? '<div class="coach-stat-row"><span>Gespeichert:</span><strong class="tabular-nums">' + stat.savedCnt + ' Einträge</strong></div>'
             : '') +
           viLine(
             'Lần trước bạn học: ' + lastArea + lastScore +
@@ -407,10 +465,7 @@ window.DLAssistant = (function () {
 
     return (
       '<div class="coach-msg">' +
-        '<p class="coach-q"><strong>' + (firstName ? 'Willkommen zurück, ' + esc(firstName) + '!' : 'Dein persönlicher Lernstand') + '</strong>' +
-          '<span class="coach-prof-pill">' + esc(lvShow) + ' · ' + esc(goalObj.de) + '</span>' +
-          viLine((firstName ? 'Chào mừng ' + firstName + ' quay lại! ' : '') + 'Mục tiêu: ' + goalObj.vi + ' (' + lvShow + ').') +
-        '</p>' +
+        speechRow(greetingHtml) +
         statusHtml +
         '<div class="coach-actions">' +
           '<button type="button" class="btn btn-primary btn-sm" data-coach-go="' + esc(suggestArea) + '" data-coach-lv="' + esc(lvShow) + '">' +
@@ -422,8 +477,8 @@ window.DLAssistant = (function () {
         '</div>' +
         (!u
           ? '<div class="coach-login-box">' +
-              '<p>Melde dich mit Google an, damit ich mir deinen Fortschritt für das nächste Mal dauerhaft merke.' +
-                viLine('Đăng nhập Google để lưu lại tiến độ và gợi ý chính xác hơn ở lần học sau.') +
+              '<p>Melde dich mit Google an, damit ich mir deinen Fortschritt dauerhaft merke (sonst nur lokal auf diesem Gerät).' +
+                viLine('Đăng nhập Google để lưu tiến độ lâu dài (nếu không chỉ lưu tạm trên thiết bị này).') +
               '</p>' +
               '<button type="button" class="btn btn-google btn-sm" id="btnCoachGoogle">Mit Google anmelden</button>' +
             '</div>'
@@ -442,17 +497,17 @@ window.DLAssistant = (function () {
     const meta = AREA_META[key] || AREA_META.hub;
 
     if (!g) {
-      return '<div class="coach-msg"><p>Wähle einen Lernbereich, um passende Tipps zu sehen.</p></div>';
+      return '<div class="coach-msg">' + speechRow('<p style="margin:0">Wähle einen Lernbereich, dann gebe ich dir passende Tipps!</p>') + '</div>';
     }
 
     return (
       '<div class="coach-msg">' +
-        '<div class="coach-tip-head">' +
-          '<span class="badge">' + esc(g.badge) + '</span>' +
-          '<h3>' + esc(g.title) + '</h3>' +
-          '<p>' + esc(g.goal) + '</p>' +
-          viLine(meta.viTip) +
-        '</div>' +
+        speechRow(
+          '<span class="badge" style="margin-bottom:5px">' + esc(g.badge) + '</span>' +
+          '<div style="font-weight:800;font-size:14px;color:#142b50;margin-bottom:3px">' + esc(g.title) + '</div>' +
+          '<p style="margin:0;font-size:13px;color:#334e78">' + esc(g.goal) + '</p>' +
+          viLine(meta.viTip)
+        ) +
         '<div class="coach-tip-sec">' +
           '<h4>✓ So gehst du vor</h4>' +
           '<ol>' + (g.dos || []).map(d => '<li>' + esc(d) + '</li>').join('') + '</ol>' +
@@ -461,23 +516,28 @@ window.DLAssistant = (function () {
           '<h4>✕ Bitte vermeiden</h4>' +
           '<ul>' + (g.donts || []).map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>' +
         '</div>' +
-        (g.tip ? '<div class="coach-tip-note"><strong>Profi-Tipp:</strong> ' + esc(g.tip) + '</div>' : '') +
+        (g.tip ? '<div class="coach-tip-note"><strong>An-Tipp:</strong> ' + esc(g.tip) + '</div>' : '') +
       '</div>'
     );
   }
 
   function renderPanel() {
     const panel = document.getElementById('coachPanel');
+    const backdrop = document.getElementById('coachBackdrop');
     if (!panel) return;
     const key = resolveAreaKey(currentView);
     const meta = AREA_META[key] || AREA_META.hub;
     const isOb = activeTab === 'onboard';
 
+    panel.classList.toggle('is-welcome-modal', isOb);
+    if (backdrop) backdrop.classList.toggle('is-strong', isOb);
+
     panel.innerHTML =
+      '<div class="coach-sheet-handle" aria-hidden="true"></div>' +
       '<div class="coach-head">' +
         '<div class="coach-head-id">' +
-          '<span class="coach-head-ico">' + customIconHtml + '</span>' +
-          '<div><strong>Lern-Coach</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
+          '<span class="coach-head-ico">' + avatarHtml + '</span>' +
+          '<div><strong>An · Lern-Coach</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
         '</div>' +
         '<div class="coach-head-acts">' +
           '<button type="button" class="coach-vn-btn' + (showVi ? ' is-on' : '') + '" id="btnCoachVn" title="Vietnamesisch ein-/ausblenden">' +
@@ -493,12 +553,19 @@ window.DLAssistant = (function () {
           '</div>'
         : '') +
       '<div class="coach-body">' +
-        (activeTab === 'onboard' ? renderOnboardingBody() : (activeTab === 'tip' ? renderTipBody() : renderPlanBody())) +
+        (isOb ? renderOnboardingBody() : (activeTab === 'tip' ? renderTipBody() : renderPlanBody())) +
       '</div>';
 
     // Wire common buttons
     const bClose = document.getElementById('btnCoachClose');
-    if (bClose) bClose.onclick = closePanel;
+    if (bClose) {
+      bClose.onclick = () => {
+        if (isOb) {
+          try { sessionStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
+        }
+        closePanel();
+      };
+    }
     const bVn = document.getElementById('btnCoachVn');
     if (bVn) {
       bVn.onclick = () => {
@@ -596,11 +663,13 @@ window.DLAssistant = (function () {
     }
   }
 
-  function setIcon(svgOrHtml) {
-    if (!svgOrHtml) return;
-    customIconHtml = svgOrHtml;
+  function setIcon(urlOrHtml) {
+    if (!urlOrHtml) return;
+    avatarHtml = String(urlOrHtml).trim().startsWith('<')
+      ? urlOrHtml
+      : '<img src="' + esc(urlOrHtml) + '" alt="An · Lern-Coach" class="coach-av-img">';
     const ico = document.getElementById('coachFabIco');
-    if (ico) ico.innerHTML = customIconHtml;
+    if (ico) ico.innerHTML = avatarHtml;
     if (panelOpen) renderPanel();
   }
 
@@ -615,7 +684,7 @@ window.DLAssistant = (function () {
       });
     }
 
-    // First-visit onboarding or returning logged-in briefing
+    // First-visit centered welcome modal OR returning logged-in bubble greeting
     setTimeout(() => {
       const prof = getProfile();
       let dismissed = false;

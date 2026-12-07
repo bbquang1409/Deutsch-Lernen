@@ -6260,63 +6260,88 @@ button, input, textarea, select { font: inherit; }
 .saved-row-note { color: #526b91; font-size: 12.5px; }
 .saved-row-acts { display: flex; gap: 6px; flex: none; }
 
-/* Lern-Coach floating assistant */
+/* An · Lern-Coach floating assistant + centered welcome modal + mobile sheet */
 .coach-root {
+  position: fixed;
+  inset: 0;
+  z-index: 84;
+  pointer-events: none;
+}
+
+.coach-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 33, 66, 0.24);
+  backdrop-filter: blur(2px);
+  pointer-events: auto;
+  transition: opacity 0.18s ease;
+}
+.coach-backdrop.is-strong {
+  background: rgba(14, 33, 66, 0.46);
+  backdrop-filter: blur(4px);
+}
+
+.coach-dock {
   position: fixed;
   right: 20px;
   bottom: 20px;
-  z-index: 82;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  pointer-events: none;
-}
-.coach-root > * { pointer-events: auto; }
-
-.coach-dock {
+  z-index: 86;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  pointer-events: auto;
 }
 
 .coach-fab {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
   border-radius: 50%;
-  border: 2px solid #cfe0f7;
-  background: linear-gradient(135deg, #294e91 0%, #3b6dbb 58%, #5484c5 100%);
-  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  background: #dcebff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(23, 58, 120, 0.28);
+  box-shadow: 0 8px 24px rgba(20, 43, 80, 0.26), 0 0 0 2px rgba(59, 109, 187, 0.28);
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
 }
 .coach-fab:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(23, 58, 120, 0.36);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(20, 43, 80, 0.34), 0 0 0 2.5px rgba(41, 78, 145, 0.45);
 }
 .coach-fab:focus-visible {
   outline: 3px solid #3b6dbb;
   outline-offset: 3px;
 }
-.coach-fab-ico { display: inline-flex; align-items: center; justify-content: center; }
+.coach-fab-ico {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+}
+.coach-av-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
 .coach-fab-dot {
   position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 11px;
-  height: 11px;
+  top: 1px;
+  right: 1px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: #5484c5;
+  background: #294e91;
   border: 2px solid #ffffff;
 }
 @keyframes coachNudge {
   0%, 100% { transform: scale(1); }
-  35% { transform: scale(1.08); }
+  35% { transform: scale(1.07); }
   70% { transform: scale(0.98); }
 }
 .coach-fab.is-nudge {
@@ -6324,43 +6349,92 @@ button, input, textarea, select { font: inherit; }
 }
 
 .coach-bubble {
-  max-width: 245px;
+  position: relative;
+  max-width: 255px;
   padding: 9px 14px;
-  border-radius: 14px 14px 4px 14px;
-  border: 1px solid #c5daf6;
+  border-radius: 16px;
+  border: 1.5px solid #bdd6f5;
   background: #ffffff;
   color: #142b50;
   font-size: 13px;
-  font-weight: 700;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 8px 22px rgba(20, 43, 80, 0.16);
+  box-shadow: 0 10px 26px rgba(14, 33, 66, 0.18);
   display: flex;
   flex-direction: column;
   gap: 2px;
   transition: transform 0.16s ease, border-color 0.16s ease;
 }
+.coach-bubble::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-right: 1.5px solid #bdd6f5;
+  border-top: 1.5px solid #bdd6f5;
+  transform: translateY(-50%) rotate(45deg);
+}
 .coach-bubble:hover {
-  border-color: #3b6dbb;
+  border-color: #294e91;
   transform: translateY(-1px);
 }
+.coach-bubble-name {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #3b6dbb;
+}
+.coach-bubble-txt { font-weight: 700; color: #142b50; }
 .coach-bubble small {
   font-size: 11.5px;
   font-weight: 500;
   color: #526b91;
 }
 
+/* Chat Popover (Desktop default for Plan / Tip) */
 .coach-panel {
-  width: min(390px, calc(100vw - 28px));
-  max-height: min(74dvh, 560px);
+  position: fixed;
+  right: 20px;
+  bottom: 88px;
+  z-index: 87;
+  width: min(400px, calc(100vw - 28px));
+  max-height: min(76dvh, 580px);
   display: flex;
   flex-direction: column;
-  border-radius: 18px;
+  border-radius: 20px;
   background: #ffffff;
-  border: 1px solid #c8dcf6;
-  box-shadow: 0 18px 46px rgba(14, 33, 66, 0.24);
+  border: 1px solid #c5daf5;
+  box-shadow: 0 24px 60px rgba(14, 33, 66, 0.30);
   overflow: hidden;
+  pointer-events: auto;
+  animation: coachPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* Centered Welcome Modal for First-Visit Onboarding */
+.coach-panel.is-welcome-modal {
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 28px));
+  max-height: 88dvh;
+  animation: coachModalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes coachPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes coachModalIn {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.coach-sheet-handle { display: none; }
+
 .coach-head {
   display: flex;
   align-items: center;
@@ -6373,23 +6447,91 @@ button, input, textarea, select { font: inherit; }
 .coach-head-id {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
 }
 .coach-head-ico {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  overflow: hidden;
   flex: none;
+  background: #dcebff;
 }
-.coach-head-ico svg { width: 22px; height: 22px; }
 .coach-head-id strong { display: block; font-size: 14px; line-height: 1.2; }
-.coach-head-id small { display: block; font-size: 12px; opacity: 0.88; }
+.coach-head-id small { display: block; font-size: 12px; opacity: 0.9; }
 .coach-head-acts { display: flex; align-items: center; gap: 6px; flex: none; }
+
+/* Onboarding centered hero */
+.coach-ob-wrap { padding: 4px 2px; }
+.coach-ob-hero {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.coach-ob-av {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+  border: 3px solid #dcebff;
+  box-shadow: 0 8px 20px rgba(23, 58, 120, 0.18);
+}
+.coach-ob-hero h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: #142b50;
+}
+.coach-ob-hero p {
+  margin: 0 auto;
+  max-width: 38ch;
+  font-size: 13.5px;
+  color: #415b85;
+}
+.coach-steps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.coach-step-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: #dce8f9;
+}
+.coach-step-dot.is-on { background: #294e91; }
+.coach-chips.is-center { justify-content: center; }
+
+/* Conversational speech bubble inside Plan / Tip */
+.coach-speech-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.coach-speech-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d4e3f7;
+  flex: none;
+  margin-top: 2px;
+}
+.coach-speech-box {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 4px 14px 14px 14px;
+  background: #edf4ff;
+  border: 1px solid #cfe0f6;
+  color: #142b50;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
 
 .coach-vn-btn {
   padding: 5px 9px;
@@ -6602,14 +6744,35 @@ button, input, textarea, select { font: inherit; }
 }
 
 @media (max-width: 900px) {
-  .coach-root {
+  .coach-dock {
     right: 14px;
     bottom: 82px;
+  }
+  .coach-panel:not(.is-welcome-modal) {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 82dvh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+  }
+  .coach-panel:not(.is-welcome-modal) .coach-sheet-handle {
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
   }
   .saved-row {
     flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .coach-fab.is-nudge { animation: none; }
+  .coach-fab.is-nudge,
+  .coach-panel { animation: none; }
 }

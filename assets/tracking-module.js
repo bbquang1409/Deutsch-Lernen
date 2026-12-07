@@ -739,7 +739,16 @@ window.DLTracking = (function () {
         return metaProf;
       }
       const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
-      return (raw && typeof raw === 'object') ? raw : null;
+      if (raw && typeof raw === 'object' && raw.level) {
+        // Guest filled profile earlier and later signed in with Google -> sync up once
+        if (sb && currentUser && !metaProf) {
+          sb.auth.updateUser({ data: { dl_profile: raw } }).then(res => {
+            if (res && res.data && res.data.user) currentUser = res.data.user;
+          }).catch(() => {});
+        }
+        return raw;
+      }
+      return null;
     } catch (e) {
       return null;
     }
