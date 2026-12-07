@@ -529,7 +529,7 @@ window.DLAssistant = (function () {
       return (
         '<div class="coach-ob-wrap">' +
           '<div class="coach-ob-banner">' +
-            '<span class="coach-ob-rect">' + renderAvatar('thinking') + '</span>' +
+            '<span class="coach-ob-rect">' + renderAvatar('neutral') + '</span>' +
             '<div class="coach-ob-banner-txt">' +
               '<h2>Was ist dein Hauptziel' + nm + '?</h2>' +
               viLine('Mục tiêu chính khi học tiếng Đức của bạn là gì?') +
@@ -555,7 +555,7 @@ window.DLAssistant = (function () {
       return (
         '<div class="coach-ob-wrap">' +
           '<div class="coach-ob-banner">' +
-            '<span class="coach-ob-rect">' + renderAvatar('thinking') + '</span>' +
+            '<span class="coach-ob-rect">' + renderAvatar('neutral') + '</span>' +
             '<div class="coach-ob-banner-txt">' +
               '<h2>Womit möchtest du starten?</h2>' +
               viLine('Bạn muốn cải thiện kỹ năng nào trước tiên?') +
@@ -583,7 +583,7 @@ window.DLAssistant = (function () {
     return (
       '<div class="coach-ob-wrap">' +
         '<div class="coach-ob-banner">' +
-          '<span class="coach-ob-rect">' + renderAvatar('thumbsup') + '</span>' +
+          '<span class="coach-ob-rect">' + renderAvatar('neutral') + '</span>' +
           '<div class="coach-ob-banner-txt">' +
             '<h2>Dein Startplan steht' + nm + '!</h2>' +
             '<p style="margin:3px 0 0;font-size:12.5px">Niveau <strong>' + esc(lvShow) + '</strong> · Fokus <strong>' + esc(skObj.de) + '</strong></p>' +
@@ -742,31 +742,19 @@ window.DLAssistant = (function () {
     panel.classList.toggle('is-welcome-modal', isOb);
     if (backdrop) backdrop.classList.toggle('is-strong', isOb);
 
-    const stat = analyzeProgress();
-    const planMood = stat.savedCnt >= 10
-      ? 'surprised'
-      : (stat.weakest && stat.weakest.avg < 60)
-        ? 'sad'
-        : (stat.avgAll !== null && stat.avgAll >= 80)
-          ? 'happy'
-          : (stat.avgAll !== null && stat.avgAll >= 60)
-            ? 'thumbsup'
-            : 'neutral';
-    const headMood = activeTab === 'tip' ? 'thinking' : (activeTab === 'plan' ? planMood : fabMood);
-
     panel.innerHTML =
       '<div class="coach-sheet-handle" aria-hidden="true"></div>' +
       '<div class="coach-head' + (isOb ? ' is-ob-head' : '') + '">' +
         (!isOb
           ? '<div class="coach-head-id">' +
-              '<span class="coach-head-ico">' + renderAvatar(headMood) + '</span>' +
+              '<span class="coach-head-ico">' + renderAvatar('neutral') + '</span>' +
               '<div><strong>An · Assistentin</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
             '</div>'
           : '<div></div>') +
         '<div class="coach-head-acts">' +
-          '<button type="button" class="coach-vn-pill' + (showVi ? ' is-on' : '') + '" id="btnCoachVn" aria-pressed="' + showVi + '" title="' + (showVi ? 'Vietnamesisch ist an – klicken zum Ausblenden' : 'Vietnamesisch ist aus – klicken zum Einblenden') + '">' +
-            '<span class="coach-vn-dot" aria-hidden="true"></span>' +
+          '<button type="button" class="coach-vn-pill' + (showVi ? ' is-on' : '') + '" id="btnCoachVn" role="switch" aria-checked="' + showVi + '" title="' + (showVi ? 'Vietnamesisch ausblenden' : 'Vietnamesisch einblenden') + '">' +
             '<span>Vietnamesisch</span>' +
+            '<span class="coach-vn-switch" aria-hidden="true"><i class="coach-vn-knob"></i></span>' +
           '</button>' +
           '<button type="button" class="coach-x-btn" id="btnCoachClose" aria-label="Schließen">✕</button>' +
         '</div>' +
