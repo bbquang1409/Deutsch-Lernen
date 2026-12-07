@@ -489,20 +489,30 @@ window.DLAssistant = (function () {
           '<div class="coach-ob-hero">' +
             '<span class="coach-ob-av">' + renderAvatar('neutral') + '</span>' +
             '<h2>Hallo, ich bin An!</h2>' +
-            '<p>Wie darf ich dich nennen, und welches Niveau hast du aktuell?' +
-              viLine('Mình có thể gọi bạn là gì và trình độ hiện tại của bạn ở mức nào?') +
+            '<p class="coach-ob-role">Deine Assistentin bei Deutsch-Lernen' +
+              viLine('Mình là An – trợ lý học tiếng Đức của bạn') +
             '</p>' +
             stepDots +
           '</div>' +
-          '<div class="coach-name-field">' +
-            '<input type="text" class="coach-name-inp" id="coachNameInp" maxlength="32" value="' + esc(draftProfile.name || '') + '" placeholder="Wie darf ich dich nennen? (optional)">' +
+          '<div class="coach-ob-qblock">' +
+            '<label class="coach-ob-label" for="coachNameInp">Wie darf ich dich nennen?' +
+              viLine('Mình có thể gọi bạn là gì?') +
+            '</label>' +
+            '<div class="coach-name-field">' +
+              '<input type="text" class="coach-name-inp" id="coachNameInp" maxlength="32" value="' + esc(draftProfile.name || '') + '" placeholder="Dein Vorname (optional)">' +
+            '</div>' +
           '</div>' +
-          '<div class="coach-chips is-center">' +
-            ['A1', 'A2', 'B1', 'B2', 'Unsicher'].map(lv =>
-              '<button type="button" class="coach-chip' + (draftProfile.level === lv ? ' is-active' : '') + '" data-ob-lv="' + lv + '">' +
-                (lv === 'Unsicher' ? 'Noch unsicher' : lv) +
-              '</button>'
-            ).join('') +
+          '<div class="coach-ob-qblock">' +
+            '<div class="coach-ob-label">Welches Niveau hast du aktuell?' +
+              viLine('Trình độ tiếng Đức hiện tại của bạn ở mức nào?') +
+            '</div>' +
+            '<div class="coach-chips is-center">' +
+              ['A1', 'A2', 'B1', 'B2', 'Unsicher'].map(lv =>
+                '<button type="button" class="coach-chip' + (draftProfile.level === lv ? ' is-active' : '') + '" data-ob-lv="' + lv + '">' +
+                  (lv === 'Unsicher' ? 'Noch unsicher' : lv) +
+                '</button>'
+              ).join('') +
+            '</div>' +
           '</div>' +
           '<div class="coach-ob-foot">' +
             '<button type="button" class="coach-btn-ghost" id="btnCoachSkip">Später</button>' +
@@ -724,12 +734,19 @@ window.DLAssistant = (function () {
 
     panel.innerHTML =
       '<div class="coach-sheet-handle" aria-hidden="true"></div>' +
-      '<div class="coach-head">' +
-        '<div class="coach-head-id">' +
-          (!isOb ? '<span class="coach-head-ico">' + renderAvatar(headMood) + '</span>' : '') +
-          '<div><strong>An · Deine Lernassistentin</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
+      '<div class="coach-head' + (isOb ? ' is-ob-head' : '') + '">' +
+        (!isOb
+          ? '<div class="coach-head-id">' +
+              '<span class="coach-head-ico">' + renderAvatar(headMood) + '</span>' +
+              '<div><strong>An · Deine Assistentin</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
+            '</div>'
+          : '<div></div>') +
+        '<div class="coach-head-acts">' +
+          '<button type="button" class="coach-vn-pill' + (showVi ? ' is-on' : '') + '" id="btnCoachVn">' +
+            (showVi ? 'Vietnamesisch ausblenden' : 'Vietnamesisch einblenden') +
+          '</button>' +
+          '<button type="button" class="coach-x-btn" id="btnCoachClose" aria-label="Schließen">✕</button>' +
         '</div>' +
-        '<button type="button" class="coach-x-btn" id="btnCoachClose" aria-label="Schließen">✕</button>' +
       '</div>' +
       (!isOb
         ? '<div class="coach-tabs" role="tablist">' +
@@ -741,13 +758,12 @@ window.DLAssistant = (function () {
       '<div class="coach-body">' +
         (isOb ? renderOnboardingBody() : (searchQuery.trim() ? '' : (activeTab === 'tip' ? renderTipBody() : renderPlanBody()))) +
       '</div>' +
-      '<div class="coach-foot-bar">' +
-        '<button type="button" class="coach-foot-link' + (showVi ? ' is-on' : '') + '" id="btnCoachVn">' +
-          (showVi ? 'Vietnamesisch ausblenden' : 'Vietnamesisch einblenden') +
-        '</button>' +
-        (!isOb ? '<button type="button" class="coach-foot-link" id="btnCoachEditProf">Profil</button>' : '') +
-        (!isOb && !isStandalonePwa() ? '<button type="button" class="coach-foot-link" id="btnCoachInstall">Startbildschirm</button>' : '') +
-      '</div>';
+      (!isOb
+        ? '<div class="coach-foot-bar">' +
+            '<button type="button" class="coach-foot-link" id="btnCoachEditProf">Profil ändern</button>' +
+            (!isStandalonePwa() ? '<button type="button" class="coach-foot-link" id="btnCoachInstall">Auf Startbildschirm speichern</button>' : '') +
+          '</div>'
+        : '');
 
     // Wire common buttons
     const bClose = document.getElementById('btnCoachClose');
