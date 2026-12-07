@@ -46,87 +46,6 @@ window.DLAssistant = (function () {
     merkbox: { de: 'Meine Ergebnisse · Gespeichert', vi: 'Kết quả · Đã lưu để xem lại', viTip: 'Mọi từ đánh dấu ☆ và câu làm sai đều ở đây; chuyển sang „Lernkarten“ để tự kiểm tra.' }
   };
 
-  const SUB_GUIDES = {
-    'gram-interaktiv': {
-      badge: 'Grammatik · Interaktiv',
-      title: 'Interaktive Grammatik-Labore',
-      goal: 'Erlebe schwierige Grammatik visuell statt trocken auswendig zu lernen — mit Bildern, ICE-Zug, Uhr und echten Sprechern.',
-      dos: [
-        'Probiere alle interaktiven Schalter und hör dir die Beispielsätze laut an.',
-        'Löse am Ende jedes Labors die eingebauten Übungen, um die Regel aktiv zu testen.'
-      ],
-      donts: [
-        'Klicke nicht nur durch die Animationen, ohne die kurzen Aufgaben mitzumachen.'
-      ],
-      tip: 'Ideal für schwierige Stolpersteine wie trennbare Präfixe, Adjektivendungen und Uhrzeiten.'
-    },
-    'hoeren-pruefung': {
-      badge: 'Hören · Prüfungssimulator',
-      title: 'Realistische Hörprüfung (Goethe / telc / ÖSD)',
-      goal: 'Simuliere echte Prüfungsbedingungen mit originaler Abspielanzahl (1× oder 2× hören) und vollständigen Modelltests.',
-      dos: [
-        'Lies zuerst alle Aufgaben eines Teils in Ruhe durch, bevor du auf Play drückst.',
-        'Nutze das Transkript erst nach der Auswertung, um verpasste Stellen nachzuhören.'
-      ],
-      donts: [
-        'Brich nicht nach einem verpassten Detail ab — bleib im Fluss der Aufnahme.'
-      ],
-      tip: 'Alle falschen Prüfungsfragen landen automatisch in „Gespeichert“ zum Wiederholen.'
-    },
-    'lesen-pruefung': {
-      badge: 'Lesen · Prüfungssimulator',
-      title: 'Prüfungstraining Lesen mit Timer',
-      goal: 'Trainiere genaues Lesen unter realistischem Zeitdruck für A2, B1 und B2.',
-      dos: [
-        'Markiere beim Lesen Schlüsselwörter und prüfe Aussagen streng am Text.',
-        'Achte auf Signalwörter wie „immer“, „nur“, „kaum“ oder „nicht mehr“.'
-      ],
-      donts: [
-        'Rate nicht nach allgemeinem Weltwissen — nur der Text zählt.'
-      ],
-      tip: 'Nach dem Abgeben kannst du jede Antwort direkt mit der Textstelle vergleichen.'
-    },
-    'schreiben-werkstatt': {
-      badge: 'Schreiben · Schreibwerkstatt',
-      title: 'Satzbau & Übersetzen (VN → DE)',
-      goal: 'Übe gezielt deutsche Satzstellung (Verb auf Position 2, Nebensatz, Te·Mo·Lo) anhand von 200 Alltagssätzen.',
-      dos: [
-        'Schreibe zuerst deinen eigenen Satz und prüfe sofort Wort für Wort.',
-        'Achte besonders auf Umlaute (ä/ö/ü), da z. B. „möchte“ und „mochte“ unterschiedliche Bedeutungen haben.'
-      ],
-      donts: [
-        'Klicke nicht sofort auf „Musterlösung“, sondern probiere erst selbst.'
-      ],
-      tip: 'Wenn deine Variante grammatisch korrekt ist, kannst du sie mit „Meine Variante ist richtig“ werten.'
-    },
-    'sprechen-aufnehmen': {
-      badge: 'Sprechen · Meine Stimme',
-      title: 'Freies Sprechen aufnehmen & prüfen',
-      goal: 'Sprich zu typischen Prüfungs- und Alltagsthemen und höre deine eigene Aufnahme kritisch an.',
-      dos: [
-        'Sprich in ganzen Sätzen und nutze Redemittel zum Strukturieren (zuerst, außerdem, meiner Meinung nach).',
-        'Höre dir deine Aufnahme einmal an und achte auf Aussprache, Pausen und Verbposition.'
-      ],
-      donts: [
-        'Lies nicht nur stumm mit — echtes Lautsprechen baut Sprechsicherheit auf.'
-      ],
-      tip: 'Wiederhole dieselbe Antwort ein zweites Mal flüssiger — der Fortschritt ist sofort hörbar.'
-    },
-    sonstiges: {
-      badge: 'Sonstiges · Extras',
-      title: 'Ausdruck, Redewendungen & Redemittel',
-      goal: 'Verfeinere dein Deutsch auf B1–B2 mit authentischen Idiomen, Synonym-Leitern und Diskussions-Redemitteln.',
-      dos: [
-        'Wähle pro Sitzung 3–5 Ausdrücke aus und baue damit eigene Beispielsätze.',
-        'Vergleiche Umgangssprache und gehobene Sprache für Beruf und Prüfung.'
-      ],
-      donts: [
-        'Versuche nicht, alle 50 Redewendungen an einem Tag auswendig zu lernen.'
-      ],
-      tip: 'Besonders hilfreich vor mündlichen B2-Prüfungen und Diskussionen.'
-    }
-  };
-
   const GOAL_LABELS = {
     exam: { de: 'Prüfung (Goethe / telc / ÖSD)', vi: 'Luyện thi chứng chỉ' },
     work: { de: 'Alltag & Beruf', vi: 'Giao tiếp & Công việc' },
@@ -415,8 +334,18 @@ window.DLAssistant = (function () {
     const bubble = document.getElementById('coachBubble');
     const backdrop = document.getElementById('coachBackdrop');
     fab.onclick = () => {
-      if (panelOpen) closePanel();
-      else openPanel(getProfile() ? activeTab : 'onboard');
+      if (panelOpen) {
+        closePanel();
+        return;
+      }
+      const curKey = resolveAreaKey(currentView);
+      if (curKey !== 'hub') {
+        openPanel('tip');
+      } else {
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem(DISMISS_ONBOARD_KEY) === '1'; } catch (e) {}
+        openPanel((getProfile() || dismissed) ? 'plan' : 'onboard');
+      }
     };
     bubble.onclick = () => {
       hideBubble();
@@ -786,28 +715,35 @@ window.DLAssistant = (function () {
 
   function renderTipBody() {
     const key = resolveAreaKey(currentView);
-    const g = SUB_GUIDES[key] || ((window.DLTutorial && window.DLTutorial.getGuide) ? window.DLTutorial.getGuide(currentView) : null);
-    const meta = AREA_META[key] || AREA_META.hub;
+    const g = (window.DLTutorial && window.DLTutorial.getGuideByKey)
+      ? window.DLTutorial.getGuideByKey(key)
+      : ((window.DLTutorial && window.DLTutorial.getGuide) ? window.DLTutorial.getGuide(currentView) : null);
 
     if (!g) {
-      return '<div class="coach-msg">' + speechRow('<strong>Wähle einen Lernbereich</strong><div class="coach-sub-stat">Dann gebe ich dir den passenden Tipp!</div>', 'thinking') + '</div>';
+      return '<div class="coach-msg">' + speechRow('<strong>Wähle einen Lernbereich</strong><div class="coach-sub-stat">Dann gebe ich dir die passende Anleitung!</div>') + '</div>';
     }
 
-    const dos = (g.dos || []).slice(0, 3);
-    const donts = (g.donts || []).slice(0, 2);
+    const renderItem = (item, prefix, cls) => {
+      const deTxt = typeof item === 'string' ? item : item.de;
+      const viTxt = typeof item === 'string' ? '' : item.vi;
+      return '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + prefix + esc(deTxt) + viLine(viTxt) + '</li>';
+    };
+
+    const dos = g.dos || [];
+    const donts = g.donts || [];
     return (
       '<div class="coach-msg">' +
         speechRow(
           '<strong>' + esc(g.title) + '</strong>' +
+          (showVi && g.titleVi ? '<span class="coach-vi" style="font-weight:700;margin-top:2px">' + esc(g.titleVi) + '</span>' : '') +
           '<div class="coach-sub-stat">' + esc(g.goal) + '</div>' +
-          viLine(meta.viTip),
-          'thinking'
+          viLine(g.goalVi)
         ) +
         '<div class="coach-glass-card">' +
           '<ul class="coach-compact-list">' +
-            dos.map(d => '<li>✓ ' + esc(d) + '</li>').join('') +
-            donts.map(d => '<li class="is-avoid">✕ ' + esc(d) + '</li>').join('') +
-            (g.tip ? '<li><strong>Tipp:</strong> ' + esc(g.tip) + '</li>' : '') +
+            dos.map(d => renderItem(d, '✓ ', '')).join('') +
+            donts.map(d => renderItem(d, '✕ ', 'is-avoid')).join('') +
+            (g.tip ? '<li class="is-tip"><strong>Tipp:</strong> ' + esc(g.tip) + viLine(g.tipVi) + '</li>' : '') +
           '</ul>' +
         '</div>' +
       '</div>'
