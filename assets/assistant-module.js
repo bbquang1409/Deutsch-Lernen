@@ -23,19 +23,108 @@ window.DLAssistant = (function () {
 
   const AREA_META = {
     hub: { de: 'Startseite', vi: 'Trang chủ', viTip: 'Chọn 1–2 kỹ năng để luyện 15–20 phút mỗi ngày thay vì làm dàn trải.' },
-    grammatik: { de: 'Grammatik', vi: 'Ngữ pháp', viTip: 'Đi đúng 4 bước: Xem minh họa (Verstehen) → Bài tập ngắn → Thực hành → Schnelltest.' },
-    wortschatz: { de: 'Wortschatz', vi: 'Từ vựng', viTip: 'Học danh từ kèm mạo từ (der/die/das), đoán nghĩa trước khi hiện tiếng Việt, đánh dấu ☆ từ khó.' },
-    lesen: { de: 'Lesen', vi: 'Đọc hiểu', viTip: 'Đọc lướt nắm ý chính trước, sau đó đọc câu hỏi rồi tìm đúng đoạn chứa thông tin.' },
-    hoeren: { de: 'Hören', vi: 'Nghe hiểu', viTip: 'Đọc trước câu hỏi rồi mới bấm nghe; chỉ mở lời thoại ở bước cuối cùng.' },
-    diktat: { de: 'Diktat', vi: 'Chính tả', viTip: 'Nghe trọn đoạn trước, rồi nghe từng câu; chú ý chữ hoa danh từ, umlaut (ä/ö/ü) và ß.' },
-    schreiben: { de: 'Schreiben', vi: 'Luyện viết', viTip: 'Bám sát mọi Leitpunkte của đề, giữ đúng ngôi xưng hô (du / Sie) trước khi xem bài mẫu.' },
-    sprechen: { de: 'Sprechen', vi: 'Luyện nói', viTip: 'Đọc to theo giọng mẫu ngay lập tức (Shadowing) để rèn nhịp điệu và trọng âm câu.' },
-    phonetik: { de: 'Phonetik', vi: 'Phát âm', viTip: 'Luyện từng cặp âm dễ nhầm (ch/sch, ü/u, ö/o), nghe mẫu và tự ghi âm so sánh.' },
-    shadowing: { de: 'Shadowing', vi: 'Nói đuổi', viTip: 'Bật 0,85× nếu câu dài, nói đuổi theo từng cụm từ để cải thiện ngữ điệu tự nhiên.' },
-    spiele: { de: 'Spiele', vi: 'Trò chơi', viTip: 'Chơi sau khi học bài chính để luyện phản xạ nhanh từ vựng.' },
-    raetsel: { de: 'Rätsel', vi: 'Đố vui', viTip: 'Đoán từ dựa trên gợi ý tiếng Đức trước khi mở đáp án.' },
-    results: { de: 'Meine Ergebnisse', vi: 'Kết quả', viTip: 'Xem tiến độ theo kỹ năng và chuyển sang tab „Gespeichert“ để ôn câu làm sai.' },
-    merkbox: { de: 'Gespeichert', vi: 'Đã lưu', viTip: 'Mọi từ đánh dấu ☆ và câu làm sai đều ở đây; chuyển sang „Lernkarten“ để tự kiểm tra.' }
+    grammatik: { de: 'Grammatik · Regeln & Übungen', vi: 'Ngữ pháp · Quy tắc & Bài tập', viTip: 'Chọn trình độ A1–B2 rồi đi đúng 4 bước: Verstehen → Übungen → Praxis → Schnelltest.' },
+    'gram-topic': { de: 'Grammatik · Übung', vi: 'Ngữ pháp · Luyện tập', viTip: 'Xem minh họa màu sắc trước, làm từng khối bài tập rồi chốt bằng Schnelltest không gợi ý.' },
+    'gram-interaktiv': { de: 'Grammatik · Interaktiv', vi: 'Ngữ pháp · Tương tác trực quan', viTip: 'Khám phá 4 phòng thí nghiệm trực quan (tiền tố tách, đuôi tính từ ICE, đồng hồ, đại từ) — bấm tương tác và nghe giọng đọc Đức.' },
+    wortschatz: { de: 'Wortschatz · Themen & Übungen', vi: 'Từ vựng · Chủ đề & Bài tập', viTip: 'Học danh từ kèm mạo từ (der/die/das), đoán nghĩa trước khi hiện tiếng Việt, đánh dấu ☆ từ khó.' },
+    'wort-topic': { de: 'Wortschatz · Übung', vi: 'Từ vựng · Luyện tập', viTip: 'Đi từ thẻ từ → điền khuyết → nối cặp → ô chữ để nhớ sâu từ vựng trong ngữ cảnh.' },
+    lesen: { de: 'Lesen · Texte', vi: 'Đọc hiểu · Bài đọc', viTip: 'Đọc lướt nắm ý chính trước, sau đó đọc câu hỏi bên phải rồi tìm đúng đoạn chứa thông tin bên trái.' },
+    'lesen-pruefung': { de: 'Lesen · Prüfungssimulator', vi: 'Đọc hiểu · Thi thử', viTip: 'Làm trọn đề theo đồng hồ đếm ngược, chỉ kiểm tra lời giải sau khi nộp bài.' },
+    hoeren: { de: 'Hören · Training', vi: 'Nghe hiểu · Luyện nghe', viTip: 'Đọc trước câu hỏi rồi mới bấm nghe; bước 1 nghe ý chính, bước 2 nghe chi tiết, bước 3 mới mở lời thoại.' },
+    diktat: { de: 'Hören · Diktat', vi: 'Nghe hiểu · Chính tả', viTip: 'Nghe trọn đoạn trước, rồi nghe từng câu; chú ý chữ hoa danh từ, umlaut (ä/ö/ü) và ß.' },
+    'hoeren-pruefung': { de: 'Hören · Prüfungssimulator', vi: 'Nghe hiểu · Thi thử', viTip: 'Chú ý số lần nghe (1× hoặc 2×) đúng chuẩn Goethe / telc / ÖSD, đọc câu hỏi trước khi bấm phát.' },
+    schreiben: { de: 'Schreiben · Prüfung & Ideen', vi: 'Luyện viết · Đề thi & Ý tưởng', viTip: 'Bám sát đủ mọi Leitpunkte của đề, giữ đúng ngôi xưng hô (du / Sie) trước khi xem bài mẫu.' },
+    'schreiben-werkstatt': { de: 'Schreiben · Schreibwerkstatt', vi: 'Luyện viết · Dịch Việt → Đức', viTip: 'Dịch từng câu bám theo quy tắc ngữ pháp & trật tự từ Te·Mo·Lo; chú ý viết đúng umlaut (ä/ö/ü).' },
+    sprechen: { de: 'Sprechen · Phonetik', vi: 'Luyện nói · Phát âm', viTip: 'Luyện từng cặp âm dễ nhầm (ch/sch, ü/u, ö/o), nghe kỹ âm mẫu và đọc to theo.' },
+    phonetik: { de: 'Sprechen · Phonetik', vi: 'Luyện nói · Phát âm', viTip: 'Luyện từng cặp âm dễ nhầm (ch/sch, ü/u, ö/o), nghe mẫu và tự ghi âm so sánh.' },
+    shadowing: { de: 'Sprechen · Shadowing', vi: 'Luyện nói · Shadowing', viTip: 'Bật 0,85× nếu câu dài, nói đuổi ngay theo giọng mẫu để cải thiện nhịp điệu và ngữ điệu.' },
+    'sprechen-aufnehmen': { de: 'Sprechen · Meine Stimme', vi: 'Luyện nói · Ghi âm', viTip: 'Tự ghi âm giọng nói của bạn theo chủ đề rồi nghe lại để phát hiện lỗi phát âm và ngữ điệu.' },
+    spiele: { de: 'Spiele · Lernspiele', vi: 'Trò chơi từ vựng', viTip: 'Chơi sau khi học bài chính để luyện phản xạ nhanh từ vựng (có thể đấu online ở Wort-Paar).' },
+    raetsel: { de: 'Wortschatz · Rätsel', vi: 'Từ vựng · Đố vui & Ô chữ', viTip: 'Đoán từ dựa trên gợi ý tiếng Đức trước khi mở đáp án để rèn tư duy bằng tiếng Đức.' },
+    sonstiges: { de: 'Sonstiges · Extras', vi: 'Mục mở rộng · Thành ngữ & Biểu đạt', viTip: 'Kho thành ngữ (Redewendungen), thang từ đồng nghĩa và mẫu câu thảo luận B2.' },
+    results: { de: 'Meine Ergebnisse · Verlauf', vi: 'Kết quả · Lịch sử học', viTip: 'Theo dõi tỷ lệ đúng theo từng kỹ năng để biết mảng nào cần ưu tiên ôn lại.' },
+    merkbox: { de: 'Meine Ergebnisse · Gespeichert', vi: 'Kết quả · Đã lưu để xem lại', viTip: 'Mọi từ đánh dấu ☆ và câu làm sai đều ở đây; chuyển sang „Lernkarten“ để tự kiểm tra.' }
+  };
+
+  const SUB_GUIDES = {
+    'gram-interaktiv': {
+      badge: 'Grammatik · Interaktiv',
+      title: 'Interaktive Grammatik-Labore',
+      goal: 'Erlebe schwierige Grammatik visuell statt trocken auswendig zu lernen — mit Bildern, ICE-Zug, Uhr und echten Sprechern.',
+      dos: [
+        'Probiere alle interaktiven Schalter und hör dir die Beispielsätze laut an.',
+        'Löse am Ende jedes Labors die eingebauten Übungen, um die Regel aktiv zu testen.'
+      ],
+      donts: [
+        'Klicke nicht nur durch die Animationen, ohne die kurzen Aufgaben mitzumachen.'
+      ],
+      tip: 'Ideal für schwierige Stolpersteine wie trennbare Präfixe, Adjektivendungen und Uhrzeiten.'
+    },
+    'hoeren-pruefung': {
+      badge: 'Hören · Prüfungssimulator',
+      title: 'Realistische Hörprüfung (Goethe / telc / ÖSD)',
+      goal: 'Simuliere echte Prüfungsbedingungen mit originaler Abspielanzahl (1× oder 2× hören) und vollständigen Modelltests.',
+      dos: [
+        'Lies zuerst alle Aufgaben eines Teils in Ruhe durch, bevor du auf Play drückst.',
+        'Nutze das Transkript erst nach der Auswertung, um verpasste Stellen nachzuhören.'
+      ],
+      donts: [
+        'Brich nicht nach einem verpassten Detail ab — bleib im Fluss der Aufnahme.'
+      ],
+      tip: 'Alle falschen Prüfungsfragen landen automatisch in „Gespeichert“ zum Wiederholen.'
+    },
+    'lesen-pruefung': {
+      badge: 'Lesen · Prüfungssimulator',
+      title: 'Prüfungstraining Lesen mit Timer',
+      goal: 'Trainiere genaues Lesen unter realistischem Zeitdruck für A2, B1 und B2.',
+      dos: [
+        'Markiere beim Lesen Schlüsselwörter und prüfe Aussagen streng am Text.',
+        'Achte auf Signalwörter wie „immer“, „nur“, „kaum“ oder „nicht mehr“.'
+      ],
+      donts: [
+        'Rate nicht nach allgemeinem Weltwissen — nur der Text zählt.'
+      ],
+      tip: 'Nach dem Abgeben kannst du jede Antwort direkt mit der Textstelle vergleichen.'
+    },
+    'schreiben-werkstatt': {
+      badge: 'Schreiben · Schreibwerkstatt',
+      title: 'Satzbau & Übersetzen (VN → DE)',
+      goal: 'Übe gezielt deutsche Satzstellung (Verb auf Position 2, Nebensatz, Te·Mo·Lo) anhand von 200 Alltagssätzen.',
+      dos: [
+        'Schreibe zuerst deinen eigenen Satz und prüfe sofort Wort für Wort.',
+        'Achte besonders auf Umlaute (ä/ö/ü), da z. B. „möchte“ und „mochte“ unterschiedliche Bedeutungen haben.'
+      ],
+      donts: [
+        'Klicke nicht sofort auf „Musterlösung“, sondern probiere erst selbst.'
+      ],
+      tip: 'Wenn deine Variante grammatisch korrekt ist, kannst du sie mit „Meine Variante ist richtig“ werten.'
+    },
+    'sprechen-aufnehmen': {
+      badge: 'Sprechen · Meine Stimme',
+      title: 'Freies Sprechen aufnehmen & prüfen',
+      goal: 'Sprich zu typischen Prüfungs- und Alltagsthemen und höre deine eigene Aufnahme kritisch an.',
+      dos: [
+        'Sprich in ganzen Sätzen und nutze Redemittel zum Strukturieren (zuerst, außerdem, meiner Meinung nach).',
+        'Höre dir deine Aufnahme einmal an und achte auf Aussprache, Pausen und Verbposition.'
+      ],
+      donts: [
+        'Lies nicht nur stumm mit — echtes Lautsprechen baut Sprechsicherheit auf.'
+      ],
+      tip: 'Wiederhole dieselbe Antwort ein zweites Mal flüssiger — der Fortschritt ist sofort hörbar.'
+    },
+    sonstiges: {
+      badge: 'Sonstiges · Extras',
+      title: 'Ausdruck, Redewendungen & Redemittel',
+      goal: 'Verfeinere dein Deutsch auf B1–B2 mit authentischen Idiomen, Synonym-Leitern und Diskussions-Redemitteln.',
+      dos: [
+        'Wähle pro Sitzung 3–5 Ausdrücke aus und baue damit eigene Beispielsätze.',
+        'Vergleiche Umgangssprache und gehobene Sprache für Beruf und Prüfung.'
+      ],
+      donts: [
+        'Versuche nicht, alle 50 Redewendungen an einem Tag auswendig zu lernen.'
+      ],
+      tip: 'Besonders hilfreich vor mündlichen B2-Prüfungen und Diskussionen.'
+    }
   };
 
   const GOAL_LABELS = {
@@ -156,16 +245,37 @@ window.DLAssistant = (function () {
   }
 
   function resolveAreaKey(view) {
-    if (window.DLTutorial && window.DLTutorial.resolveGuideKey) {
-      return window.DLTutorial.resolveGuideKey(view);
-    }
     const v = String(view || 'hub');
-    if (v.startsWith('gram')) return 'grammatik';
+    const st = apiRef && apiRef.st ? apiRef.st : {};
+    if (v === 'gram-praefixe' || v === 'gram-lab' || (v === 'grammatik' && st.gramLevel === 'interaktiv')) return 'gram-interaktiv';
+    if (v === 'gram-topic') return 'gram-topic';
+    if (v === 'grammatik') return 'grammatik';
+    if (v === 'wort-topic') return 'wort-topic';
     if (v.startsWith('wort')) return 'wortschatz';
+    if (v === 'schreiben-werkstatt') return 'schreiben-werkstatt';
     if (v.startsWith('schr')) return 'schreiben';
+    if (v === 'hoer-exam' || v === 'hoer-exam-a2b1' || (v === 'hoeren' && st.hoerTab === 'pruefung')) return 'hoeren-pruefung';
+    if (v === 'diktat-lesson' || (v === 'hoeren' && st.hoerTab === 'diktat')) return 'diktat';
     if (v.startsWith('hoer')) return 'hoeren';
-    if (v.startsWith('les')) return 'lesen';
-    if (v.startsWith('sprech')) return 'sprechen';
+    if (v === 'lesen' || v === 'lesen-item') {
+      const prTab = document.querySelector('#app .mode-tab.is-active');
+      if (prTab && /prüfung/i.test(prTab.textContent || '')) return 'lesen-pruefung';
+      return 'lesen';
+    }
+    if (v === 'sprechen') {
+      const spTab = document.querySelector('#app .mode-tab.is-active, #app .pill-bar button.is-active');
+      const txt = spTab ? (spTab.textContent || '').toLowerCase() : '';
+      if (txt.includes('shadow')) return 'shadowing';
+      if (txt.includes('stimme') || txt.includes('aufnehm')) return 'sprechen-aufnehmen';
+      return 'phonetik';
+    }
+    if (v.startsWith('phon')) return 'phonetik';
+    if (v.startsWith('shadow')) return 'shadowing';
+    if (v.startsWith('spiele')) return 'spiele';
+    if (v.startsWith('raetsel')) return 'raetsel';
+    if (v === 'sonstiges') return 'sonstiges';
+    if (v === 'merkbox') return 'merkbox';
+    if (v === 'results') return 'results';
     return AREA_META[v] ? v : 'hub';
   }
 
@@ -678,7 +788,7 @@ window.DLAssistant = (function () {
 
   function renderTipBody() {
     const key = resolveAreaKey(currentView);
-    const g = (window.DLTutorial && window.DLTutorial.getGuide) ? window.DLTutorial.getGuide(currentView) : null;
+    const g = SUB_GUIDES[key] || ((window.DLTutorial && window.DLTutorial.getGuide) ? window.DLTutorial.getGuide(currentView) : null);
     const meta = AREA_META[key] || AREA_META.hub;
 
     if (!g) {
