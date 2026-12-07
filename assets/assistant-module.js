@@ -67,6 +67,58 @@ window.DLAssistant = (function () {
   let draftProfile = { level: 'A2', goal: 'basics', skill: 'grammatik' };
   let cachedRows = [];
   let rowsLoaded = false;
+  let isSpeaking = false;
+
+  const WAVE_SVG =
+    '<span class="coach-wave" aria-hidden="true">' +
+      '<i></i><i></i><i></i><i></i><i></i><i></i><i></i>' +
+    '</span>';
+
+  function stopSpeak() {
+    isSpeaking = false;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    const fab = document.getElementById('coachFab');
+    if (fab) fab.classList.remove('is-speaking');
+    const btn = document.getElementById('btnCoachSpeak');
+    if (btn) btn.classList.remove('is-speaking');
+  }
+
+  function speakText(text) {
+    if (!text || !window.speechSynthesis) return;
+    if (isSpeaking) { stopSpeak(); return; }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, ' ').trim());
+      u.lang = 'de-DE';
+      u.rate = 0.96;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const deVoice = voices.find(v => /de[-_]/i.test(v.lang) && /katja|anna|hedda|amala|google deutsch/i.test(v.name)) ||
+        voices.find(v => /^de/i.test(v.lang));
+      if (deVoice) u.voice = deVoice;
+      u.onstart = () => {
+        isSpeaking = true;
+        const fab = document.getElementById('coachFab');
+        if (fab) fab.classList.add('is-speaking');
+        const btn = document.getElementById('btnCoachSpeak');
+        if (btn) btn.classList.add('is-speaking');
+      };
+      u.onend = u.onerror = () => stopSpeak();
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      stopSpeak();
+    }
+  }
+
+  function voicePillHtml(speakStr, labelDe) {
+    if (!window.speechSynthesis || !speakStr) return '';
+    return (
+      '<button type="button" class="coach-voice-pill' + (isSpeaking ? ' is-speaking' : '') + '" id="btnCoachSpeak" data-speak="' + esc(speakStr) + '">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>' +
+        WAVE_SVG +
+        '<span>' + esc(labelDe || 'Vorlesen') + '</span>' +
+      '</button>'
+    );
+  }
 
   function renderAvatar(mood) {
     if (customAvatarHtml) return customAvatarHtml;
@@ -265,6 +317,7 @@ window.DLAssistant = (function () {
   }
 
   function closePanel() {
+    stopSpeak();
     panelOpen = false;
     const panel = document.getElementById('coachPanel');
     const backdrop = document.getElementById('coachBackdrop');
@@ -502,9 +555,15 @@ window.DLAssistant = (function () {
             ? 'thumbsup'
             : 'neutral';
 
+    const planSpeak = (firstName ? 'Hallo ' + firstName + '! ' : 'Hallo! ') +
+      (stat.last
+        ? 'Schön, dass du weiterlernst. Heute empfehle ich dir ' + suggestMeta.de + ' auf Niveau ' + lvShow + '.'
+        : 'Starte heute am besten mit zehn Minuten ' + skObj.de + ' auf Niveau ' + lvShow + '.');
+
     return (
       '<div class="coach-msg">' +
         speechRow(greetingHtml, planMood) +
+        voicePillHtml(planSpeak, 'An anhören') +
         statusHtml +
         '<div class="coach-actions">' +
           '<button type="button" class="btn btn-primary btn-sm" data-coach-go="' + esc(suggestArea) + '" data-coach-lv="' + esc(lvShow) + '">' +
@@ -539,6 +598,8 @@ window.DLAssistant = (function () {
       return '<div class="coach-msg">' + speechRow('<p style="margin:0">Wähle einen Lernbereich, dann gebe ich dir passende Tipps!</p>') + '</div>';
     }
 
+    const tipSpeak = g.title + '. ' + g.goal + (g.tip ? ' Tipp: ' + g.tip : '');
+
     return (
       '<div class="coach-msg">' +
         speechRow(
@@ -548,6 +609,7 @@ window.DLAssistant = (function () {
           viLine(meta.viTip),
           'thinking'
         ) +
+        voicePillHtml(tipSpeak, 'Tipp anhören') +
         '<div class="coach-tip-sec">' +
           '<h4>✓ So gehst du vor</h4>' +
           '<ol>' + (g.dos || []).map(d => '<li>' + esc(d) + '</li>').join('') + '</ol>' +
@@ -688,6 +750,8 @@ window.DLAssistant = (function () {
     if (bInstall && apiRef && apiRef.openQrAppModal) {
       bInstall.onclick = () => { closePanel(); apiRef.openQrAppModal(); };
     }
+    const bSpeak = document.getElementById('btnCoachSpeak');
+    if (bSpeak) bSpeak.onclick = () => speakText(bSpeak.dataset.speak);
     panel.querySelectorAll('[data-coach-go]').forEach(b => {
       b.onclick = () => navigateToSkill(b.dataset.coachGo, b.dataset.coachLv);
     });
@@ -768,7 +832,11 @@ window.DLAssistant = (function () {
         refreshActivity();
         const u = getUser();
         if (u) {
-          showBubble('Willkommen zurück! Lernstand ansehen →', 'Xem tiến độ & gợi ý học hôm nay');
+          const fname = u.name ? String(u.name).split(/\s+/)[0] : '';
+          showBubble(
+            fname ? 'Hallo, ' + fname + '! Weiterlernen?' : 'Willkommen zurück! Weiterlernen?',
+            'Xem tiến độ & gợi ý học hôm nay'
+          );
         }
       }
     }, 650);
