@@ -258,6 +258,9 @@ window.DLTracking = (function () {
       meta: ev.meta || {}
     };
     saveLocalLog(localRow);
+    if (window.DLAssistant && window.DLAssistant.reactToActivity) {
+      try { window.DLAssistant.reactToActivity(localRow); } catch (e) {}
+    }
     // Invalidate cached views so fresh log appears right away
     if (Array.isArray(ui.resRows)) ui.resRows = [localRow, ...ui.resRows];
 
