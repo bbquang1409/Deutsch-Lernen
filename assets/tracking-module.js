@@ -209,10 +209,12 @@ window.DLTracking = (function () {
   function getUserInfo() {
     if (!currentUser) return null;
     const meta = currentUser.user_metadata || {};
+    const fullName = String(meta.full_name || meta.name || meta.given_name || '').trim();
     return {
       id: currentUser.id,
       email: currentUser.email || '',
-      name: meta.full_name || meta.name || currentUser.email || 'Lernende/r',
+      fullName: fullName.includes('@') ? '' : fullName,
+      name: fullName || currentUser.email || 'Lernende/r',
       avatar: (typeof meta.avatar_url === 'string' && meta.avatar_url.startsWith('https://'))
         ? meta.avatar_url
         : ((typeof meta.picture === 'string' && meta.picture.startsWith('https://')) ? meta.picture : ''),
