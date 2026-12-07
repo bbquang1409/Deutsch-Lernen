@@ -50,7 +50,8 @@ window.DL_SCHREIBWERKSTATT = {
             "de": "In Deutschland trinken viele Leute am Morgen Kaffee.",
             "alt": [
               "In Deutschland trinken viele Leute morgens Kaffee.",
-              "Viele Leute in Deutschland trinken morgens Kaffee."
+              "Viele Leute in Deutschland trinken morgens Kaffee.",
+              "Viele Leute in Deutschland trinken am Morgen Kaffee."
             ],
             "e": "Ortsangabe vorn → <u>trinken viele Leute</u>. <i>am Morgen</i> hoặc <i>morgens</i>. Chú ý: <i>in Deutschland</i> (không có mạo từ), <i>Leute</i> luôn là số nhiều."
           }
@@ -170,7 +171,9 @@ window.DL_SCHREIBWERKSTATT = {
           {
             "vn": "Anh ấy đã về nhà muộn.",
             "de": "Er ist spät nach Hause gekommen.",
-            "alt": [],
+            "alt": [
+              "Er kam spät nach Hause."
+            ],
             "e": "<i>kommen</i> → <b>ist gekommen</b>. „về nhà“ = <b>nach Hause</b> (Richtung); „ở nhà“ = <i>zu Hause</i>. Phân biệt nach Hause / zu Hause!"
           },
           {
@@ -363,7 +366,8 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Cô ấy không đi làm hôm nay.",
             "de": "Sie geht heute nicht zur Arbeit.",
             "alt": [
-              "Sie arbeitet heute nicht."
+              "Sie arbeitet heute nicht.",
+              "Heute geht sie nicht zur Arbeit."
             ],
             "e": "Phủ định động từ → <b>nicht</b> ở gần cuối (trước <i>zur Arbeit</i>: Richtung). <i>zu + der = zur</i>. Heute đứng sau Verb là được."
           },
@@ -658,8 +662,7 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Mẹ tôi đã gọi cho tôi từ Hà Nội vào tối qua.",
             "de": "Meine Mutter hat mich {te:gestern Abend} {lo:aus Hanoi} angerufen.",
             "alt": [
-              "Gestern Abend hat meine Mutter mich aus Hanoi angerufen.",
-              "Meine Mutter hat gestern Abend aus Hanoi angerufen."
+              "Gestern Abend hat meine Mutter mich aus Hanoi angerufen."
             ],
             "e": "Perfekt: <i>hat … angerufen</i> (Partizip cuối). <b>mich</b> đứng ngay sau <i>hat</i>. Te (<i>gestern Abend</i>) → Lo (<i>aus Hanoi</i>, aus = từ đâu)."
           },
@@ -875,7 +878,8 @@ window.DL_SCHREIBWERKSTATT = {
             "de": "Sie ist nicht gekommen, denn sie war krank.",
             "alt": [
               "Sie war krank. Deshalb ist sie nicht gekommen.",
-              "Sie ist nicht gekommen. Sie war krank."
+              "Sie ist nicht gekommen. Sie war krank.",
+              "Sie ist nicht gekommen, weil sie krank war."
             ],
             "e": "<i>kommen</i> → Perfekt <b>ist … gekommen</b>, <i>nicht</i> đứng trước Partizip. Lý do: <b>denn</b> + Hauptsatz (<i>denn sie war krank</i>). Hoặc tách hai câu với <b>Deshalb</b> + Verb Position 2."
           },
@@ -1084,7 +1088,8 @@ window.DL_SCHREIBWERKSTATT = {
             "de": "Wenn das Wetter morgen schön ist, fahren wir an den See.",
             "alt": [
               "Wenn morgen das Wetter schön ist, fahren wir an den See.",
-              "Wenn das Wetter morgen schön ist, gehen wir an den See."
+              "Wenn das Wetter morgen schön ist, gehen wir an den See.",
+              "Wenn morgen schönes Wetter ist, fahren wir an den See."
             ],
             "e": "Mệnh đề phụ đứng đầu → <b>Verb, Verb</b>: <i>… schön <b>ist, fahren</b> wir …</i>. <i>an den See</i> (Wohin? → Akkusativ)."
           },
@@ -1167,7 +1172,8 @@ window.DL_SCHREIBWERKSTATT = {
             "de": "Früher durften wir im Unterricht kein Handy benutzen.",
             "alt": [
               "Früher durften wir im Unterricht das Handy nicht benutzen.",
-              "Früher durften wir im Kurs kein Handy benutzen."
+              "Früher durften wir im Kurs kein Handy benutzen.",
+              "Wir durften früher im Unterricht kein Handy benutzen."
             ],
             "e": "<i>dürfen</i> → <b>durften</b> (wir). <i>im Unterricht</i> = trong giờ học. Phủ định danh từ: <i>kein Handy</i>."
           },
@@ -1175,8 +1181,8 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Bác sĩ bảo tôi phải uống nhiều nước và nghỉ ngơi.",
             "de": "Der Arzt hat gesagt, ich sollte viel Wasser trinken und mich ausruhen.",
             "alt": [
-              "Ich sollte viel Wasser trinken und mich ausruhen.",
-              "Der Arzt hat gesagt, dass ich viel Wasser trinken und mich ausruhen soll."
+              "Der Arzt hat gesagt, dass ich viel Wasser trinken und mich ausruhen soll.",
+              "Der Arzt hat gesagt, dass ich viel Wasser trinken und mich ausruhen sollte."
             ],
             "e": "<i>sollen</i> → <b>sollte</b> (lời khuyên/chỉ dẫn trong quá khứ). <i>sich ausruhen</i>: <i>mich ausruhen</i>."
           }
@@ -1252,7 +1258,8 @@ window.DL_SCHREIBWERKSTATT = {
             "de": "Heute ist es genauso warm wie gestern.",
             "alt": [
               "Heute ist es so warm wie gestern.",
-              "Das Wetter ist heute genauso warm wie gestern."
+              "Das Wetter ist heute genauso warm wie gestern.",
+              "Es ist heute genauso warm wie gestern."
             ],
             "e": "So sánh bằng: <b>(genau)so + tính từ gốc + wie</b>."
           },
@@ -1321,7 +1328,8 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Cô ấy thường nghĩ về gia đình ở Việt Nam.",
             "de": "Sie denkt oft an ihre Familie in Vietnam.",
             "alt": [
-              "Sie denkt häufig an ihre Familie in Vietnam."
+              "Sie denkt häufig an ihre Familie in Vietnam.",
+              "Oft denkt sie an ihre Familie in Vietnam."
             ],
             "e": "<b>denken an + Akkusativ</b>: <i>an ihre Familie</i>."
           },
@@ -1418,7 +1426,8 @@ window.DL_SCHREIBWERKSTATT = {
             "de": "Am Wochenende gehe ich mit einem guten Freund Kaffee trinken.",
             "alt": [
               "Am Wochenende gehe ich mit einer guten Freundin Kaffee trinken.",
-              "Am Wochenende trinke ich mit einem guten Freund Kaffee."
+              "Am Wochenende trinke ich mit einem guten Freund Kaffee.",
+              "Ich gehe am Wochenende mit einem guten Freund Kaffee trinken."
             ],
             "e": "<i>mit</i> + Dativ → tính từ luôn đuôi <b>-en</b>: <i>mit einem gut<b>en</b> Freund</i>."
           },
@@ -1566,7 +1575,8 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Mặc dù trời mưa to, chúng tôi vẫn đi dạo trong công viên.",
             "de": "Obwohl es stark regnet, gehen wir im Park spazieren.",
             "alt": [
-              "Wir gehen im Park spazieren, obwohl es stark regnet."
+              "Wir gehen im Park spazieren, obwohl es stark regnet.",
+              "Es regnet stark, trotzdem gehen wir im Park spazieren."
             ],
             "e": "<b>obwohl</b> đưa động từ <i>regnet</i> xuống cuối mệnh đề phụ; vế chính bắt đầu ngay bằng động từ <i>gehen</i>."
           },
@@ -1617,7 +1627,8 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Tôi học tiếng Đức mỗi ngày để thi đỗ kỳ thi B1.",
             "de": "Ich lerne jeden Tag Deutsch, um die B1-Prüfung zu bestehen.",
             "alt": [
-              "Ich lerne jeden Tag Deutsch, damit ich die B1-Prüfung bestehe."
+              "Ich lerne jeden Tag Deutsch, damit ich die B1-Prüfung bestehe.",
+              "Jeden Tag lerne ich Deutsch, um die B1-Prüfung zu bestehen."
             ],
             "e": "Cùng chủ ngữ <i>ich</i> → ưu tiên <b>um … zu + Infinitiv</b> (<i>die Prüfung bestehen</i> = thi đỗ)."
           },
@@ -1677,7 +1688,8 @@ window.DL_SCHREIBWERKSTATT = {
             "vn": "Bạn nên ngủ nhiều hơn và ít dùng điện thoại vào buổi tối.",
             "de": "Du solltest mehr schlafen und abends weniger das Handy benutzen.",
             "alt": [
-              "Du solltest mehr schlafen und am Abend weniger das Handy benutzen."
+              "Du solltest mehr schlafen und am Abend weniger das Handy benutzen.",
+              "Abends solltest du mehr schlafen und weniger das Handy benutzen."
             ],
             "e": "<b>Du solltest + Infinitiv</b> = Bạn nên … (lời khuyên nhẹ nhàng, lịch sự)."
           },

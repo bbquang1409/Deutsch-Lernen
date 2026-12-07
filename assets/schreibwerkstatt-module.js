@@ -31,13 +31,12 @@
 
   function norm(x) {
     return String(x || '')
+      .normalize('NFC')
       .toLowerCase()
       .replace(/ß/g, 'ss')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/ae/g, 'a')
-      .replace(/oe/g, 'o')
-      .replace(/ue/g, 'u')
+      .replace(/ä/g, 'ae')
+      .replace(/ö/g, 'oe')
+      .replace(/ü/g, 'ue')
       .replace(/[„“”"'’.,!?;:()]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
@@ -81,20 +80,25 @@
     const t = toks(text);
     if (!t.length) return null;
     let best = null;
+    const tSorted = [...t].sort().join(' ');
     vars.forEach(v => {
       const vt = toks(v);
       const r = lcs(t, vt);
       const miss = vt.length - r.len;
       const wrong = t.length - r.len;
       const cost = miss + wrong;
-      if (!best || cost < best.cost) best = { v, vt, r, miss, wrong, cost };
+      const sameBag = [...vt].sort().join(' ') === tSorted;
+      if (!best || cost < best.cost || (cost === best.cost && sameBag && !best.sameBag)) {
+        best = { v, vt, r, miss, wrong, cost, sameBag };
+      }
     });
     const exact = best.cost === 0;
-    const p = exact ? 1 : (best.cost <= 2 ? 0.5 : 0);
+    const sameBag = !!best.sameBag;
+    const p = exact ? 1 : ((sameBag || best.cost <= 2) ? 0.5 : 0);
     const orig = String(text).trim().replace(/[„“”"'’.,!?;:()]/g, ' ').split(/\s+/).filter(Boolean);
     const mv = best.v.replace(/[„“”"'’.,!?;:()]/g, ' ').split(/\s+/).filter(Boolean);
     const caseNote = exact && orig.join(' ') !== mv.join(' ');
-    return { p, best, exact, caseNote, t, orig, parsed };
+    return { p, best, exact, sameBag, caseNote, t, orig, parsed };
   }
 
   function getData() {
@@ -152,7 +156,7 @@
     const ov = !!store.o[k];
     const p = ov ? 1 : res.p;
     const cls = p >= 1 ? 'sw-fb-ok' : (p > 0 ? 'sw-fb-part' : 'sw-fb-bad');
-    const sameBag = [...res.best.vt].sort().join(' ') === [...res.t].sort().join(' ');
+    const sameBag = typeof res.sameBag === 'boolean' ? res.sameBag : ([...res.best.vt].sort().join(' ') === [...res.t].sort().join(' '));
     const head = ov
       ? 'Deine Variante: als richtig markiert ✓'
       : (!res.exact && sameBag)
