@@ -370,6 +370,7 @@ window.DLAssistant = (function () {
     const panel = document.getElementById('coachPanel');
     const backdrop = document.getElementById('coachBackdrop');
     const fab = document.getElementById('coachFab');
+    const dock = document.getElementById('coachDock');
     if (panel) {
       panel.classList.remove('is-flying-out');
       panel.style.transform = '';
@@ -380,6 +381,7 @@ window.DLAssistant = (function () {
       backdrop.style.opacity = '';
       backdrop.hidden = false;
     }
+    if (dock) dock.classList.add('is-panel-open');
     if (fab) fab.setAttribute('aria-expanded', 'true');
     if (!rowsLoaded) refreshActivity();
     renderPanel();
@@ -393,12 +395,14 @@ window.DLAssistant = (function () {
     const panel = document.getElementById('coachPanel');
     const backdrop = document.getElementById('coachBackdrop');
     const fab = document.getElementById('coachFab');
+    const dock = document.getElementById('coachDock');
     if (fab) fab.setAttribute('aria-expanded', 'false');
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!panel || !fab || reduceMotion) {
       if (panel) { panel.hidden = true; panel.classList.remove('is-welcome-modal'); }
       if (backdrop) { backdrop.hidden = true; backdrop.classList.remove('is-strong'); }
+      if (dock) dock.classList.remove('is-panel-open');
       isClosing = false;
       return;
     }
@@ -428,6 +432,7 @@ window.DLAssistant = (function () {
         backdrop.style.opacity = '';
         backdrop.classList.remove('is-strong');
       }
+      if (dock) dock.classList.remove('is-panel-open');
       isClosing = false;
       if (fab) {
         fab.classList.remove('is-catch');
@@ -468,13 +473,8 @@ window.DLAssistant = (function () {
     setTimeout(() => onViewChange(apiRef.st.view), 420);
   }
 
-  function speechRow(innerHtml, mood) {
-    return (
-      '<div class="coach-speech-row">' +
-        '<span class="coach-speech-av">' + renderAvatar(mood || 'neutral') + '</span>' +
-        '<div class="coach-speech-box">' + innerHtml + '</div>' +
-      '</div>'
-    );
+  function speechRow(innerHtml) {
+    return '<div class="coach-speech-box is-solo">' + innerHtml + '</div>';
   }
 
   function renderOnboardingBody() {
@@ -742,7 +742,17 @@ window.DLAssistant = (function () {
     panel.classList.toggle('is-welcome-modal', isOb);
     if (backdrop) backdrop.classList.toggle('is-strong', isOb);
 
-    const headMood = activeTab === 'tip' ? 'thinking' : fabMood;
+    const stat = analyzeProgress();
+    const planMood = stat.savedCnt >= 10
+      ? 'surprised'
+      : (stat.weakest && stat.weakest.avg < 60)
+        ? 'sad'
+        : (stat.avgAll !== null && stat.avgAll >= 80)
+          ? 'happy'
+          : (stat.avgAll !== null && stat.avgAll >= 60)
+            ? 'thumbsup'
+            : 'neutral';
+    const headMood = activeTab === 'tip' ? 'thinking' : (activeTab === 'plan' ? planMood : fabMood);
 
     panel.innerHTML =
       '<div class="coach-sheet-handle" aria-hidden="true"></div>' +
@@ -750,12 +760,13 @@ window.DLAssistant = (function () {
         (!isOb
           ? '<div class="coach-head-id">' +
               '<span class="coach-head-ico">' + renderAvatar(headMood) + '</span>' +
-              '<div><strong>An · Deine Assistentin</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
+              '<div><strong>An · Assistentin</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
             '</div>'
           : '<div></div>') +
         '<div class="coach-head-acts">' +
-          '<button type="button" class="coach-vn-pill' + (showVi ? ' is-on' : '') + '" id="btnCoachVn">' +
-            (showVi ? 'Vietnamesisch ausblenden' : 'Vietnamesisch einblenden') +
+          '<button type="button" class="coach-vn-pill' + (showVi ? ' is-on' : '') + '" id="btnCoachVn" aria-pressed="' + showVi + '" title="' + (showVi ? 'Vietnamesisch ist an – klicken zum Ausblenden' : 'Vietnamesisch ist aus – klicken zum Einblenden') + '">' +
+            '<span class="coach-vn-dot" aria-hidden="true"></span>' +
+            '<span>Vietnamesisch</span>' +
           '</button>' +
           '<button type="button" class="coach-x-btn" id="btnCoachClose" aria-label="Schließen">✕</button>' +
         '</div>' +
