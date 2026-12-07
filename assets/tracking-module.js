@@ -31,7 +31,7 @@ window.DLTracking = (function () {
     sprechen: 'Sprechen',
     spiele: 'Spiele',
     raetsel: 'Rätsel',
-    merkbox: 'Merkbox'
+    merkbox: 'Gespeichert'
   };
 
   const ACTION_LABELS = {
@@ -436,7 +436,7 @@ window.DLTracking = (function () {
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
           '<div class="pill-bar" role="tablist" aria-label="Fortschritt wählen">' +
             '<button type="button" role="tab" aria-selected="true" class="is-active" data-restab="results">Verlauf</button>' +
-            '<button type="button" role="tab" aria-selected="false" data-restab="merkbox">Merkbox (' + merkCnt + ')</button>' +
+            '<button type="button" role="tab" aria-selected="false" data-restab="merkbox">Gespeichert (' + merkCnt + ')</button>' +
           '</div>' +
           (u
             ? '<button type="button" class="btn btn-soft btn-sm" id="btnResRefresh">Aktualisieren</button>'
@@ -729,6 +729,57 @@ window.DLTracking = (function () {
     }
   }
 
+  const PROFILE_KEY = 'dl_studio_v2_profile_v1';
+
+  function getProfile() {
+    try {
+      const metaProf = currentUser && currentUser.user_metadata && currentUser.user_metadata.dl_profile;
+      if (metaProf && typeof metaProf === 'object' && metaProf.level) {
+        try { localStorage.setItem(PROFILE_KEY, JSON.stringify(metaProf)); } catch (e) {}
+        return metaProf;
+      }
+      const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      return (raw && typeof raw === 'object') ? raw : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function saveProfile(profile) {
+    const clean = Object.assign({}, profile || {}, { updatedAt: new Date().toISOString() });
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(clean)); } catch (e) {}
+    if (sb && currentUser) {
+      try {
+        const res = await sb.auth.updateUser({ data: { dl_profile: clean } });
+        if (res && res.data && res.data.user) currentUser = res.data.user;
+      } catch (e) {}
+    }
+    return clean;
+  }
+
+  async function getRecentActivity(limit) {
+    const lim = limit || 60;
+    if (sb && currentUser) {
+      try {
+        const { data, error } = await sb
+          .from('dl_activity_logs')
+          .select('created_at,area,level,item_id,title,action,score,total,pct')
+          .eq('user_id', currentUser.id)
+          .order('created_at', { ascending: false })
+          .limit(lim);
+        if (!error && Array.isArray(data)) {
+          ui.resRows = data;
+          return data;
+        }
+      } catch (e) {}
+    }
+    return loadLocalLogs().slice(0, lim);
+  }
+
+  function onAuthChange(fn) {
+    if (typeof fn === 'function') authListeners.push(fn);
+  }
+
   return {
     ADMIN_EMAIL,
     init,
@@ -739,6 +790,10 @@ window.DLTracking = (function () {
     canAccessC1,
     getGuestId,
     guestLabel,
+    getProfile,
+    saveProfile,
+    getRecentActivity,
+    onAuthChange,
     log,
     renderResults,
     renderAdmin,

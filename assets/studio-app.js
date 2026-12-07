@@ -579,7 +579,7 @@
         : 'Schreiben / Schreibwerkstatt';
     }
     else if (st.view === 'sonstiges') label = 'Sonstiges & Extras';
-    else if (st.view === 'merkbox') label = 'Meine Ergebnisse / Merkbox';
+    else if (st.view === 'merkbox') label = 'Meine Ergebnisse / Gespeichert';
     else if (st.view === 'results') label = 'Meine Ergebnisse';
     else if (st.view === 'about') label = aboutLang === 'vi' ? 'Về tôi · Bùi Bảo Quang' : 'Über mich · Bùi Bảo Quang';
     else if (st.view === 'admin') label = 'Lehrer-Dashboard';
@@ -803,7 +803,7 @@
             '<small>' + ws.topics + ' Themen · Lücke &amp; Kreuzwort</small>' +
           '</div>' +
           '<button type="button" class="stat-tile is-wide" data-open-area="merkbox">' +
-            '<div><span>Merkbox · Fehler &amp; gemerkte Wörter</span><br><small>Gezielt wiederholen →</small></div>' +
+            '<div><span>Gespeichert · Fehler &amp; gemerkte Wörter</span><br><small>In Meine Ergebnisse wiederholen →</small></div>' +
             '<b>' + String(st.merkbox.length).padStart(2, '0') + '</b>' +
           '</button>' +
         '</div>' +
@@ -2439,49 +2439,117 @@
     }
   }
 
-  /* ── VIEW 5: MERKBOX (TAB IN MEINE ERGEBNISSE) ────────────────────────── */
+  /* ── VIEW 5: GESPEICHERT ZUM WIEDERHOLEN (TAB IN MEINE ERGEBNISSE) ────── */
+  let merkFilter = 'all'; // 'all' | 'fehler' | 'gemerkt'
+  let merkMode = 'list';  // 'list' | 'cards'
+
+  function isFehlerItem(it) {
+    const src = String(it && it.source || '').toLowerCase();
+    return src.includes('fehler') || src.includes('test') || src.includes('prüfung') || src.includes('diktat') || src.includes('übung');
+  }
+
   function renderMerkbox() {
-    const items = st.merkbox;
+    const allItems = st.merkbox;
+    const fehlerCnt = allItems.filter(isFehlerItem).length;
+    const gemerktCnt = allItems.length - fehlerCnt;
+    const items = merkFilter === 'fehler'
+      ? allItems.filter(isFehlerItem)
+      : (merkFilter === 'gemerkt' ? allItems.filter(it => !isFehlerItem(it)) : allItems);
+
     const headHtml =
       '<div class="page-head">' +
         '<div class="page-head-main">' +
-          '<span class="page-eyebrow">Meine Ergebnisse · Active Recall</span>' +
-          '<h1 class="page-title">Merkbox (' + items.length + ')</h1>' +
+          '<span class="page-eyebrow">Meine Ergebnisse · Zum späteren Wiederholen</span>' +
+          '<h1 class="page-title">Gespeichert (' + allItems.length + ')</h1>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
           '<div class="pill-bar" role="tablist" aria-label="Fortschritt wählen">' +
             '<button type="button" role="tab" aria-selected="false" data-merktab="results">Verlauf</button>' +
-            '<button type="button" role="tab" aria-selected="true" class="is-active" data-merktab="merkbox">Merkbox (' + items.length + ')</button>' +
+            '<button type="button" role="tab" aria-selected="true" class="is-active" data-merktab="merkbox">Gespeichert (' + allItems.length + ')</button>' +
           '</div>' +
         '</div>' +
       '</div>';
 
-    if (!items.length) {
+    if (!allItems.length) {
       $('app').innerHTML = headHtml +
-        '<section class="empty-box"><h2 style="margin:0 0 8px;font-size:18px">Keine offenen Karten</h2><p style="margin:0 auto 20px;max-width:44ch;color:#526b91">Wörter mit „☆ Merken“ und Fehler aus Grammatik &amp; Wortschatz landen automatisch hier.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="btnMToGram">Zur Grammatik →</button><button type="button" class="btn btn-soft" id="btnMToWort">Zum Wortschatz</button></div></section>';
+        '<section class="empty-box"><h2 style="margin:0 0 8px;font-size:18px">Noch nichts gespeichert</h2><p style="margin:0 auto 20px;max-width:46ch;color:#526b91">Wörter, die du mit „☆ Merken“ speicherst, sowie Fehler aus Tests und Übungen werden automatisch hier gesammelt, damit du sie später gezielt wiederholen kannst.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="btnMToGram">Zur Grammatik →</button><button type="button" class="btn btn-soft" id="btnMToWort">Zum Wortschatz</button></div></section>';
       $('btnMToGram').onclick = () => go('grammatik');
       $('btnMToWort').onclick = () => go('wortschatz');
       document.querySelectorAll('[data-merktab="results"]').forEach(b => { b.onclick = () => go('results'); });
       return;
     }
-    merkIdx = merkIdx % items.length;
-    const card = items[merkIdx];
-    $('app').innerHTML = headHtml +
-      '<section class="work-card">' +
-        '<div class="work-top"><span class="kicker">' + esc(card.source) + '</span><span class="badge tabular-nums">' + esc(card.level) + ' · Karte ' + (merkIdx + 1) + ' / ' + items.length + '</span></div>' +
-        '<div class="word-stage"><h2 class="word-main" style="font-size:clamp(1.25rem,3vw,1.65rem)">' + esc(card.front) + '</h2><div class="inline-actions"><button type="button" class="btn btn-soft btn-sm" id="btnMerkSpeak">🔊 Anhören</button></div>' +
-          (merkRevealed ? '<div class="word-def" style="margin-top:16px"><strong>' + esc(card.back) + '</strong>' + (card.note ? '<div style="margin-top:6px;font-size:12.5px;color:#526b91">' + esc(card.note) + '</div>' : '') + '</div>' : '') +
+
+    const toolbarHtml =
+      '<div class="saved-toolbar">' +
+        '<div class="pill-bar" role="group" aria-label="Gespeicherte Einträge filtern">' +
+          '<button type="button" class="' + (merkFilter === 'all' ? 'is-active' : '') + '" data-mflt="all">Alle (' + allItems.length + ')</button>' +
+          '<button type="button" class="' + (merkFilter === 'fehler' ? 'is-active' : '') + '" data-mflt="fehler">Fehler (' + fehlerCnt + ')</button>' +
+          '<button type="button" class="' + (merkFilter === 'gemerkt' ? 'is-active' : '') + '" data-mflt="gemerkt">Gemerkt (' + gemerktCnt + ')</button>' +
         '</div>' +
-        '<div class="work-foot" style="justify-content:center">' +
-          (!merkRevealed ? '<button type="button" class="btn btn-primary" id="btnMerkReveal">Lösung aufdecken</button>' : '<button type="button" class="btn btn-soft" id="btnMerkAgain">Noch einmal üben</button><button type="button" class="btn btn-primary" id="btnMerkDone">✓ Sicher gewusst (entfernen)</button>') +
+        '<div class="pill-bar" role="group" aria-label="Ansicht wechseln">' +
+          '<button type="button" class="' + (merkMode === 'list' ? 'is-active' : '') + '" data-mmode="list">Übersicht</button>' +
+          '<button type="button" class="' + (merkMode === 'cards' ? 'is-active' : '') + '" data-mmode="cards">Lernkarten</button>' +
         '</div>' +
-      '</section>';
+      '</div>';
+
+    let bodyHtml = '';
+    if (!items.length) {
+      bodyHtml = '<section class="empty-box"><p style="margin:0;color:#526b91">In diesem Filter gibt es aktuell keine Einträge.</p></section>';
+    } else if (merkMode === 'list') {
+      bodyHtml =
+        '<div class="saved-list">' +
+          items.map(it =>
+            '<article class="saved-row">' +
+              '<div class="saved-row-main">' +
+                '<div class="saved-row-meta"><span class="badge">' + esc(it.level || 'A1–B2') + '</span><span class="saved-row-src">' + esc(it.source || 'Gespeichert') + '</span></div>' +
+                '<div class="saved-row-front">' + esc(it.front) + '</div>' +
+                '<div class="saved-row-back">' + esc(it.back) + (it.note ? ' <span class="saved-row-note">— ' + esc(it.note) + '</span>' : '') + '</div>' +
+              '</div>' +
+              '<div class="saved-row-acts">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-mspeak="' + esc(it.id) + '" aria-label="Anhören">🔊</button>' +
+                '<button type="button" class="btn btn-soft btn-sm" data-mdel="' + esc(it.id) + '">✓ Erledigt</button>' +
+              '</div>' +
+            '</article>'
+          ).join('') +
+        '</div>';
+    } else {
+      merkIdx = merkIdx % items.length;
+      const card = items[merkIdx];
+      bodyHtml =
+        '<section class="work-card">' +
+          '<div class="work-top"><span class="kicker">' + esc(card.source) + '</span><span class="badge tabular-nums">' + esc(card.level) + ' · Karte ' + (merkIdx + 1) + ' / ' + items.length + '</span></div>' +
+          '<div class="word-stage"><h2 class="word-main" style="font-size:clamp(1.25rem,3vw,1.65rem)">' + esc(card.front) + '</h2><div class="inline-actions"><button type="button" class="btn btn-soft btn-sm" id="btnMerkSpeak">🔊 Anhören</button></div>' +
+            (merkRevealed ? '<div class="word-def" style="margin-top:16px"><strong>' + esc(card.back) + '</strong>' + (card.note ? '<div style="margin-top:6px;font-size:12.5px;color:#526b91">' + esc(card.note) + '</div>' : '') + '</div>' : '') +
+          '</div>' +
+          '<div class="work-foot" style="justify-content:center">' +
+            (!merkRevealed ? '<button type="button" class="btn btn-primary" id="btnMerkReveal">Lösung aufdecken</button>' : '<button type="button" class="btn btn-soft" id="btnMerkAgain">Später noch einmal</button><button type="button" class="btn btn-primary" id="btnMerkDone">✓ Sicher gewusst (entfernen)</button>') +
+          '</div>' +
+        '</section>';
+    }
+
+    $('app').innerHTML = headHtml + toolbarHtml + bodyHtml;
 
     document.querySelectorAll('[data-merktab="results"]').forEach(b => { b.onclick = () => go('results'); });
-    $('btnMerkSpeak').onclick = () => speakDe(card.front);
+    document.querySelectorAll('[data-mflt]').forEach(b => {
+      b.onclick = () => { merkFilter = b.dataset.mflt; merkIdx = 0; merkRevealed = false; render(); };
+    });
+    document.querySelectorAll('[data-mmode]').forEach(b => {
+      b.onclick = () => { merkMode = b.dataset.mmode; merkRevealed = false; render(); };
+    });
+    document.querySelectorAll('[data-mspeak]').forEach(b => {
+      b.onclick = () => {
+        const it = allItems.find(x => x.id === b.dataset.mspeak);
+        if (it) speakDe(it.front);
+      };
+    });
+    document.querySelectorAll('[data-mdel]').forEach(b => {
+      b.onclick = () => { removeMerk(b.dataset.mdel); render(); };
+    });
+    const spk = $('btnMerkSpeak');
+    if (spk && items[merkIdx]) spk.onclick = () => speakDe(items[merkIdx].front);
     const rev = $('btnMerkReveal'); if (rev) rev.onclick = () => { merkRevealed = true; render(); };
     const ag = $('btnMerkAgain'); if (ag) ag.onclick = () => { merkIdx = (merkIdx + 1) % items.length; merkRevealed = false; render(); };
-    const dn = $('btnMerkDone'); if (dn) dn.onclick = () => { removeMerk(card.id); merkRevealed = false; merkIdx = 0; render(); };
+    const dn = $('btnMerkDone'); if (dn && items[merkIdx]) dn.onclick = () => { removeMerk(items[merkIdx].id); merkRevealed = false; merkIdx = 0; render(); };
   }
 
   /* ── VIEW 6: ÜBER MICH (KURSLEITER PROFIL · DE / VI) ──────────────────── */
@@ -2731,6 +2799,9 @@
     } else if (window.DLRaetselModule && st.view.startsWith('raetsel')) {
       window.DLRaetselModule.render(st.view, moduleApi());
     }
+    if (window.DLAssistant && window.DLAssistant.onViewChange) {
+      window.DLAssistant.onViewChange(st.view);
+    }
   }
 
   // Mobile slide-over drawer + customizable 4-slot bottom tab bar
@@ -2746,7 +2817,7 @@
     { id: 'sprechen', label: 'Sprechen', full: 'Sprechen', svg: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>' },
     { id: 'spiele', label: 'Spiele', full: 'Spiele', svg: '<line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/>' },
     { id: 'sonstiges', label: 'Sonstiges', full: 'Sonstiges', svg: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>' },
-    { id: 'results', label: 'Ergebnisse', full: 'Ergebnisse & Merkbox', svg: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>' }
+    { id: 'results', label: 'Ergebnisse', full: 'Ergebnisse & Gespeichert', svg: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>' }
   ];
 
   function loadMobBarSlots() {
@@ -2918,32 +2989,34 @@
     const isVi = qrLang === 'vi';
     const appUrl = 'https://bbquang1409.github.io/Deutsch-Lernen/';
     const t = isVi ? {
-      title: 'Quét mã QR & Lưu về điện thoại',
-      scanSub: 'Dùng camera điện thoại quét mã QR để mở ngay Deutsch-Lernen:',
+      title: 'Lưu lên Màn hình chính & Mã QR',
+      leadTip: 'Đây là ứng dụng web không cần tải từ kho ứng dụng. Bạn chỉ cần lưu biểu tượng lên Màn hình chính điện thoại — lần sau chạm là vào thẳng ứng dụng, không cần mở trình duyệt.',
+      scanSub: 'Hoặc dùng camera điện thoại quét mã QR để mở ngay Deutsch-Lernen:',
       copyBtn: 'Sao chép link',
       copied: 'Đã sao chép đường dẫn.',
-      installNow: 'Cài đặt ứng dụng ngay',
+      installNow: 'Lưu lên Màn hình chính ngay',
       iosTitle: 'iPhone / iPad (Safari)',
       iosSteps: [
         'Mở trang này bằng trình duyệt <strong>Safari</strong>.',
         'Bấm nút <strong>Chia sẻ (↑)</strong> ở thanh công cụ phía dưới.',
-        'Kéo xuống và chọn <strong>„Thêm vào MH chính“</strong> (<em>Zum Home-Bildschirm</em>).',
-        'Bấm <strong>„Thêm“</strong> ở góc trên bên phải — biểu tượng app sẽ hiện ngay ngoài màn hình chính.'
+        'Kéo xuống và chọn <strong>„Thêm vào Màn hình chính“</strong> (<em>Zum Home-Bildschirm</em>).',
+        'Bấm <strong>„Thêm“</strong> ở góc trên bên phải — biểu tượng ứng dụng sẽ hiện ngay trên Màn hình chính.'
       ],
       andTitle: 'Android (Chrome)',
       andSteps: [
         'Mở trang này bằng trình duyệt <strong>Google Chrome</strong>.',
         'Bấm dấu <strong>3 chấm (⋮)</strong> ở góc trên bên phải.',
-        'Chọn <strong>„Thêm vào màn hình chính“</strong> hoặc <strong>„Cài đặt ứng dụng“</strong>.',
-        'Bấm <strong>„Thêm / Cài đặt“</strong> để mở toàn màn hình như một ứng dụng.'
+        'Chọn <strong>„Thêm vào Màn hình chính“</strong> hoặc <strong>„Cài đặt ứng dụng“</strong>.',
+        'Bấm <strong>„Thêm / Cài đặt“</strong> — lần sau chạm biểu tượng ngoài Màn hình chính là vào thẳng ứng dụng.'
       ],
-      note: 'Mẹo: Khi mở từ màn hình chính, giao diện sẽ hiển thị toàn màn hình gọn gàng như một app thực thụ.'
+      note: 'Mẹo: Khi mở từ Màn hình chính, ứng dụng hiển thị toàn màn hình gọn gàng, không cần mở trình duyệt.'
     } : {
-      title: 'QR-Code & Auf dem Handy speichern',
-      scanSub: 'Scanne den QR-Code mit deiner Handykamera, um Deutsch-Lernen sofort zu öffnen:',
+      title: 'Zum Startbildschirm hinzufügen & QR-Code',
+      leadTip: 'Diese Web-App braucht keinen App-Store: Speichere einfach das Symbol auf deinem Startbildschirm — danach öffnest du Deutsch-Lernen direkt wie eine App, ohne erst den Browser zu öffnen.',
+      scanSub: 'Oder scanne den QR-Code mit deiner Handykamera, um Deutsch-Lernen sofort zu öffnen:',
       copyBtn: 'Link kopieren',
       copied: 'Link kopiert.',
-      installNow: 'App direkt installieren',
+      installNow: 'Direkt auf Startbildschirm speichern',
       iosTitle: 'iPhone / iPad (Safari)',
       iosSteps: [
         'Öffne diese Seite im Browser <strong>Safari</strong>.',
@@ -2956,7 +3029,7 @@
         'Öffne diese Seite im Browser <strong>Google Chrome</strong>.',
         'Tippe oben rechts auf das <strong>Menü (⋮)</strong>.',
         'Wähle <strong>„Zum Startbildschirm hinzufügen“</strong> oder <strong>„App installieren“</strong>.',
-        'Bestätige mit <strong>„Hinzufügen / Installieren“</strong> — fertig!'
+        'Bestätige mit <strong>„Hinzufügen / Installieren“</strong> — danach startest du direkt vom Startbildschirm.'
       ],
       note: 'Tipp: Über das Symbol auf dem Startbildschirm öffnet sich Deutsch-Lernen im Vollbild wie eine echte App.'
     };
@@ -2972,6 +3045,7 @@
           '<button type="button" class="btn btn-sm btn-soft" id="btnQrClose" aria-label="Schließen">✕</button>' +
         '</div>' +
       '</div>' +
+      '<div class="qr-lead-tip">' + esc(t.leadTip) + '</div>' +
       '<div class="qr-hero">' +
         '<p style="margin:0 0 12px;font-size:13.5px;color:#415b85">' + esc(t.scanSub) + '</p>' +
         '<div class="qr-frame"><img src="assets/brand/qr-deutsch-lernen.svg" alt="QR-Code für Deutsch-Lernen" width="210" height="210"></div>' +
@@ -3104,4 +3178,8 @@
   }
 
   render();
+
+  if (window.DLAssistant && window.DLAssistant.init) {
+    window.DLAssistant.init({ st, go, showToast, openQrAppModal });
+  }
 })();
