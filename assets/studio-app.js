@@ -732,7 +732,7 @@
         for (const t of (WORT[lv] || [])) {
           for (let wi = 0; wi < t.words.length; wi++) {
             const w = t.words[wi];
-            if (w.word.toLowerCase().includes(q) || (w.def && w.def.toLowerCase().includes(q))) {
+            if (w.word.toLowerCase().includes(q) || (w.def && w.def.toLowerCase().includes(q)) || (w.vi && w.vi.toLowerCase().includes(q))) {
               results.push({ kind: 'Wort', level: lv, title: fullWord(w), sub: t.title, action: () => openWortTopic(t.id, wi) });
               if (++wordHits >= 5) break outer;
             }
@@ -3180,6 +3180,6 @@
   render();
 
   if (window.DLAssistant && window.DLAssistant.init) {
-    window.DLAssistant.init({ st, go, showToast, openQrAppModal });
+    window.DLAssistant.init({ st, go, showToast, openQrAppModal, searchAll });
   }
 })();

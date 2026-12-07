@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Deutsch-Lernen Studio v2 — An · Lern-Coach (Virtual Assistant)
-   - Avatar: assets/brand/coach-an.jpg (switchable via DLAssistant.setIcon)
-   - First-visit 3-step onboarding as a centered welcome modal with soft backdrop
-   - In-app learning mode as a calm bottom-right avatar + speech bubble + chat drawer/sheet
-   - Returning learner briefing (recent activity, weak spots, saved items, next steps)
-   - Contextual area tips (replaces topbar "Anleitung")
-   - Optional Vietnamese helper toggle (hidden by default: VN einblenden / ausblenden)
+   Deutsch-Lernen Studio v2 — An · Deine Lernassistentin
+   - True Azure Frosted Glass UI + fly-back-to-corner close animation
+   - 6 emotional expressions (neutral, surprised, happy, sad, thinking, thumbsup)
+   - Onboarding asks user's preferred name + level + goal + focus skill
+   - Bilingual DE / Vietnamese search directly inside An
+   - Clear "Vietnamesisch einblenden / ausblenden" toggle (hidden by default)
+   - German TTS voice pill with animated waveform
    ========================================================================== */
 window.DLAssistant = (function () {
   'use strict';
@@ -53,6 +53,47 @@ window.DLAssistant = (function () {
     { id: 'sprechen', de: 'Sprechen', vi: 'Luyện nói' }
   ];
 
+  // Vietnamese (with or without diacritics) -> German search expansion & direct shortcuts
+  const VI_TO_DE_MAP = [
+    ['ngu phap', ['grammatik'], 'grammatik', 'Grammatik · Regeln & Übungen'],
+    ['tu vung', ['wortschatz'], 'wortschatz', 'Wortschatz · Themen & Übungen'],
+    ['nghe hieu', ['hören'], 'hoeren', 'Hören · Training & Prüfungen'],
+    ['nghe', ['hören'], 'hoeren', 'Hören · Training & Prüfungen'],
+    ['doc hieu', ['lesen'], 'lesen', 'Lesen · Texte & Prüfung'],
+    ['doc', ['lesen'], 'lesen', 'Lesen · Texte & Prüfung'],
+    ['viet', ['schreiben'], 'schreiben', 'Schreiben · Prüfung & Werkstatt'],
+    ['noi', ['sprechen', 'shadowing'], 'sprechen', 'Sprechen · Phonetik & Shadowing'],
+    ['phat am', ['phonetik'], 'sprechen', 'Sprechen · Phonetik'],
+    ['chinh ta', ['diktat'], 'hoeren', 'Hören · Diktat'],
+    ['tro choi', ['spiele'], 'spiele', 'Spiele · Lernspiele'],
+    ['do vui', ['rätsel'], 'raetsel', 'Rätsel & Denkspiele'],
+    ['o chu', ['rätsel', 'kreuzwort'], 'raetsel', 'Rätsel & Kreuzwort'],
+    ['qua khu', ['perfekt', 'präteritum'], null, null],
+    ['hien tai', ['präsens'], null, null],
+    ['tuong lai', ['futur'], null, null],
+    ['bi dong', ['passiv'], null, null],
+    ['gioi tu', ['präposition'], null, null],
+    ['mao tu', ['artikel', 'nominativ', 'akkusativ'], null, null],
+    ['cach 3', ['dativ'], null, null],
+    ['cach 4', ['akkusativ'], null, null],
+    ['cach 2', ['genitiv'], null, null],
+    ['menh de', ['nebensatz', 'relativsatz', 'konnektor'], null, null],
+    ['dong tu khuyet thieu', ['modalverb'], null, null],
+    ['dong tu tach', ['trennbar', 'präfix'], null, null],
+    ['dong tu', ['verb', 'konjugation'], null, null],
+    ['tinh tu', ['adjektiv'], null, null],
+    ['so sanh', ['komparativ', 'superlativ'], null, null],
+    ['gia dinh', ['konjunktiv', 'familie'], null, null],
+    ['thoi gian', ['zeit', 'uhrzeit'], null, null],
+    ['du lich', ['reise', 'urlaub'], null, null],
+    ['suc khoe', ['gesundheit', 'arzt'], null, null],
+    ['cong viec', ['arbeit', 'beruf'], null, null],
+    ['nha o', ['wohnung', 'wohnen'], null, null],
+    ['thi thu', ['prüfung', 'modelltest', 'goethe', 'telc'], null, null],
+    ['ket qua', ['ergebnisse'], 'results', 'Meine Ergebnisse'],
+    ['da luu', ['gespeichert'], 'merkbox', 'Gespeichert zum Wiederholen']
+  ];
+
   let apiRef = null;
   let customAvatarHtml = '';
   let fabMood = 'neutral';
@@ -61,10 +102,12 @@ window.DLAssistant = (function () {
   let lastNudgedKey = '';
   let nudgeTimer = null;
   let panelOpen = false;
+  let isClosing = false;
   let activeTab = 'plan'; // 'plan' | 'tip' | 'onboard'
   let showVi = false;
-  let onboardStep = 0; // 0: level, 1: goal, 2: skill, 3: summary/login
-  let draftProfile = { level: 'A2', goal: 'basics', skill: 'grammatik' };
+  let onboardStep = 0; // 0: name+level, 1: goal, 2: skill, 3: summary/login
+  let draftProfile = { name: '', level: 'A2', goal: 'basics', skill: 'grammatik' };
+  let searchQuery = '';
   let cachedRows = [];
   let rowsLoaded = false;
   let isSpeaking = false;
@@ -73,6 +116,51 @@ window.DLAssistant = (function () {
     '<span class="coach-wave" aria-hidden="true">' +
       '<i></i><i></i><i></i><i></i><i></i><i></i><i></i>' +
     '</span>';
+
+  try {
+    showVi = localStorage.getItem(VN_PREF_KEY) === '1';
+  } catch (e) {}
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function stripVi(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/đ/g, 'd')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function viLine(text) {
+    if (!showVi || !text) return '';
+    return '<span class="coach-vi">' + esc(text) + '</span>';
+  }
+
+  function renderAvatar(mood) {
+    if (customAvatarHtml) return customAvatarHtml;
+    const src = MOODS[mood] || MOODS.neutral;
+    return '<img src="' + src + '" alt="An · Deine Lernassistentin" class="coach-av-img">';
+  }
+
+  function setMood(mood, temporaryMs) {
+    fabMood = MOODS[mood] ? mood : 'neutral';
+    const ico = document.getElementById('coachFabIco');
+    if (ico) ico.innerHTML = renderAvatar(fabMood);
+    clearTimeout(moodResetTimer);
+    if (temporaryMs && fabMood !== 'neutral') {
+      moodResetTimer = setTimeout(() => {
+        fabMood = 'neutral';
+        const el = document.getElementById('coachFabIco');
+        if (el) el.innerHTML = renderAvatar('neutral');
+      }, temporaryMs);
+    }
+  }
 
   function stopSpeak() {
     isSpeaking = false;
@@ -120,41 +208,6 @@ window.DLAssistant = (function () {
     );
   }
 
-  function renderAvatar(mood) {
-    if (customAvatarHtml) return customAvatarHtml;
-    const src = MOODS[mood] || MOODS.neutral;
-    return '<img src="' + src + '" alt="An · Lern-Coach" class="coach-av-img">';
-  }
-
-  function setMood(mood, temporaryMs) {
-    fabMood = MOODS[mood] ? mood : 'neutral';
-    const ico = document.getElementById('coachFabIco');
-    if (ico) ico.innerHTML = renderAvatar(fabMood);
-    clearTimeout(moodResetTimer);
-    if (temporaryMs && fabMood !== 'neutral') {
-      moodResetTimer = setTimeout(() => {
-        fabMood = 'neutral';
-        const el = document.getElementById('coachFabIco');
-        if (el) el.innerHTML = renderAvatar('neutral');
-      }, temporaryMs);
-    }
-  }
-
-  try {
-    showVi = localStorage.getItem(VN_PREF_KEY) === '1';
-  } catch (e) {}
-
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  }
-
-  function viLine(text) {
-    if (!showVi || !text) return '';
-    return '<span class="coach-vi">' + esc(text) + '</span>';
-  }
-
   function resolveAreaKey(view) {
     if (window.DLTutorial && window.DLTutorial.resolveGuideKey) {
       return window.DLTutorial.resolveGuideKey(view);
@@ -184,6 +237,14 @@ window.DLAssistant = (function () {
     return (window.DLTracking && window.DLTracking.getUserInfo) ? window.DLTracking.getUserInfo() : null;
   }
 
+  function getDisplayName() {
+    const prof = getProfile();
+    if (prof && prof.name && String(prof.name).trim()) return String(prof.name).trim();
+    const u = getUser();
+    if (u && u.name) return String(u.name).trim().split(/\s+/)[0];
+    return '';
+  }
+
   function getSavedCount() {
     return (apiRef && apiRef.st && Array.isArray(apiRef.st.merkbox)) ? apiRef.st.merkbox.length : 0;
   }
@@ -204,7 +265,7 @@ window.DLAssistant = (function () {
         cachedRows = [];
       }
     }
-    if (panelOpen) renderPanel();
+    if (panelOpen && !isClosing) renderPanel();
   }
 
   function analyzeProgress() {
@@ -227,6 +288,45 @@ window.DLAssistant = (function () {
     return { total: rows.length, gradedCnt: graded.length, avgAll, last, weakest, savedCnt: getSavedCount() };
   }
 
+  function runCoachSearch(rawQuery) {
+    const q = String(rawQuery || '').trim();
+    if (!q) return [];
+    const qNorm = stripVi(q);
+    const hits = [];
+    const seen = new Set();
+    const pushUnique = item => {
+      const k = (item.kind || '') + '|' + (item.title || '');
+      if (seen.has(k)) return;
+      seen.add(k);
+      hits.push(item);
+    };
+
+    const expandedTerms = [q];
+    for (const [viKey, deTerms, directArea, directLabel] of VI_TO_DE_MAP) {
+      if (qNorm.includes(viKey) || viKey.includes(qNorm) && qNorm.length >= 3) {
+        if (directArea && apiRef && apiRef.go) {
+          pushUnique({
+            kind: 'Bereich',
+            level: 'A1–B2',
+            title: directLabel,
+            sub: 'Direkt öffnen',
+            action: () => apiRef.go(directArea)
+          });
+        }
+        deTerms.forEach(t => { if (!expandedTerms.includes(t)) expandedTerms.push(t); });
+      }
+    }
+
+    if (apiRef && typeof apiRef.searchAll === 'function') {
+      for (const term of expandedTerms) {
+        const found = apiRef.searchAll(term) || [];
+        found.forEach(pushUnique);
+        if (hits.length >= 8) break;
+      }
+    }
+    return hits.slice(0, 7);
+  }
+
   function ensureShell() {
     let root = document.getElementById('coachRoot');
     if (root) return root;
@@ -235,10 +335,10 @@ window.DLAssistant = (function () {
     root.className = 'coach-root';
     root.innerHTML =
       '<div class="coach-backdrop" id="coachBackdrop" hidden></div>' +
-      '<div class="coach-panel" id="coachPanel" hidden role="dialog" aria-modal="true" aria-label="An · Lern-Coach"></div>' +
+      '<div class="coach-panel" id="coachPanel" hidden role="dialog" aria-modal="true" aria-label="An · Deine Lernassistentin"></div>' +
       '<div class="coach-dock" id="coachDock">' +
         '<button type="button" class="coach-bubble" id="coachBubble" hidden></button>' +
-        '<button type="button" class="coach-fab" id="coachFab" aria-label="An · Lern-Coach öffnen" aria-expanded="false">' +
+        '<button type="button" class="coach-fab" id="coachFab" aria-label="An · Deine Lernassistentin öffnen" aria-expanded="false">' +
           '<span class="coach-fab-ico" id="coachFabIco">' + renderAvatar(fabMood) + '</span>' +
           '<span class="coach-fab-dot" id="coachFabDot" hidden></span>' +
         '</button>' +
@@ -274,7 +374,7 @@ window.DLAssistant = (function () {
     const fab = document.getElementById('coachFab');
     if (!bubble || panelOpen) return;
     bubble.innerHTML =
-      '<span class="coach-bubble-name">An</span>' +
+      '<span class="coach-bubble-name">An · Deine Lernassistentin</span>' +
       '<span class="coach-bubble-txt">' + esc(text) + '</span>' +
       (showVi && viSub ? '<small>' + esc(viSub) + '</small>' : '');
     bubble.hidden = false;
@@ -304,33 +404,83 @@ window.DLAssistant = (function () {
   function openPanel(tab) {
     ensureShell();
     hideBubble();
+    isClosing = false;
     panelOpen = true;
     if (tab) activeTab = tab;
+    if (activeTab === 'onboard' && !draftProfile.name) {
+      draftProfile.name = getDisplayName();
+    }
     const panel = document.getElementById('coachPanel');
     const backdrop = document.getElementById('coachBackdrop');
     const fab = document.getElementById('coachFab');
-    if (panel) panel.hidden = false;
-    if (backdrop) backdrop.hidden = false;
+    if (panel) {
+      panel.classList.remove('is-flying-out');
+      panel.style.transform = '';
+      panel.style.opacity = '';
+      panel.hidden = false;
+    }
+    if (backdrop) {
+      backdrop.style.opacity = '';
+      backdrop.hidden = false;
+    }
     if (fab) fab.setAttribute('aria-expanded', 'true');
     if (!rowsLoaded) refreshActivity();
     renderPanel();
   }
 
   function closePanel() {
+    if (!panelOpen || isClosing) return;
     stopSpeak();
+    isClosing = true;
     panelOpen = false;
+
     const panel = document.getElementById('coachPanel');
     const backdrop = document.getElementById('coachBackdrop');
     const fab = document.getElementById('coachFab');
-    if (panel) {
-      panel.hidden = true;
-      panel.classList.remove('is-welcome-modal');
-    }
-    if (backdrop) {
-      backdrop.hidden = true;
-      backdrop.classList.remove('is-strong');
-    }
     if (fab) fab.setAttribute('aria-expanded', 'false');
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!panel || !fab || reduceMotion) {
+      if (panel) { panel.hidden = true; panel.classList.remove('is-welcome-modal'); }
+      if (backdrop) { backdrop.hidden = true; backdrop.classList.remove('is-strong'); }
+      isClosing = false;
+      return;
+    }
+
+    // Fly smoothly from current position (center modal or popover) into An's corner avatar
+    const pRect = panel.getBoundingClientRect();
+    const fRect = fab.getBoundingClientRect();
+    const dx = (fRect.left + fRect.width / 2) - (pRect.left + pRect.width / 2);
+    const dy = (fRect.top + fRect.height / 2) - (pRect.top + pRect.height / 2);
+    const isModal = panel.classList.contains('is-welcome-modal');
+
+    panel.classList.add('is-flying-out');
+    if (backdrop) backdrop.style.opacity = '0';
+    requestAnimationFrame(() => {
+      panel.style.transform = isModal
+        ? 'translate(calc(-50% + ' + Math.round(dx) + 'px), calc(-50% + ' + Math.round(dy) + 'px)) scale(0.12)'
+        : 'translate(' + Math.round(dx) + 'px, ' + Math.round(dy) + 'px) scale(0.12)';
+      panel.style.opacity = '0';
+    });
+
+    setTimeout(() => {
+      panel.hidden = true;
+      panel.classList.remove('is-welcome-modal', 'is-flying-out');
+      panel.style.transform = '';
+      panel.style.opacity = '';
+      if (backdrop) {
+        backdrop.hidden = true;
+        backdrop.style.opacity = '';
+        backdrop.classList.remove('is-strong');
+      }
+      isClosing = false;
+      if (fab) {
+        fab.classList.remove('is-catch');
+        void fab.offsetWidth;
+        fab.classList.add('is-catch');
+        setTimeout(() => fab.classList.remove('is-catch'), 400);
+      }
+    }, 320);
   }
 
   function navigateToSkill(areaKey, level) {
@@ -385,10 +535,13 @@ window.DLAssistant = (function () {
           '<div class="coach-ob-hero">' +
             '<span class="coach-ob-av">' + renderAvatar('neutral') + '</span>' +
             '<h2>Hallo, ich bin An!</h2>' +
-            '<p>Deine Lernbegleiterin bei Deutsch-Lernen. Welches Niveau hast du aktuell?' +
-              viLine('Xin chào, mình là An — trợ lý học tập của bạn tại Deutsch-Lernen. Trình độ tiếng Đức hiện tại của bạn ở mức nào?') +
+            '<p>Deine Lernassistentin bei Deutsch-Lernen. Wie darf ich dich nennen, und welches Niveau hast du aktuell?' +
+              viLine('Xin chào, mình là An — trợ lý học tiếng Đức của bạn. Mình có thể gọi bạn là gì và trình độ hiện tại của bạn ở mức nào?') +
             '</p>' +
             stepDots +
+          '</div>' +
+          '<div class="coach-name-field">' +
+            '<input type="text" class="coach-name-inp" id="coachNameInp" maxlength="32" value="' + esc(draftProfile.name || '') + '" placeholder="Wie darf ich dich nennen? (optional)">' +
           '</div>' +
           '<div class="coach-chips is-center">' +
             ['A1', 'A2', 'B1', 'B2', 'Unsicher'].map(lv =>
@@ -405,11 +558,12 @@ window.DLAssistant = (function () {
       );
     }
     if (onboardStep === 1) {
+      const nm = draftProfile.name ? ', ' + esc(draftProfile.name) : '';
       return (
         '<div class="coach-ob-wrap">' +
           '<div class="coach-ob-hero">' +
             '<span class="coach-ob-av">' + renderAvatar('thinking') + '</span>' +
-            '<h2>Was ist dein Hauptziel?</h2>' +
+            '<h2>Was ist dein Hauptziel' + nm + '?</h2>' +
             '<p>So kann ich dir passende Übungen und Tipps vorschlagen.' +
               viLine('Mục tiêu chính khi học tiếng Đức của bạn là gì để An gợi ý bài tập phù hợp nhất?') +
             '</p>' +
@@ -458,11 +612,12 @@ window.DLAssistant = (function () {
 
     const lvShow = draftProfile.level === 'Unsicher' ? 'A1' : draftProfile.level;
     const skObj = SKILL_OPTIONS.find(s => s.id === draftProfile.skill) || SKILL_OPTIONS[0];
+    const nm = draftProfile.name ? ', ' + esc(draftProfile.name) : '';
     return (
       '<div class="coach-ob-wrap">' +
         '<div class="coach-ob-hero">' +
           '<span class="coach-ob-av">' + renderAvatar('thumbsup') + '</span>' +
-          '<h2>Dein Startplan steht!</h2>' +
+          '<h2>Dein Startplan steht' + nm + '!</h2>' +
           '<p>Niveau <strong>' + esc(lvShow) + '</strong> · Fokus <strong>' + esc(skObj.de) + '</strong>' +
             viLine('Lộ trình của bạn đã sẵn sàng: Trình độ ' + lvShow + ' · Ưu tiên ' + skObj.vi + '.') +
           '</p>' +
@@ -470,7 +625,7 @@ window.DLAssistant = (function () {
         (!u
           ? '<div class="coach-login-box">' +
               '<p><strong>Mit Google anmelden (empfohlen)</strong> — damit ich mir beim nächsten Besuch deinen Lernstand auf allen Geräten merke. Ohne Konto bleiben deine Angaben nur lokal auf diesem Gerät gespeichert.' +
-                viLine('Đăng nhập Google (khuyên dùng) để An nhớ trình độ và lịch sử học trên mọi thiết bị. Nếu không đăng nhập, thông tin chỉ lưu tạm trên trình duyệt/thiết bị này.') +
+                viLine('Đăng nhập Google (khuyên dùng) để An nhớ tên, trình độ và lịch sử học trên mọi thiết bị. Nếu không đăng nhập, thông tin chỉ lưu tạm trên trình duyệt/thiết bị này.') +
               '</p>' +
               '<button type="button" class="btn btn-google btn-sm" id="btnCoachGoogle">Mit Google anmelden</button>' +
             '</div>'
@@ -487,7 +642,7 @@ window.DLAssistant = (function () {
     const prof = getProfile();
     const u = getUser();
     const stat = analyzeProgress();
-    const firstName = u && u.name ? String(u.name).split(/\s+/)[0] : '';
+    const firstName = getDisplayName();
 
     if (!prof) {
       return (
@@ -509,9 +664,9 @@ window.DLAssistant = (function () {
     const goalObj = GOAL_LABELS[prof.goal] || GOAL_LABELS.basics;
 
     let greetingHtml =
-      '<strong>' + (firstName ? 'Willkommen zurück, ' + esc(firstName) + '!' : 'Hallo! Schön, dass du da bist.') + '</strong>' +
+      '<strong>' + (firstName ? 'Hallo, ' + esc(firstName) + '! Weiterlernen?' : 'Hallo! Bereit zum Weiterlernen?') + '</strong>' +
       '<div style="margin-top:4px"><span class="coach-prof-pill">' + esc(lvShow) + ' · ' + esc(goalObj.de) + '</span></div>' +
-      viLine((firstName ? 'Chào mừng ' + firstName + ' quay lại! ' : 'Chào bạn! ') + 'Mục tiêu hiện tại: ' + goalObj.vi + ' (' + lvShow + ').');
+      viLine((firstName ? 'Chào ' + firstName + '! ' : 'Chào bạn! ') + 'Mục tiêu hiện tại: ' + goalObj.vi + ' (' + lvShow + ').');
 
     let statusHtml = '';
     if (stat.last) {
@@ -582,7 +737,7 @@ window.DLAssistant = (function () {
             '</div>'
           : '') +
         '<div class="coach-mini-links">' +
-          '<button type="button" class="coach-link-btn" id="btnCoachEditProf">Ziel &amp; Niveau ändern</button>' +
+          '<button type="button" class="coach-link-btn" id="btnCoachEditProf">Name, Ziel &amp; Niveau ändern</button>' +
           (!isStandalonePwa() ? '<button type="button" class="coach-link-btn" id="btnCoachInstall">Auf Startbildschirm speichern</button>' : '') +
         '</div>' +
       '</div>'
@@ -623,6 +778,31 @@ window.DLAssistant = (function () {
     );
   }
 
+  function renderSearchBlock() {
+    const hits = runCoachSearch(searchQuery);
+    return (
+      '<div class="coach-search-wrap">' +
+        '<div class="coach-search-box">' +
+          '<span class="coach-search-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>' +
+          '<input type="search" class="coach-search-inp" id="coachSearchInp" value="' + esc(searchQuery) + '" placeholder="' + (showVi ? 'Tìm bài bằng tiếng Đức hoặc tiếng Việt …' : 'Suchen (Deutsch oder Vietnamesisch) …') + '">' +
+          (searchQuery ? '<button type="button" class="coach-search-clr" id="btnCoachSearchClr" aria-label="Löschen">✕</button>' : '') +
+        '</div>' +
+        (searchQuery.trim()
+          ? '<div class="coach-search-res">' +
+              (hits.length
+                ? hits.map((h, i) =>
+                    '<button type="button" class="coach-hit" data-chit="' + i + '">' +
+                      '<div><span class="coach-hit-title">' + esc(h.title) + '</span><span class="coach-hit-sub">' + esc(h.sub || '') + '</span></div>' +
+                      '<span class="badge">' + esc(h.level || h.kind || '') + '</span>' +
+                    '</button>'
+                  ).join('')
+                : '<div class="coach-speech-box" style="font-size:12.5px">Keine Treffer für „' + esc(searchQuery) + '“.' + viLine('Không tìm thấy kết quả phù hợp — thử từ ngắn hơn (ví dụ: quá khứ, Dativ, nghe, gia đình).') + '</div>') +
+            '</div>'
+          : '') +
+      '</div>'
+    );
+  }
+
   function renderPanel() {
     const panel = document.getElementById('coachPanel');
     const backdrop = document.getElementById('coachBackdrop');
@@ -634,20 +814,18 @@ window.DLAssistant = (function () {
     panel.classList.toggle('is-welcome-modal', isOb);
     if (backdrop) backdrop.classList.toggle('is-strong', isOb);
 
-    const headMood = isOb
-      ? (onboardStep === 3 ? 'thumbsup' : (onboardStep > 0 ? 'thinking' : 'neutral'))
-      : (activeTab === 'tip' ? 'thinking' : fabMood);
+    const headMood = activeTab === 'tip' ? 'thinking' : fabMood;
 
     panel.innerHTML =
       '<div class="coach-sheet-handle" aria-hidden="true"></div>' +
       '<div class="coach-head">' +
         '<div class="coach-head-id">' +
-          '<span class="coach-head-ico">' + renderAvatar(headMood) + '</span>' +
-          '<div><strong>An · Lern-Coach</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
+          (!isOb ? '<span class="coach-head-ico">' + renderAvatar(headMood) + '</span>' : '') +
+          '<div><strong>An · Deine Lernassistentin</strong><small>' + esc(meta.de) + (showVi ? ' · ' + esc(meta.vi) : '') + '</small></div>' +
         '</div>' +
         '<div class="coach-head-acts">' +
-          '<button type="button" class="coach-vn-btn' + (showVi ? ' is-on' : '') + '" id="btnCoachVn" title="Vietnamesisch ein-/ausblenden">' +
-            (showVi ? 'VN ausblenden' : 'VN einblenden') +
+          '<button type="button" class="coach-vn-btn' + (showVi ? ' is-on' : '') + '" id="btnCoachVn">' +
+            (showVi ? 'Vietnamesisch ausblenden' : 'Vietnamesisch einblenden') +
           '</button>' +
           '<button type="button" class="coach-x-btn" id="btnCoachClose" aria-label="Schließen">✕</button>' +
         '</div>' +
@@ -656,10 +834,11 @@ window.DLAssistant = (function () {
         ? '<div class="coach-tabs" role="tablist">' +
             '<button type="button" role="tab" aria-selected="' + (activeTab === 'plan') + '" class="' + (activeTab === 'plan' ? 'is-active' : '') + '" data-ctab="plan">Mein Plan</button>' +
             '<button type="button" role="tab" aria-selected="' + (activeTab === 'tip') + '" class="' + (activeTab === 'tip' ? 'is-active' : '') + '" data-ctab="tip">Tipp für hier</button>' +
-          '</div>'
+          '</div>' +
+          renderSearchBlock()
         : '') +
       '<div class="coach-body">' +
-        (isOb ? renderOnboardingBody() : (activeTab === 'tip' ? renderTipBody() : renderPlanBody())) +
+        (isOb ? renderOnboardingBody() : (searchQuery.trim() ? '' : (activeTab === 'tip' ? renderTipBody() : renderPlanBody()))) +
       '</div>';
 
     // Wire common buttons
@@ -681,10 +860,40 @@ window.DLAssistant = (function () {
       };
     }
     panel.querySelectorAll('[data-ctab]').forEach(b => {
-      b.onclick = () => { activeTab = b.dataset.ctab; renderPanel(); };
+      b.onclick = () => { activeTab = b.dataset.ctab; searchQuery = ''; renderPanel(); };
     });
 
-    // Wire onboarding buttons
+    // Wire search bar
+    const sInp = document.getElementById('coachSearchInp');
+    if (sInp) {
+      sInp.oninput = e => {
+        searchQuery = e.target.value;
+        const pos = sInp.selectionStart;
+        renderPanel();
+        const fresh = document.getElementById('coachSearchInp');
+        if (fresh) { fresh.focus(); try { fresh.setSelectionRange(pos, pos); } catch (er) {} }
+      };
+    }
+    const sClr = document.getElementById('btnCoachSearchClr');
+    if (sClr) sClr.onclick = () => { searchQuery = ''; renderPanel(); };
+    const hits = searchQuery.trim() ? runCoachSearch(searchQuery) : [];
+    panel.querySelectorAll('[data-chit]').forEach(b => {
+      b.onclick = () => {
+        const hit = hits[Number(b.dataset.chit)];
+        if (hit && typeof hit.action === 'function') {
+          searchQuery = '';
+          hit.action();
+          closePanel();
+        }
+      };
+    });
+
+    // Wire onboarding buttons & name input
+    const nameInp = document.getElementById('coachNameInp');
+    if (nameInp) {
+      nameInp.oninput = e => { draftProfile.name = e.target.value.slice(0, 32); };
+      nameInp.onkeydown = e => { if (e.key === 'Enter') { onboardStep = 1; renderPanel(); } };
+    }
     panel.querySelectorAll('[data-ob-lv]').forEach(b => {
       b.onclick = () => { draftProfile.level = b.dataset.obLv; renderPanel(); };
     });
@@ -712,6 +921,7 @@ window.DLAssistant = (function () {
     const bFin = document.getElementById('btnCoachFinish');
     if (bFin) {
       bFin.onclick = async () => {
+        draftProfile.name = String(draftProfile.name || '').trim();
         if (window.DLTracking && window.DLTracking.saveProfile) {
           await window.DLTracking.saveProfile(draftProfile);
         }
@@ -736,7 +946,7 @@ window.DLAssistant = (function () {
     if (bEditProf) {
       bEditProf.onclick = () => {
         const cur = getProfile();
-        if (cur) draftProfile = { level: cur.level || 'A2', goal: cur.goal || 'basics', skill: cur.skill || 'grammatik' };
+        if (cur) draftProfile = { name: cur.name || getDisplayName(), level: cur.level || 'A2', goal: cur.goal || 'basics', skill: cur.skill || 'grammatik' };
         onboardStep = 0;
         activeTab = 'onboard';
         renderPanel();
@@ -748,7 +958,7 @@ window.DLAssistant = (function () {
     }
     const bInstall = document.getElementById('btnCoachInstall');
     if (bInstall && apiRef && apiRef.openQrAppModal) {
-      bInstall.onclick = () => { closePanel(); apiRef.openQrAppModal(); };
+      bInstall.onclick = () => { closePanel(); setTimeout(() => apiRef.openQrAppModal(), 340); };
     }
     const bSpeak = document.getElementById('btnCoachSpeak');
     if (bSpeak) bSpeak.onclick = () => speakText(bSpeak.dataset.speak);
@@ -803,7 +1013,7 @@ window.DLAssistant = (function () {
     if (!urlOrHtml) return;
     customAvatarHtml = String(urlOrHtml).trim().startsWith('<')
       ? urlOrHtml
-      : '<img src="' + esc(urlOrHtml) + '" alt="An · Lern-Coach" class="coach-av-img">';
+      : '<img src="' + esc(urlOrHtml) + '" alt="An · Deine Lernassistentin" class="coach-av-img">';
     const ico = document.getElementById('coachFabIco');
     if (ico) ico.innerHTML = renderAvatar(fabMood);
     if (panelOpen) renderPanel();
@@ -820,7 +1030,6 @@ window.DLAssistant = (function () {
       });
     }
 
-    // First-visit centered welcome modal OR returning logged-in bubble greeting
     setTimeout(() => {
       const prof = getProfile();
       let dismissed = false;
@@ -830,9 +1039,8 @@ window.DLAssistant = (function () {
         openPanel('onboard');
       } else if (prof) {
         refreshActivity();
-        const u = getUser();
-        if (u) {
-          const fname = u.name ? String(u.name).split(/\s+/)[0] : '';
+        const fname = getDisplayName();
+        if (getUser() || fname) {
           showBubble(
             fname ? 'Hallo, ' + fname + '! Weiterlernen?' : 'Willkommen zurück! Weiterlernen?',
             'Xem tiến độ & gợi ý học hôm nay'
