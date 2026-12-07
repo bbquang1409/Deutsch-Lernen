@@ -94,7 +94,10 @@
     });
     const exact = best.cost === 0;
     const sameBag = !!best.sameBag;
-    const p = exact ? 1 : ((sameBag || best.cost <= 2) ? 0.5 : 0);
+    const maxLen = Math.max(best.vt.length, t.length);
+    const lcsRatio = maxLen ? (best.r.len / maxLen) : 0;
+    const longPartial = best.vt.length >= 8 && lcsRatio >= 0.75;
+    const p = exact ? 1 : ((sameBag || best.cost <= 2 || longPartial) ? 0.5 : 0);
     const orig = String(text).trim().replace(/[„“”"'’.,!?;:()]/g, ' ').split(/\s+/).filter(Boolean);
     const mv = best.v.replace(/[„“”"'’.,!?;:()]/g, ' ').split(/\s+/).filter(Boolean);
     const caseNote = exact && orig.join(' ') !== mv.join(' ');
