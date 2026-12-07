@@ -406,7 +406,7 @@ window.DLAssistant = (function () {
         '<button type="button" class="coach-bubble" id="coachBubble" hidden></button>' +
         '<button type="button" class="coach-fab" id="coachFab" aria-label="An · Deine Lernassistentin öffnen" aria-expanded="false">' +
           '<span class="coach-fab-ico" id="coachFabIco">' + renderAvatar(fabMood) + '</span>' +
-          '<span class="coach-fab-dot" id="coachFabDot" hidden></span>' +
+          '<span class="coach-fab-dot" id="coachFabDot" title="An ist verfügbar"></span>' +
         '</button>' +
       '</div>';
     document.body.appendChild(root);
@@ -461,10 +461,8 @@ window.DLAssistant = (function () {
   function hideBubble() {
     clearTimeout(nudgeTimer);
     const bubble = document.getElementById('coachBubble');
-    const dot = document.getElementById('coachFabDot');
     const fab = document.getElementById('coachFab');
     if (bubble) bubble.hidden = true;
-    if (dot) dot.hidden = true;
     if (fab) fab.classList.remove('is-nudge');
   }
 
@@ -1024,11 +1022,7 @@ window.DLAssistant = (function () {
       renderPanel();
       return;
     }
-    const dot = document.getElementById('coachFabDot');
-    if (key === 'hub') {
-      if (dot) dot.hidden = true;
-      return;
-    }
+    if (key === 'hub') return;
     if ((key === 'merkbox' || key === 'results') && getSavedCount() >= 10 && key !== lastNudgedKey) {
       lastNudgedKey = key;
       const cnt = getSavedCount();
@@ -1042,7 +1036,7 @@ window.DLAssistant = (function () {
       if (['grammatik', 'raetsel', 'lesen', 'schreiben'].includes(key)) {
         setMood('thinking', 6500);
       }
-      showBubble('Anleitung & Tipp: ' + meta.de + ' →', 'Mẹo học ' + meta.vi + ' (bấm để xem)', 7000);
+      showBubble(meta.de + ' →', 'Mẹo học ' + meta.vi, 7000);
     }
   }
 
