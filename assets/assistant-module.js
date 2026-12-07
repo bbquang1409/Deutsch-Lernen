@@ -324,13 +324,14 @@ window.DLAssistant = (function () {
     return root;
   }
 
-  function showBubble(text, viSub) {
+  function showBubble(text, viSub, durationMs) {
+    ensureShell();
     const bubble = document.getElementById('coachBubble');
     const dot = document.getElementById('coachFabDot');
     const fab = document.getElementById('coachFab');
     if (!bubble || panelOpen) return;
     bubble.innerHTML =
-      '<span class="coach-bubble-name">An · Deine Lernassistentin</span>' +
+      '<span class="coach-bubble-name">An · Tipp</span>' +
       '<span class="coach-bubble-txt">' + esc(text) + '</span>' +
       (showVi && viSub ? '<small>' + esc(viSub) + '</small>' : '');
     bubble.hidden = false;
@@ -344,7 +345,7 @@ window.DLAssistant = (function () {
     nudgeTimer = setTimeout(() => {
       bubble.hidden = true;
       if (fab) fab.classList.remove('is-nudge');
-    }, 5200);
+    }, durationMs || 7000);
   }
 
   function hideBubble() {
@@ -440,6 +441,8 @@ window.DLAssistant = (function () {
   function navigateToSkill(areaKey, level) {
     if (!apiRef) return;
     const lv = ['A1', 'A2', 'B1', 'B2'].includes(level) ? level : 'A1';
+    lastNudgedKey = '';
+    closePanel();
     if (areaKey === 'grammatik') {
       apiRef.st.gramLevel = lv;
       apiRef.go('grammatik');
@@ -462,7 +465,7 @@ window.DLAssistant = (function () {
     } else {
       apiRef.go('hub');
     }
-    closePanel();
+    setTimeout(() => onViewChange(apiRef.st.view), 420);
   }
 
   function speechRow(innerHtml, mood) {
@@ -486,13 +489,12 @@ window.DLAssistant = (function () {
     if (onboardStep === 0) {
       return (
         '<div class="coach-ob-wrap">' +
-          '<div class="coach-ob-hero">' +
-            '<span class="coach-ob-av">' + renderAvatar('neutral') + '</span>' +
-            '<h2>Hallo, ich bin An!</h2>' +
-            '<p class="coach-ob-role">Deine Assistentin bei Deutsch-Lernen' +
-              viLine('Mình là An – trợ lý học tiếng Đức của bạn') +
-            '</p>' +
-            stepDots +
+          '<div class="coach-ob-banner">' +
+            '<span class="coach-ob-rect">' + renderAvatar('neutral') + '</span>' +
+            '<div class="coach-ob-banner-txt">' +
+              '<h2>Hallo, ich bin An – deine Assistentin hier.</h2>' +
+              viLine('Xin chào, mình là An – trợ lý học tiếng Đức của bạn tại đây.') +
+            '</div>' +
           '</div>' +
           '<div class="coach-ob-qblock">' +
             '<label class="coach-ob-label" for="coachNameInp">Wie darf ich dich nennen?' +
@@ -518,6 +520,7 @@ window.DLAssistant = (function () {
             '<button type="button" class="coach-btn-ghost" id="btnCoachSkip">Später</button>' +
             '<button type="button" class="coach-btn-glow" id="btnCoachNext0">Weiter →</button>' +
           '</div>' +
+          stepDots +
         '</div>'
       );
     }
@@ -525,10 +528,12 @@ window.DLAssistant = (function () {
       const nm = draftProfile.name ? ', ' + esc(draftProfile.name) : '';
       return (
         '<div class="coach-ob-wrap">' +
-          '<div class="coach-ob-hero">' +
-            '<span class="coach-ob-av">' + renderAvatar('thinking') + '</span>' +
-            '<h2>Was ist dein Hauptziel' + nm + '?</h2>' +
-            stepDots +
+          '<div class="coach-ob-banner">' +
+            '<span class="coach-ob-rect">' + renderAvatar('thinking') + '</span>' +
+            '<div class="coach-ob-banner-txt">' +
+              '<h2>Was ist dein Hauptziel' + nm + '?</h2>' +
+              viLine('Mục tiêu chính khi học tiếng Đức của bạn là gì?') +
+            '</div>' +
           '</div>' +
           '<div class="coach-stack">' +
             Object.keys(GOAL_LABELS).map(k =>
@@ -542,16 +547,19 @@ window.DLAssistant = (function () {
             '<button type="button" class="coach-btn-ghost" id="btnCoachBack1">← Zurück</button>' +
             '<button type="button" class="coach-btn-glow" id="btnCoachNext1">Weiter →</button>' +
           '</div>' +
+          stepDots +
         '</div>'
       );
     }
     if (onboardStep === 2) {
       return (
         '<div class="coach-ob-wrap">' +
-          '<div class="coach-ob-hero">' +
-            '<span class="coach-ob-av">' + renderAvatar('thinking') + '</span>' +
-            '<h2>Womit möchtest du starten?</h2>' +
-            stepDots +
+          '<div class="coach-ob-banner">' +
+            '<span class="coach-ob-rect">' + renderAvatar('thinking') + '</span>' +
+            '<div class="coach-ob-banner-txt">' +
+              '<h2>Womit möchtest du starten?</h2>' +
+              viLine('Bạn muốn cải thiện kỹ năng nào trước tiên?') +
+            '</div>' +
           '</div>' +
           '<div class="coach-chips is-center">' +
             SKILL_OPTIONS.map(s =>
@@ -564,6 +572,7 @@ window.DLAssistant = (function () {
             '<button type="button" class="coach-btn-ghost" id="btnCoachBack2">← Zurück</button>' +
             '<button type="button" class="coach-btn-glow" id="btnCoachFinish">Startplan erstellen ✓</button>' +
           '</div>' +
+          stepDots +
         '</div>'
       );
     }
@@ -573,12 +582,13 @@ window.DLAssistant = (function () {
     const nm = draftProfile.name ? ', ' + esc(draftProfile.name) : '';
     return (
       '<div class="coach-ob-wrap">' +
-        '<div class="coach-ob-hero">' +
-          '<span class="coach-ob-av">' + renderAvatar('thumbsup') + '</span>' +
-          '<h2>Dein Startplan steht' + nm + '!</h2>' +
-          '<p>Niveau <strong>' + esc(lvShow) + '</strong> · Fokus <strong>' + esc(skObj.de) + '</strong>' +
+        '<div class="coach-ob-banner">' +
+          '<span class="coach-ob-rect">' + renderAvatar('thumbsup') + '</span>' +
+          '<div class="coach-ob-banner-txt">' +
+            '<h2>Dein Startplan steht' + nm + '!</h2>' +
+            '<p style="margin:3px 0 0;font-size:12.5px">Niveau <strong>' + esc(lvShow) + '</strong> · Fokus <strong>' + esc(skObj.de) + '</strong></p>' +
             viLine('Trình độ ' + lvShow + ' · Ưu tiên ' + skObj.vi) +
-          '</p>' +
+          '</div>' +
         '</div>' +
         (!u
           ? '<div class="coach-glass-card">' +
@@ -675,7 +685,8 @@ window.DLAssistant = (function () {
       return '<div class="coach-msg">' + speechRow('<strong>Wähle einen Lernbereich</strong><div class="coach-sub-stat">Dann gebe ich dir den passenden Tipp!</div>', 'thinking') + '</div>';
     }
 
-    const topDos = (g.dos || []).slice(0, 2);
+    const dos = (g.dos || []).slice(0, 3);
+    const donts = (g.donts || []).slice(0, 2);
     return (
       '<div class="coach-msg">' +
         speechRow(
@@ -686,7 +697,8 @@ window.DLAssistant = (function () {
         ) +
         '<div class="coach-glass-card">' +
           '<ul class="coach-compact-list">' +
-            topDos.map(d => '<li>✓ ' + esc(d) + '</li>').join('') +
+            dos.map(d => '<li>✓ ' + esc(d) + '</li>').join('') +
+            donts.map(d => '<li class="is-avoid">✕ ' + esc(d) + '</li>').join('') +
             (g.tip ? '<li><strong>Tipp:</strong> ' + esc(g.tip) + '</li>' : '') +
           '</ul>' +
         '</div>' +
@@ -898,24 +910,30 @@ window.DLAssistant = (function () {
   function onViewChange(view) {
     currentView = view || 'hub';
     const key = resolveAreaKey(currentView);
+    ensureShell();
     if (panelOpen) {
       renderPanel();
+      return;
+    }
+    const dot = document.getElementById('coachFabDot');
+    if (key === 'hub') {
+      if (dot) dot.hidden = true;
       return;
     }
     if ((key === 'merkbox' || key === 'results') && getSavedCount() >= 10 && key !== lastNudgedKey) {
       lastNudgedKey = key;
       const cnt = getSavedCount();
-      setMood('surprised', 5500);
-      showBubble('Oh, schon ' + cnt + ' Einträge zum Wiederholen!', 'Ồ, đã có ' + cnt + ' mục lưu chờ ôn rồi đó!');
+      setMood('surprised', 6500);
+      showBubble('Oh, schon ' + cnt + ' Einträge zum Wiederholen!', 'Ồ, đã có ' + cnt + ' mục lưu chờ ôn!', 7000);
       return;
     }
-    if (key !== 'hub' && key !== lastNudgedKey) {
+    if (key !== lastNudgedKey) {
       lastNudgedKey = key;
       const meta = AREA_META[key] || AREA_META.hub;
       if (['grammatik', 'raetsel', 'lesen', 'schreiben'].includes(key)) {
-        setMood('thinking', 5200);
+        setMood('thinking', 6500);
       }
-      showBubble('Tipp für ' + meta.de + ' →', 'Mẹo học ' + meta.vi);
+      showBubble('Anleitung & Tipp: ' + meta.de + ' →', 'Mẹo học ' + meta.vi + ' (bấm để xem)', 7000);
     }
   }
 
@@ -967,12 +985,19 @@ window.DLAssistant = (function () {
         openPanel('onboard');
       } else if (prof) {
         refreshActivity();
-        const fname = getDisplayName();
-        if (getUser() || fname) {
-          showBubble(
-            fname ? 'Hallo, ' + fname + '! Weiterlernen?' : 'Hallo! Weiterlernen?',
-            'Xem tiến độ & gợi ý học hôm nay'
-          );
+        const curKey = resolveAreaKey(currentView);
+        if (curKey !== 'hub') {
+          lastNudgedKey = '';
+          onViewChange(currentView);
+        } else {
+          const fname = getDisplayName();
+          if (getUser() || fname) {
+            showBubble(
+              fname ? 'Hallo, ' + fname + '! Weiterlernen?' : 'Hallo! Weiterlernen?',
+              'Xem tiến độ & gợi ý học hôm nay',
+              6000
+            );
+          }
         }
       }
     }, 650);
