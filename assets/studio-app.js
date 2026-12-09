@@ -692,7 +692,8 @@
       results.push({ kind: 'Grammatik', level: 'A2–B2', title: 'Trennbare Präfixe (10 Grundrichtungen)', sub: 'Visuelle Übersicht, Raum-Diagramme & Vergleich', action: () => go('gram-praefixe') });
     }
     if ('redewendungen ausdrücke umgangssprache idiome'.includes(q) || q.includes('redewendung')) {
-      results.push({ kind: 'Wortschatz', level: 'B2–C1', title: 'Redewendungen & Ausdrücke', sub: '51 authentische Ausdrücke mit Beispielen', action: () => go('wort-redewendungen') });
+      const rwCnt = (window.DL_REDEWENDUNGEN || []).length;
+      results.push({ kind: 'Wortschatz', level: 'B1–C1', title: 'Redewendungen & Ausdrücke', sub: rwCnt + ' Redewendungen in 9 Themen mit Lernkarten', action: () => go('wort-redewendungen') });
     }
     const gramVisible = canSeeC1() ? GRAM : GRAM.filter(g => g.level !== 'C1');
     for (const g of gramVisible) {
@@ -1864,7 +1865,7 @@
       { view: 'wort-redemittel', levels: ['B2', 'C1'], badge: 'B2–C1 · 64 Sätze', title: 'Redemittel für Diskussionen', sub: 'Meinung äußern, zustimmen, widersprechen, begründen' },
       { view: 'wort-umgang', levels: ['B2', 'C1'], badge: 'B2–C1 · 64 Paare', title: 'Umgangssprache vs. Gehoben', sub: 'Alltagssprache direkt neben Beruf & Prüfungssprache' },
       { view: 'wort-leiter', levels: ['B1', 'B2', 'C1'], badge: 'B1→B2→C1 · 129 Stufen', title: 'Wortschatz-Leiter', sub: 'Ausdruck systematisch von B1 über B2 bis C1 steigern' },
-      { view: 'wort-redewendungen', levels: ['B2', 'C1'], badge: 'B2–C1 · 51 Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: 'Authentische Alltagssprache & Idiome mit Deutsch-Deutsch-Erklärung & Beispielen' }
+      { view: 'wort-redewendungen', levels: ['B1', 'B2', 'C1'], badge: 'B1–C1 · ' + (window.DL_REDEWENDUNGEN || []).length + ' Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: '9 Themen mit De–De-Lernkarten, Beispielen & Quiz' }
     ];
     const shownExtras = extras.filter(ex => ex.levels.includes(st.wortLevel));
 
@@ -1955,27 +1956,35 @@
 
         body =
           '<div class="work-top">' +
-            '<span class="kicker">Karte ' + (idx + 1) + ' / ' + t.words.length + '</span>' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-              '<button type="button" class="btn btn-sm' + (pinned ? ' is-pinned' : '') + '" id="btnPinW">' + (pinned ? '★ Gemerkt' : '☆ Merken') + '</button>' +
-              '<button type="button" class="btn btn-soft btn-sm" id="btnToList">Listenansicht</button>' +
-            '</div>' +
+            '<span class="kicker tabular-nums">Karte ' + (idx + 1) + ' / ' + t.words.length + '</span>' +
+            '<button type="button" class="btn btn-soft btn-sm" id="btnToList">Listenansicht</button>' +
           '</div>' +
-          '<div class="word-stage">' +
-            (w.art ? '<div class="word-art">' + esc(w.art) + '</div>' : '') +
-            '<h2 class="word-main">' + esc(w.word) + '</h2>' +
-            (w.def ? '<div class="word-def">' + esc(w.def) + '</div>' : '') +
-            (w.vn ? '<div class="vn-slot' + (wortVnOpen ? ' is-open' : '') + '">' + esc(w.vn) + '</div>' : '') +
-            '<div class="inline-actions">' +
-              '<button type="button" class="btn btn-soft btn-sm" id="btnSpeakW">🔊 Anhören</button>' +
-              (w.vn ? '<button type="button" class="btn btn-sm" id="btnToggleVn">' + (wortVnOpen ? 'Bedeutung ausblenden' : 'Bedeutung einblenden') + '</button>' : '') +
-            '</div>' +
-          '</div>' +
-          '<div class="work-foot">' +
-            '<button type="button" class="btn btn-sm" id="btnPrevW"' + (idx === 0 ? ' disabled' : '') + '>← Zurück</button>' +
-            (idx < t.words.length - 1
-              ? '<button type="button" class="btn btn-primary" id="btnNextW">Nächstes Wort →</button>'
-              : '<button type="button" class="btn btn-primary" id="btnToWDrill">Weiter: Verstehen →</button>') +
+          '<div class="fc-deck">' +
+            '<button type="button" class="fc-nav-rail" id="btnPrevW" aria-label="Vorherige Karte"' + (idx === 0 ? ' disabled' : '') + '>' +
+              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>' +
+            '</button>' +
+            '<article class="fc-card">' +
+              '<div class="fc-card-top">' +
+                '<span class="fc-meta-plain tabular-nums">' + esc(t.level) + ' · ' + (idx + 1) + ' / ' + t.words.length + '</span>' +
+                '<div class="fc-card-tools">' +
+                  '<button type="button" class="fc-icon-btn" id="btnSpeakW" aria-label="Anhören" title="Anhören">🔊</button>' +
+                  '<button type="button" class="fc-icon-btn' + (pinned ? ' is-pinned' : '') + '" id="btnPinW">' + (pinned ? '★ Gemerkt' : '☆ Merken') + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="fc-card-body">' +
+                (w.art ? '<div class="fc-art">' + esc(w.art) + '</div>' : '') +
+                '<h2 class="fc-term">' + esc(w.word) + '</h2>' +
+                (w.def ? '<p class="fc-def-plain">' + esc(w.def) + '</p>' : '') +
+                (w.vn && wortVnOpen ? '<div class="fc-vn-plain"><div class="fc-vn-main">' + esc(w.vn) + '</div></div>' : '') +
+              '</div>' +
+              '<div class="fc-card-foot">' +
+                (w.vn ? '<button type="button" class="fc-link-btn" id="btnToggleVn">' + (wortVnOpen ? 'Bedeutung ausblenden' : 'Bedeutung einblenden') + '</button>' : '<span></span>') +
+                (idx === t.words.length - 1 ? '<button type="button" class="btn btn-primary btn-sm" id="btnToWDrill">Weiter: Verstehen →</button>' : '<span></span>') +
+              '</div>' +
+            '</article>' +
+            '<button type="button" class="fc-nav-rail" id="btnNextW" aria-label="Nächste Karte"' + (idx >= t.words.length - 1 ? ' disabled' : '') + '>' +
+              '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>' +
+            '</button>' +
           '</div>';
       } else {
         const q = st.wortListFilter.trim().toLowerCase();
@@ -2093,7 +2102,7 @@
         $('btnSpeakW').onclick = () => speakDe(fullWord(w));
         const tvn = $('btnToggleVn'); if (tvn) tvn.onclick = () => { wortVnOpen = !wortVnOpen; render(); };
         $('btnPrevW').onclick = () => { if (st.wortCardIdx > 0) { st.wortCardIdx--; wortVnOpen = false; save(); render(); } };
-        const nw = $('btnNextW'); if (nw) nw.onclick = () => { st.wortCardIdx++; wortVnOpen = false; save(); render(); };
+        const nw = $('btnNextW'); if (nw) nw.onclick = () => { if (st.wortCardIdx < t.words.length - 1) { st.wortCardIdx++; wortVnOpen = false; save(); render(); } };
         const wd = $('btnToWDrill'); if (wd) wd.onclick = () => { st.wortTab = 'drill'; save(); render(); };
       } else {
         $('btnListVn').onclick = () => { wortListShowVn = !wortListShowVn; render(); };
@@ -2688,7 +2697,7 @@
 
   /* ── DISPATCH ─────────────────────────────────────────────────────────── */
   function moduleApi() {
-    return { st, esc, app: $('app'), save, go, render, syncChrome, addMerk, speakDe, showToast, openWortCrossword: id => openWortTopic(id, 0, 'kreuzwort') };
+    return { st, esc, app: $('app'), save, go, render, syncChrome, addMerk, removeMerk, isInMerk, speakDe, showToast, openWortCrossword: id => openWortTopic(id, 0, 'kreuzwort') };
   }
 
   function openAreaStart(area) {
@@ -2719,7 +2728,7 @@
 
   function renderSonstiges() {
     const items = [
-      { view: 'wort-redewendungen', tile: 'RW', badge: 'B2 · 51 Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: 'Authentische Alltagssprache & Idiome mit Deutsch-Deutsch-Erklärung, Beispielen & Übersetzung auf Klick.' },
+      { view: 'wort-redewendungen', tile: 'RW', badge: 'B1–C1 · ' + (window.DL_REDEWENDUNGEN || []).length + ' Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: '9 Themen mit De–De-Lernkarten, Kontextbeispielen, Quiz & Übersetzung auf Klick.' },
       { view: 'wort-leiter', tile: '↑', badge: 'B1–B2 · 129 Stufen', title: 'Wortschatz-Leiter', sub: 'Ausdruck systematisch von der Grundform zu gehobenen Synonymen steigern.' },
       { view: 'wort-umgang', tile: '⇄', badge: 'B2 · 64 Satzpaare', title: 'Umgangssprache vs. Gehoben', sub: 'Alltagssprache direkt im Vergleich zu Beruf & Prüfungssprache mit Audio.' },
       { view: 'wort-redemittel', tile: '💬', badge: 'B2 · 64 Sätze', title: 'Redemittel für Diskussionen', sub: 'Meinung äußern, zustimmen, widersprechen, begründen — sortiert nach Sprechfunktion.' }
@@ -2760,6 +2769,8 @@
     if (window.DLPhonetikModule && !st.view.startsWith('phon')) window.DLPhonetikModule.stopAudio();
     if (window.DLShadowingModule && st.view !== 'shadowing-lesson') window.DLShadowingModule.stopAll();
     if (window.DLRaetselModule && st.view !== 'raetsel-wordle') window.DLRaetselModule.detachKeys();
+    if (window.DLWortExtra && window.DLWortExtra.detachKeys && st.view !== 'wort-redewendungen') window.DLWortExtra.detachKeys();
+    if (window.DLRWModule && window.DLRWModule.detachKeys && st.view !== 'wort-redewendungen') window.DLRWModule.detachKeys();
 
     const isFocusTask = ['gram-topic', 'wort-topic', 'schr-task', 'merkbox', 'shadowing-lesson', 'raetsel-item', 'raetsel-wordle', 'raetsel-conn', 'raetsel-komposita', 'raetsel-kuckucksei', 'hoer-stage', 'hoer-unit', 'hoer-story', 'diktat-lesson', 'hoer-exam', 'hoer-exam-a2b1'].includes(st.view);
     $('app').classList.toggle('is-focus-task', isFocusTask);
@@ -2774,7 +2785,9 @@
     else if (st.view === 'gram-lab') renderGramLab();
     else if (st.view === 'wortschatz') renderWortList();
     else if (st.view === 'wort-topic') renderWortTopic();
-    else if (['wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen'].includes(st.view) && window.DLWortExtra) {
+    else if (st.view === 'wort-redewendungen' && window.DLRWModule) {
+      window.DLRWModule.render(moduleApi());
+    } else if (['wort-a2test', 'wort-redemittel', 'wort-umgang', 'wort-leiter', 'wort-redewendungen'].includes(st.view) && window.DLWortExtra) {
       window.DLWortExtra.renderStandalone(st.view, moduleApi());
     } else if (st.view === 'schreiben') renderSchrList();
     else if (st.view === 'schr-task') renderSchrTask();

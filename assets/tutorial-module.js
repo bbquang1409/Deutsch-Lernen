@@ -364,7 +364,7 @@ window.DLTutorial = (function () {
         { de: 'Nutze die Redemittel-Sammlung gezielt vor mündlichen B2-Prüfungen oder Forumsbeiträgen.', vi: 'Dùng bộ Redemittel ngay trước khi luyện viết bài luận hoặc luyện thi nói B2.' }
       ],
       donts: [
-        { de: 'Versuche nicht, alle 50 Redewendungen auf einmal auswendig zu lernen.', vi: 'Đừng cố học thuộc cả 50 thành ngữ trong một ngày.' }
+        { de: 'Versuche nicht, alle Redewendungen auf einmal auswendig zu lernen — arbeite Thema für Thema mit den Lernkarten.', vi: 'Đừng cố học thuộc hết thành ngữ trong một ngày — hãy ôn theo từng chủ đề bằng chế độ Flashcard.' }
       ],
       tip: 'Die Wortschatz-Leiter zeigt dir, wie du einfache A2-Wörter (z. B. „gut“, „machen“) elegant auf B2-Niveau hebst.',
       tipVi: 'Wortschatz-Leiter chỉ cách nâng cấp từ đơn giản A2 (như „gut“, „machen“) lên cách diễn đạt đắt giá ở B2.'

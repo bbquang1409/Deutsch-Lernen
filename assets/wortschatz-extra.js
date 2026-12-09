@@ -46,11 +46,62 @@ window.DLWortExtra = (function () {
     umgTheme: 'Alle',
     leiterSearch: '',
     leiterShowVn: false,
-    rwTab: 'Alle',
+    rwMode: 'cards',         // cards | list | quiz
+    rwTopic: 'Alle',
+    rwLevel: 'Alle',         // Alle | B2C1 | B1
     rwSearch: '',
     rwShowVn: false,
-    rwOpenVn: {}
+    rwOpenVn: {},
+    rwCardIdx: 0,
+    rwCardVn: false,
+    rwCardRevealMode: 'show', // show (De-De direkt) | hide (Aufdecken)
+    rwImgFirst: false,        // Bild zuerst (Illustration raten -> aufdecken)
+    rwOptsOpen: false,        // collapsible extra options strip
+    rwCardRevealed: false,
+    rwOnlyOpen: false,
+    rwShuffledOrder: null,
+    rwListLimit: 40,
+    rwQuizSet: [],
+    rwQuizIdx: 0,
+    rwQuizPick: {},
+    rwMastered: (function () {
+      try { return JSON.parse(localStorage.getItem('dl_rw_mastered_v1') || '{}') || {}; }
+      catch (e) { return {}; }
+    })()
   };
+
+  let rwKeyHandler = null;
+  function detachKeys() {
+    if (rwKeyHandler) {
+      window.removeEventListener('keydown', rwKeyHandler);
+      rwKeyHandler = null;
+    }
+  }
+  function saveRwMastered() {
+    try { localStorage.setItem('dl_rw_mastered_v1', JSON.stringify(ep.rwMastered)); } catch (e) {}
+  }
+  function openRwLightbox(src, caption) {
+    if (!src || typeof document === 'undefined' || !document.body) return;
+    const old = document.getElementById('rwLightbox');
+    if (old) old.remove();
+    const wrap = document.createElement('div');
+    wrap.id = 'rwLightbox';
+    wrap.className = 'rw-lightbox';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.innerHTML =
+      '<button type="button" class="rw-lightbox-close" aria-label="Schließen">×</button>' +
+      '<img src="' + src + '" alt="Vergrößerte Illustration">' +
+      (caption ? '<div class="rw-lightbox-cap">' + caption + '</div>' : '');
+    const close = () => {
+      wrap.remove();
+      window.removeEventListener('keydown', onEsc);
+    };
+    const onEsc = e => { if (e.key === 'Escape') close(); };
+    wrap.onclick = e => { if (e.target === wrap || e.target.classList.contains('rw-lightbox-close')) close(); };
+    window.addEventListener('keydown', onEsc);
+    document.body.appendChild(wrap);
+  }
 
   function normAns(s) {
     return String(s || '')
@@ -704,6 +755,9 @@ window.DLWortExtra = (function () {
         ep.a2Graded = true; api.render();
       };
       document.getElementById('btnA2Reset').onclick = () => { ep.a2Vals = {}; ep.a2Graded = false; api.render(); };
+      document.querySelectorAll('[data-rwzoom]').forEach(el => {
+        el.onclick = () => openRwLightbox(el.dataset.rwzoom, el.dataset.rwcap || '');
+      });
       return;
     }
 
@@ -737,6 +791,9 @@ window.DLWortExtra = (function () {
       });
       document.querySelectorAll('[data-rmspk]').forEach(b => {
         b.onclick = () => api.speakDe(shown[Number(b.dataset.rmspk)].phrase || shown[Number(b.dataset.rmspk)].de);
+      });
+      document.querySelectorAll('[data-rwzoom]').forEach(el => {
+        el.onclick = () => openRwLightbox(el.dataset.rwzoom, el.dataset.rwcap || '');
       });
       return;
     }
@@ -776,6 +833,9 @@ window.DLWortExtra = (function () {
           const it = shown[Number(b.dataset.umgspk)];
           api.speakDe((it.colloquial || it.umgang || it.casual || '') + '. ' + (it.formal || it.gehoben || ''));
         };
+      });
+      document.querySelectorAll('[data-rwzoom]').forEach(el => {
+        el.onclick = () => openRwLightbox(el.dataset.rwzoom, el.dataset.rwcap || '');
       });
       return;
     }
@@ -830,103 +890,571 @@ window.DLWortExtra = (function () {
           api.speakDe(it.b1 + ', ' + it.b2 + ', ' + it.c1);
         };
       });
+      document.querySelectorAll('[data-rwzoom]').forEach(el => {
+        el.onclick = () => openRwLightbox(el.dataset.rwzoom, el.dataset.rwcap || '');
+      });
       return;
     }
 
     if (view === 'wort-redewendungen') {
+      detachKeys();
       const items = window.DL_REDEWENDUNGEN || [];
+      const topics = window.DL_REDEWENDUNGEN_TOPICS || [];
+      const topicMap = {};
+      topics.forEach(t => { topicMap[t.id] = t; });
+
       const q = ep.rwSearch.trim().toLowerCase();
-      const tabs = [
-        { id: 'Alle', label: 'Alle (' + items.length + ')' },
-        { id: '1', label: '1–15' },
-        { id: '2', label: '16–30' },
-        { id: '3', label: '31–45' },
-        { id: '4', label: '46–51' }
-      ];
-      const shown = items.filter(it => {
+      const baseFiltered = items.filter(it => {
+        if (ep.rwTopic !== 'Alle' && it.topic !== ep.rwTopic) return false;
+        if (ep.rwLevel === 'B2C1' && it.level !== 'B2' && it.level !== 'C1') return false;
+        if (ep.rwLevel === 'B1' && it.level !== 'B1') return false;
         if (q) {
           const hay = (it.term + ' ' + it.defDe + ' ' + it.meaningVi + ' ' + (it.note || '') + ' ' + (it.examples || []).map(e => e.de + ' ' + e.vi).join(' ')).toLowerCase();
           return hay.includes(q);
         }
-        return ep.rwTab === 'Alle' || String(it.tab) === String(ep.rwTab);
+        return true;
       });
 
-      api.app.innerHTML =
-        '<div class="page-head">' +
-          '<div class="page-head-main"><span class="page-eyebrow">Wortschatz · B2–C1 · ' + items.length + ' Ausdrücke</span><h1 class="page-title">Redewendungen &amp; Ausdrücke</h1></div>' +
-          '<button type="button" class="btn btn-sm" id="btnRwVn" style="border-color:transparent">' + (ep.rwShowVn ? 'Übersetzungen ausblenden' : 'Übersetzungen einblenden') + '</button>' +
+      const masteredCount = baseFiltered.filter(it => !!ep.rwMastered[it.id]).length;
+      const b2c1Count = items.filter(it => it.level === 'B2' || it.level === 'C1').length;
+
+      const headStripHtml =
+        '<div class="rw-head-strip">' +
+          '<div class="rw-tabs-clean" role="tablist" aria-label="Lernmodus">' +
+            '<button type="button" role="tab" aria-selected="' + (ep.rwMode === 'cards' ? 'true' : 'false') + '" class="' + (ep.rwMode === 'cards' ? 'is-active' : '') + '" data-rwmode="cards">Lernkarten</button>' +
+            '<button type="button" role="tab" aria-selected="' + (ep.rwMode === 'list' ? 'true' : 'false') + '" class="' + (ep.rwMode === 'list' ? 'is-active' : '') + '" data-rwmode="list">Übersicht (' + baseFiltered.length + ')</button>' +
+            '<button type="button" role="tab" aria-selected="' + (ep.rwMode === 'quiz' ? 'true' : 'false') + '" class="' + (ep.rwMode === 'quiz' ? 'is-active' : '') + '" data-rwmode="quiz">Quiz</button>' +
+          '</div>' +
+          '<div class="rw-head-controls">' +
+            '<select id="rwTopicSel" class="rw-select" aria-label="Thema wählen">' +
+              '<option value="Alle"' + (ep.rwTopic === 'Alle' ? ' selected' : '') + '>Alle Themen (' + items.length + ')</option>' +
+              topics.map(t => {
+                const cnt = items.filter(it => it.topic === t.id).length;
+                return '<option value="' + esc(t.id) + '"' + (ep.rwTopic === t.id ? ' selected' : '') + '>' + t.num + ' · ' + esc(t.short) + ' (' + cnt + ')</option>';
+              }).join('') +
+            '</select>' +
+            (ep.rwMode === 'cards'
+              ? '<button type="button" class="rw-gear-btn' + (ep.rwOptsOpen ? ' is-on' : '') + '" id="btnRwOpts" title="Optionen &amp; Filter" aria-label="Optionen">⚙</button>'
+              : '<select id="rwLvSel" class="rw-select" aria-label="Niveau wählen">' +
+                  '<option value="Alle"' + (ep.rwLevel === 'Alle' ? ' selected' : '') + '>Alle Stufen</option>' +
+                  '<option value="B2C1"' + (ep.rwLevel === 'B2C1' ? ' selected' : '') + '>B2–C1 (' + b2c1Count + ')</option>' +
+                  '<option value="B1"' + (ep.rwLevel === 'B1' ? ' selected' : '') + '>B1 Basis</option>' +
+                '</select>') +
+          '</div>' +
         '</div>' +
-        '<div class="search-wrap">' +
-          '<span class="search-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>' +
-          '<input id="rwSearch" class="search-input" type="search" value="' + esc(ep.rwSearch) + '" placeholder="' + items.length + ' Ausdrücke durchsuchen (z. B. hinkriegen, Hamsterrad, sowas) …">' +
-        '</div>' +
-        (!q
-          ? '<div class="pill-bar" style="margin-bottom:16px">' +
-              tabs.map(t => '<button type="button" class="' + (ep.rwTab === t.id ? 'is-active' : '') + '" data-rwt="' + t.id + '">' + esc(t.label) + '</button>').join('') +
+        (ep.rwMode === 'cards' && ep.rwOptsOpen
+          ? '<div class="rw-opts-strip">' +
+              '<select id="rwLvSel" class="rw-select" aria-label="Niveau wählen">' +
+                '<option value="Alle"' + (ep.rwLevel === 'Alle' ? ' selected' : '') + '>Alle Stufen</option>' +
+                '<option value="B2C1"' + (ep.rwLevel === 'B2C1' ? ' selected' : '') + '>B2–C1 (' + b2c1Count + ')</option>' +
+                '<option value="B1"' + (ep.rwLevel === 'B1' ? ' selected' : '') + '>B1 Basis</option>' +
+              '</select>' +
+              '<button type="button" class="rw-ghost-btn' + (ep.rwImgFirst ? ' is-on' : '') + '" id="btnRwImgFirst">Bild zuerst</button>' +
+              '<button type="button" class="rw-ghost-btn' + (ep.rwCardRevealMode === 'hide' ? ' is-on' : '') + '" id="btnRwRevealMode">Aufdecken</button>' +
+              '<button type="button" class="rw-ghost-btn' + (ep.rwOnlyOpen ? ' is-on' : '') + '" id="btnRwOnlyOpen">Nur offene</button>' +
+              '<button type="button" class="rw-ghost-btn" id="btnRwShuffle">Mischen</button>' +
+              '<div class="rw-search-inline">' +
+                '<span class="search-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>' +
+                '<input id="rwSearch" class="search-input" type="search" value="' + esc(ep.rwSearch) + '" placeholder="Redewendung suchen …">' +
+              '</div>' +
+              (masteredCount > 0 ? '<button type="button" class="fc-link-btn" id="btnRwClearProg">Zurücksetzen</button>' : '') +
             '</div>'
-          : '<div style="font-size:13px;color:var(--ink-muted);margin-bottom:14px">' + shown.length + ' von ' + items.length + ' Ausdrücken gefunden</div>') +
-        (shown.length
-          ? '<div class="card-grid is-2col">' +
-              shown.map((it, idx) => {
-                const showVn = ep.rwShowVn || !!ep.rwOpenVn[it.id];
-                return '<article class="rw-card">' +
-                  '<div class="rw-card-top">' +
-                    '<div class="rw-card-head">' +
-                      '<span class="badge tabular-nums">#' + it.id + '</span>' +
-                      '<h3 class="rw-term">' + esc(it.term) + '</h3>' +
-                    '</div>' +
-                    '<div class="rw-actions">' +
-                      '<button type="button" class="btn btn-soft btn-sm" data-rwspk="' + idx + '" title="Anhören">🔊</button>' +
-                      '<button type="button" class="btn btn-sm' + (showVn ? ' btn-primary' : ' btn-soft') + '" data-rwvn="' + it.id + '">' + (showVn ? 'VN ✓' : 'VN') + '</button>' +
+          : (ep.rwMode === 'list'
+            ? '<div class="rw-opts-strip">' +
+                '<div class="rw-search-inline" style="max-width:420px">' +
+                  '<span class="search-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>' +
+                  '<input id="rwSearch" class="search-input" type="search" value="' + esc(ep.rwSearch) + '" placeholder="' + items.length + ' Redewendungen durchsuchen …">' +
+                '</div>' +
+                '<button type="button" class="rw-ghost-btn' + (ep.rwShowVn ? ' is-on' : '') + '" id="btnRwVn">' + (ep.rwShowVn ? 'Übersetzungen ausblenden' : 'Übersetzungen einblenden') + '</button>' +
+              '</div>'
+            : ''));
+
+      let bodyHtml = '';
+
+      if (ep.rwMode === 'cards') {
+        let deck = ep.rwOnlyOpen ? baseFiltered.filter(it => !ep.rwMastered[it.id]) : baseFiltered.slice();
+        if (ep.rwShuffledOrder && ep.rwShuffledOrder.length) {
+          const orderIdx = {};
+          ep.rwShuffledOrder.forEach((id, i) => { orderIdx[id] = i; });
+          deck.sort((a, b) => (orderIdx[a.id] ?? 99999) - (orderIdx[b.id] ?? 99999));
+        }
+
+        if (!deck.length) {
+          bodyHtml =
+            '<section class="work-card">' +
+              '<div class="empty-state">' +
+                (ep.rwOnlyOpen && baseFiltered.length
+                  ? 'Alle ' + baseFiltered.length + ' Redewendungen in diesem Filter sind bereits als „Sicher gewusst“ markiert!'
+                  : 'Keine Redewendung für diesen Filter gefunden.') +
+                '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
+                  (ep.rwOnlyOpen ? '<button type="button" class="btn btn-primary btn-sm" id="btnRwShowAllDeck">Alle Karten anzeigen</button>' : '') +
+                  '<button type="button" class="btn btn-soft btn-sm" id="btnRwResetFilter">Filter zurücksetzen</button>' +
+                '</div>' +
+              '</div>' +
+            '</section>';
+        } else {
+          if (ep.rwCardIdx >= deck.length) ep.rwCardIdx = 0;
+          if (ep.rwCardIdx < 0) ep.rwCardIdx = deck.length - 1;
+          const it = deck[ep.rwCardIdx];
+          const tObj = topicMap[it.topic];
+          const mId = 'rw-' + it.id;
+          const pinned = api.isInMerk ? api.isInMerk(mId) : false;
+          const isMastered = !!ep.rwMastered[it.id];
+          const showDef = ep.rwCardRevealMode === 'show' || ep.rwCardRevealed;
+          const imgFirstActive = !!(ep.rwImgFirst && it.img && !ep.rwCardRevealed);
+          const pct = baseFiltered.length ? Math.round((masteredCount / baseFiltered.length) * 100) : 0;
+
+          const hasImg = !!it.img;
+          const metaParts = [tObj ? tObj.short : '', it.level || 'B2', (it.register && it.register !== 'neutral') ? it.register : ''].filter(Boolean).join(' · ');
+          bodyHtml =
+            '<div class="fc-deck">' +
+              '<button type="button" class="fc-nav-rail" id="btnRwPrev" aria-label="Vorherige Karte"' + (deck.length <= 1 ? ' disabled' : '') + '>' +
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>' +
+              '</button>' +
+              '<article class="fc-card">' +
+                (hasImg
+                  ? '<div class="fc-media-top' + (imgFirstActive ? ' is-hero' : '') + '" data-rwzoom="' + esc(it.img) + '" data-rwcap="' + (imgFirstActive ? '' : esc(it.term)) + '">' +
+                      '<img src="' + esc(it.img) + '" width="960" height="720" alt="Illustration zur Redewendung" decoding="async" fetchpriority="high" onerror="this.parentElement.style.display=\'none\'">' +
+                    '</div>'
+                  : '') +
+                '<div class="fc-content-col">' +
+                  '<div class="fc-card-top">' +
+                    '<span class="fc-meta-plain">' + esc(metaParts) + (isMastered ? ' · <span class="fc-meta-done">✓ Gewusst</span>' : '') + '</span>' +
+                    '<div class="fc-card-tools">' +
+                      (!imgFirstActive ? '<button type="button" class="fc-icon-btn" id="btnRwSpeakCard" aria-label="Anhören" title="Anhören">🔊</button>' : '') +
+                      '<button type="button" class="fc-icon-btn' + (pinned ? ' is-pinned' : '') + '" id="btnRwPinCard" title="In Merkbox speichern">' + (pinned ? '★ Gemerkt' : '☆ Merken') + '</button>' +
                     '</div>' +
                   '</div>' +
-                  '<p class="rw-def">' + esc(it.defDe) + '</p>' +
-                  (showVn && it.meaningVi ? '<div class="rw-vi-mean">' + esc(it.meaningVi) + '</div>' : '') +
-                  (it.examples && it.examples.length
-                    ? '<div class="rw-examples">' +
-                        it.examples.map(ex =>
-                          '<div class="rw-ex">' +
-                            '<div class="rw-ex-de">' + esc(ex.de) + '</div>' +
-                            (showVn && ex.vi ? '<div class="rw-ex-vi">' + esc(ex.vi) + '</div>' : '') +
-                          '</div>'
-                        ).join('') +
-                      '</div>'
-                    : '') +
-                  (showVn && it.note ? '<div class="rw-note">' + esc(it.note) + '</div>' : '') +
-                '</article>';
+                  '<div class="fc-card-body">' +
+                    (imgFirstActive
+                      ? '<button type="button" class="fc-reveal-btn" id="btnRwRevealCard">Welche Redewendung passt zu diesem Bild?<br><span style="font-size:12.5px;font-weight:500">Klicken oder Leertaste zum Aufdecken</span></button>'
+                      : '<h2 class="fc-term">' + esc(it.term) + '</h2>' +
+                        (showDef
+                          ? '<p class="fc-def-plain">' + esc(it.defDe) + '</p>' +
+                            (it.examples && it.examples.length
+                              ? '<div class="fc-ex-list">' +
+                                  it.examples.map((ex, ei) =>
+                                    '<div class="fc-ex-line" data-rwexspk="' + ei + '" title="Klicken zum Anhören">' +
+                                      esc(ex.de) +
+                                      (ep.rwCardVn && ex.vi ? '<div class="fc-ex-vi-plain">' + esc(ex.vi) + '</div>' : '') +
+                                    '</div>'
+                                  ).join('') +
+                                '</div>'
+                              : '') +
+                            (ep.rwCardVn
+                              ? '<div class="fc-vn-plain">' +
+                                  '<div class="fc-vn-main">' + esc(it.meaningVi) + '</div>' +
+                                  (it.note ? '<div class="fc-vn-note">' + esc(it.note) + '</div>' : '') +
+                                '</div>'
+                              : '')
+                          : '<button type="button" class="fc-reveal-btn" id="btnRwRevealCard">Erklärung (De–De) &amp; Beispiele aufdecken</button>')) +
+                  '</div>' +
+                  '<div class="fc-card-foot">' +
+                    (!imgFirstActive && showDef
+                      ? '<button type="button" class="fc-link-btn" id="btnRwCardVn">' + (ep.rwCardVn ? 'Übersetzung ausblenden' : 'Übersetzung (VN)') + '</button>'
+                      : '<span></span>') +
+                    '<div class="fc-foot-right">' +
+                      '<button type="button" class="fc-link-btn" id="btnRwUnsure">Nochmal</button>' +
+                      '<button type="button" class="btn btn-primary btn-sm" id="btnRwKnow">' + (isMastered ? 'Weiter →' : 'Gewusst ✓') + '</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</article>' +
+              '<button type="button" class="fc-nav-rail" id="btnRwNext" aria-label="Nächste Karte"' + (deck.length <= 1 ? ' disabled' : '') + '>' +
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>' +
+              '</button>' +
+            '</div>' +
+            '<div class="fc-foot-meta tabular-nums">' +
+              '<span>' + (ep.rwCardIdx + 1) + ' / ' + deck.length + '</span>' +
+              '<span>·</span>' +
+              '<span>' + masteredCount + ' gemeistert (' + pct + '%)</span>' +
+            '</div>';
+        }
+      } else if (ep.rwMode === 'list') {
+        const visible = baseFiltered.slice(0, ep.rwListLimit);
+        bodyHtml =
+          (visible.length
+            ? '<div class="card-grid is-2col">' +
+                visible.map((it, idx) => {
+                  const showVn = ep.rwShowVn || !!ep.rwOpenVn[it.id];
+                  const tObj = topicMap[it.topic];
+                  const mId = 'rw-' + it.id;
+                  const pinned = api.isInMerk ? api.isInMerk(mId) : false;
+                  return '<article class="rw-card">' +
+                    '<div class="rw-card-top">' +
+                      '<div class="rw-card-head">' +
+                        '<div class="rw-meta-row">' +
+                          (tObj ? '<span class="badge">' + tObj.num + ' · ' + esc(tObj.short) + '</span>' : '') +
+                          '<span class="rw-chip-sub">' + esc(it.level || 'B2') + '</span>' +
+                          (it.register && it.register !== 'neutral' ? '<span class="rw-chip-sub">' + esc(it.register) + '</span>' : '') +
+                        '</div>' +
+                        '<h3 class="rw-term" style="width:100%">' + esc(it.term) + '</h3>' +
+                      '</div>' +
+                      '<div class="rw-actions">' +
+                        '<button type="button" class="btn btn-soft btn-sm" data-rwspk="' + idx + '" title="Anhören" aria-label="Anhören">🔊</button>' +
+                        '<button type="button" class="btn btn-sm' + (pinned ? ' is-pinned' : ' btn-soft') + '" data-rwpin="' + it.id + '" title="Merken" aria-label="Merken">' + (pinned ? '★' : '☆') + '</button>' +
+                        '<button type="button" class="btn btn-sm' + (showVn ? ' btn-primary' : ' btn-soft') + '" data-rwvn="' + it.id + '">' + (showVn ? 'VN ✓' : 'VN') + '</button>' +
+                      '</div>' +
+                    '</div>' +
+                    (it.img ? '<img class="rw-card-img" src="' + esc(it.img) + '" width="960" height="720" alt="Illustration zur Redewendung" loading="lazy" decoding="async" data-rwzoom="' + esc(it.img) + '" data-rwcap="' + esc(it.term) + '" onerror="this.style.display=\'none\'">' : '') +
+                    '<p class="rw-def">' + esc(it.defDe) + '</p>' +
+                    (showVn && it.meaningVi ? '<div class="rw-vi-mean">' + esc(it.meaningVi) + '</div>' : '') +
+                    (it.examples && it.examples.length
+                      ? '<div class="rw-examples">' +
+                          it.examples.map(ex =>
+                            '<div class="rw-ex">' +
+                              '<div class="rw-ex-de">' + esc(ex.de) + '</div>' +
+                              (showVn && ex.vi ? '<div class="rw-ex-vi">' + esc(ex.vi) + '</div>' : '') +
+                            '</div>'
+                          ).join('') +
+                        '</div>'
+                      : '') +
+                    (showVn && it.note ? '<div class="rw-note">' + esc(it.note) + '</div>' : '') +
+                  '</article>';
+                }).join('') +
+              '</div>' +
+              (visible.length < baseFiltered.length
+                ? '<div class="rw-more-wrap"><button type="button" class="btn btn-soft" id="btnRwLoadMore">Weitere anzeigen (' + Math.min(40, baseFiltered.length - visible.length) + ' von ' + (baseFiltered.length - visible.length) + ' verbleibend)</button></div>'
+                : '')
+            : '<div class="empty-state">Kein Ausdruck gefunden. Versuche ein anderes Suchwort oder Thema.</div>');
+      } else {
+        // 3 · Kurz-Quiz (6 Fragen aus aktuellem Filter)
+        const pool = baseFiltered.length >= 4 ? baseFiltered : items;
+        if (!ep.rwQuizSet.length) {
+          const picked = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(6, pool.length));
+          ep.rwQuizSet = picked.map(target => {
+            const distractors = pool.filter(x => x.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+            const opts = [target].concat(distractors).sort(() => Math.random() - 0.5);
+            return { target, opts, answer: opts.findIndex(o => o.id === target.id) };
+          });
+          ep.rwQuizIdx = 0;
+          ep.rwQuizPick = {};
+        }
+        const qItem = ep.rwQuizSet[ep.rwQuizIdx];
+        const picked = ep.rwQuizPick[ep.rwQuizIdx];
+        const graded = typeof picked === 'number';
+        const ok = graded && picked === qItem.answer;
+        let correctSoFar = 0;
+        Object.keys(ep.rwQuizPick).forEach(k => {
+          const qi = Number(k);
+          if (ep.rwQuizSet[qi] && ep.rwQuizPick[k] === ep.rwQuizSet[qi].answer) correctSoFar++;
+        });
+        bodyHtml =
+          '<section class="work-card">' +
+            '<div class="work-top">' +
+              '<span class="kicker tabular-nums">Kurz-Quiz · Frage ' + (ep.rwQuizIdx + 1) + ' / ' + ep.rwQuizSet.length + '</span>' +
+              '<span class="badge tabular-nums">' + correctSoFar + ' richtig</span>' +
+            '</div>' +
+            '<div class="context-box">' +
+              '<div class="context-who">Welche Redewendung passt zu dieser Erklärung?</div>' +
+              '<div style="font-size:15.5px;font-weight:600;color:#142b50">' + esc(qItem.target.defDe) + '</div>' +
+            '</div>' +
+            '<div class="opt-stack">' +
+              qItem.opts.map((opt, oi) => {
+                let cls = 'opt-btn';
+                if (graded) {
+                  if (oi === qItem.answer) cls += ' is-good';
+                  else if (oi === picked && !ok) cls += ' is-bad';
+                }
+                return '<button type="button" class="' + cls + '" data-rwqopt="' + oi + '">' + esc(opt.term) + '</button>';
               }).join('') +
-            '</div>'
-          : '<div class="empty-state">Kein Ausdruck gefunden. Versuche ein anderes Suchwort.</div>');
+            '</div>' +
+            (graded
+              ? '<div class="feedback ' + (ok ? 'is-good' : 'is-bad') + '">' +
+                  '<strong>' + (ok ? 'Richtig!' : 'Nicht ganz.') + '</strong> ' +
+                  esc(qItem.target.term) +
+                  (qItem.target.examples && qItem.target.examples[0] ? '<div style="margin-top:4px;font-weight:400">' + esc(qItem.target.examples[0].de) + '</div>' : '') +
+                  (!ok ? ' <em style="display:block;margin-top:4px">— automatisch in deiner Merkbox gespeichert.</em>' : '') +
+                '</div>'
+              : '') +
+            '<div class="work-foot">' +
+              '<button type="button" class="btn btn-sm" id="btnRwNewQuiz">Neue Runde</button>' +
+              (ep.rwQuizIdx < ep.rwQuizSet.length - 1
+                ? '<button type="button" class="btn btn-primary" id="btnRwNextQ">Nächste Frage →</button>'
+                : '<button type="button" class="btn btn-primary" id="btnRwNewQuiz2">Noch eine Runde →</button>') +
+            '</div>' +
+          '</section>';
+      }
 
-      document.getElementById('btnRwVn').onclick = () => {
-        ep.rwShowVn = !ep.rwShowVn;
-        if (!ep.rwShowVn) ep.rwOpenVn = {};
-        api.render();
-      };
-      const rs = document.getElementById('rwSearch');
-      rs.oninput = e => {
-        ep.rwSearch = e.target.value;
-        api.render();
-        const fresh = document.getElementById('rwSearch');
-        fresh.focus();
-        fresh.setSelectionRange(fresh.value.length, fresh.value.length);
-      };
-      document.querySelectorAll('[data-rwt]').forEach(b => {
-        b.onclick = () => { ep.rwTab = b.dataset.rwt; api.render(); };
-      });
-      document.querySelectorAll('[data-rwvn]').forEach(b => {
+      api.app.innerHTML =
+        (ep.rwMode === 'cards' ? '<div class="rw-shell">' + headStripHtml + bodyHtml + '</div>' : headStripHtml + bodyHtml);
+
+      const bOpts = document.getElementById('btnRwOpts');
+      if (bOpts) bOpts.onclick = () => { ep.rwOptsOpen = !ep.rwOptsOpen; api.render(); };
+
+      // Mode tab switching
+      document.querySelectorAll('[data-rwmode]').forEach(b => {
         b.onclick = () => {
-          const id = Number(b.dataset.rwvn);
-          ep.rwOpenVn[id] = !ep.rwOpenVn[id];
+          ep.rwMode = b.dataset.rwmode;
+          if (ep.rwMode === 'quiz') ep.rwQuizSet = [];
           api.render();
         };
       });
-      document.querySelectorAll('[data-rwspk]').forEach(b => {
-        b.onclick = () => {
-          const it = shown[Number(b.dataset.rwspk)];
-          const ex = it.examples && it.examples[0] ? '. ' + it.examples[0].de : '';
-          api.speakDe(it.term + ex);
+      // Topic select
+      const ts = document.getElementById('rwTopicSel');
+      if (ts) ts.onchange = e => {
+        ep.rwTopic = e.target.value;
+        ep.rwCardIdx = 0;
+        ep.rwCardVn = false;
+        ep.rwCardRevealed = false;
+        ep.rwListLimit = 40;
+        ep.rwQuizSet = [];
+        api.render();
+      };
+      // Level select
+      const lvs = document.getElementById('rwLvSel');
+      if (lvs) lvs.onchange = e => {
+        ep.rwLevel = e.target.value;
+        ep.rwCardIdx = 0;
+        ep.rwCardVn = false;
+        ep.rwCardRevealed = false;
+        ep.rwListLimit = 40;
+        ep.rwQuizSet = [];
+        api.render();
+      };
+      // Search input
+      const rs = document.getElementById('rwSearch');
+      if (rs) {
+        rs.oninput = e => {
+          ep.rwSearch = e.target.value;
+          ep.rwCardIdx = 0;
+          ep.rwCardVn = false;
+          ep.rwCardRevealed = false;
+          ep.rwListLimit = 40;
+          ep.rwQuizSet = [];
+          api.render();
+          const fresh = document.getElementById('rwSearch');
+          if (fresh) {
+            fresh.focus();
+            fresh.setSelectionRange(fresh.value.length, fresh.value.length);
+          }
         };
+      }
+
+      if (ep.rwMode === 'cards') {
+        let deck = ep.rwOnlyOpen ? baseFiltered.filter(it => !ep.rwMastered[it.id]) : baseFiltered.slice();
+        if (ep.rwShuffledOrder && ep.rwShuffledOrder.length) {
+          const orderIdx = {};
+          ep.rwShuffledOrder.forEach((id, i) => { orderIdx[id] = i; });
+          deck.sort((a, b) => (orderIdx[a.id] ?? 99999) - (orderIdx[b.id] ?? 99999));
+        }
+
+        const btnAllDeck = document.getElementById('btnRwShowAllDeck');
+        if (btnAllDeck) btnAllDeck.onclick = () => { ep.rwOnlyOpen = false; ep.rwCardIdx = 0; api.render(); };
+        const btnReset = document.getElementById('btnRwResetFilter');
+        if (btnReset) btnReset.onclick = () => { ep.rwTopic = 'Alle'; ep.rwLevel = 'Alle'; ep.rwSearch = ''; ep.rwOnlyOpen = false; ep.rwCardIdx = 0; api.render(); };
+
+        if (deck.length) {
+          const it = deck[Math.min(ep.rwCardIdx, deck.length - 1)];
+          const tObj = topicMap[it.topic];
+          const mId = 'rw-' + it.id;
+
+          const goPrev = () => {
+            ep.rwCardIdx = (ep.rwCardIdx - 1 + deck.length) % deck.length;
+            ep.rwCardVn = false;
+            ep.rwCardRevealed = false;
+            api.render();
+          };
+          const goNext = () => {
+            ep.rwCardIdx = (ep.rwCardIdx + 1) % deck.length;
+            ep.rwCardVn = false;
+            ep.rwCardRevealed = false;
+            api.render();
+          };
+          const togglePin = () => {
+            if (api.isInMerk && api.isInMerk(mId) && api.removeMerk) {
+              api.removeMerk(mId);
+            } else {
+              api.addMerk({
+                id: mId,
+                level: it.level || 'B2',
+                source: 'Redewendungen · ' + (tObj ? tObj.short : 'Alltag'),
+                front: it.term,
+                back: it.defDe,
+                note: it.meaningVi ? 'Bedeutung: ' + it.meaningVi : ''
+              });
+            }
+            api.render();
+          };
+
+          const bPrev = document.getElementById('btnRwPrev');
+          const bNext = document.getElementById('btnRwNext');
+          if (bPrev) bPrev.onclick = goPrev;
+          if (bNext) bNext.onclick = goNext;
+
+          const bSpk = document.getElementById('btnRwSpeakCard');
+          if (bSpk) bSpk.onclick = () => api.speakDe(it.term);
+
+          const bPin = document.getElementById('btnRwPinCard');
+          if (bPin) bPin.onclick = togglePin;
+
+          const bRev = document.getElementById('btnRwRevealCard');
+          if (bRev) bRev.onclick = () => { ep.rwCardRevealed = true; api.render(); };
+
+          const bVn = document.getElementById('btnRwCardVn');
+          if (bVn) bVn.onclick = () => { ep.rwCardVn = !ep.rwCardVn; api.render(); };
+
+          document.querySelectorAll('[data-rwexspk]').forEach(b => {
+            b.onclick = () => {
+              const ex = it.examples && it.examples[Number(b.dataset.rwexspk)];
+              if (ex) api.speakDe(ex.de);
+            };
+          });
+
+          const bImgFirst = document.getElementById('btnRwImgFirst');
+          if (bImgFirst) bImgFirst.onclick = () => {
+            ep.rwImgFirst = !ep.rwImgFirst;
+            ep.rwCardRevealed = false;
+            api.render();
+          };
+
+          const bRevMode = document.getElementById('btnRwRevealMode');
+          if (bRevMode) bRevMode.onclick = () => {
+            ep.rwCardRevealMode = ep.rwCardRevealMode === 'show' ? 'hide' : 'show';
+            ep.rwCardRevealed = false;
+            api.render();
+          };
+
+          // Preload next card's image (1-step ahead) for instant slide transition
+          if (deck.length > 1 && typeof Image === 'function') {
+            const nxt = deck[(ep.rwCardIdx + 1) % deck.length];
+            if (nxt && nxt.img) {
+              const pre = new Image();
+              pre.src = nxt.img;
+            }
+          }
+
+          const bOnly = document.getElementById('btnRwOnlyOpen');
+          if (bOnly) bOnly.onclick = () => { ep.rwOnlyOpen = !ep.rwOnlyOpen; ep.rwCardIdx = 0; ep.rwCardVn = false; ep.rwCardRevealed = false; api.render(); };
+
+          const bShuf = document.getElementById('btnRwShuffle');
+          if (bShuf) bShuf.onclick = () => {
+            ep.rwShuffledOrder = items.map(x => x.id).sort(() => Math.random() - 0.5);
+            ep.rwCardIdx = 0;
+            ep.rwCardVn = false;
+            ep.rwCardRevealed = false;
+            api.render();
+          };
+
+          const bUnsure = document.getElementById('btnRwUnsure');
+          if (bUnsure) bUnsure.onclick = () => {
+            delete ep.rwMastered[it.id];
+            saveRwMastered();
+            if (api.isInMerk && !api.isInMerk(mId)) {
+              api.addMerk({
+                id: mId,
+                level: it.level || 'B2',
+                source: 'Redewendungen · ' + (tObj ? tObj.short : 'Alltag'),
+                front: it.term,
+                back: it.defDe,
+                note: it.meaningVi ? 'Bedeutung: ' + it.meaningVi : ''
+              });
+            }
+            goNext();
+          };
+
+          const bKnow = document.getElementById('btnRwKnow');
+          if (bKnow) bKnow.onclick = () => {
+            ep.rwMastered[it.id] = 1;
+            saveRwMastered();
+            if (ep.rwOnlyOpen) {
+              ep.rwCardVn = false;
+              ep.rwCardRevealed = false;
+              api.render();
+            } else {
+              goNext();
+            }
+          };
+
+          const bClear = document.getElementById('btnRwClearProg');
+          if (bClear) bClear.onclick = () => {
+            baseFiltered.forEach(x => { delete ep.rwMastered[x.id]; });
+            saveRwMastered();
+            ep.rwCardIdx = 0;
+            api.render();
+          };
+
+          rwKeyHandler = e => {
+            const tag = (e.target && e.target.tagName) || '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+            else if (e.key === ' ' && (ep.rwCardRevealMode === 'hide' || ep.rwImgFirst) && !ep.rwCardRevealed) {
+              e.preventDefault(); ep.rwCardRevealed = true; api.render();
+            } else if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) {
+              e.preventDefault(); togglePin();
+            }
+          };
+          window.addEventListener('keydown', rwKeyHandler);
+        }
+      } else if (ep.rwMode === 'list') {
+        const visible = baseFiltered.slice(0, ep.rwListLimit);
+        const btnVn = document.getElementById('btnRwVn');
+        if (btnVn) btnVn.onclick = () => {
+          ep.rwShowVn = !ep.rwShowVn;
+          if (!ep.rwShowVn) ep.rwOpenVn = {};
+          api.render();
+        };
+        document.querySelectorAll('[data-rwvn]').forEach(b => {
+          b.onclick = () => {
+            const id = Number(b.dataset.rwvn);
+            ep.rwOpenVn[id] = !ep.rwOpenVn[id];
+            api.render();
+          };
+        });
+        document.querySelectorAll('[data-rwspk]').forEach(b => {
+          b.onclick = () => {
+            const it = visible[Number(b.dataset.rwspk)];
+            if (!it) return;
+            const ex = it.examples && it.examples[0] ? '. ' + it.examples[0].de : '';
+            api.speakDe(it.term + ex);
+          };
+        });
+        document.querySelectorAll('[data-rwpin]').forEach(b => {
+          b.onclick = () => {
+            const id = Number(b.dataset.rwpin);
+            const it = items.find(x => x.id === id);
+            if (!it) return;
+            const mId = 'rw-' + it.id;
+            const tObj = topicMap[it.topic];
+            if (api.isInMerk && api.isInMerk(mId) && api.removeMerk) api.removeMerk(mId);
+            else api.addMerk({ id: mId, level: it.level || 'B2', source: 'Redewendungen · ' + (tObj ? tObj.short : 'Alltag'), front: it.term, back: it.defDe, note: it.meaningVi ? 'Bedeutung: ' + it.meaningVi : '' });
+            api.render();
+          };
+        });
+        const btnMore = document.getElementById('btnRwLoadMore');
+        if (btnMore) btnMore.onclick = () => { ep.rwListLimit += 40; api.render(); };
+      } else {
+        document.querySelectorAll('[data-rwqopt]').forEach(b => {
+          b.onclick = () => {
+            if (typeof ep.rwQuizPick[ep.rwQuizIdx] === 'number') return;
+            const oi = Number(b.dataset.rwqopt);
+            const qItem = ep.rwQuizSet[ep.rwQuizIdx];
+            ep.rwQuizPick[ep.rwQuizIdx] = oi;
+            if (oi !== qItem.answer) {
+              const tObj = topicMap[qItem.target.topic];
+              api.addMerk({
+                id: 'rw-' + qItem.target.id,
+                level: qItem.target.level || 'B2',
+                source: 'Redewendungen-Quiz · ' + (tObj ? tObj.short : 'Alltag'),
+                front: qItem.target.term,
+                back: qItem.target.defDe,
+                note: qItem.target.meaningVi ? 'Bedeutung: ' + qItem.target.meaningVi : ''
+              });
+            }
+            api.render();
+          };
+        });
+        const bNextQ = document.getElementById('btnRwNextQ');
+        if (bNextQ) bNextQ.onclick = () => { ep.rwQuizIdx++; api.render(); };
+        const resetQ = () => { ep.rwQuizSet = []; ep.rwQuizIdx = 0; ep.rwQuizPick = {}; api.render(); };
+        const bNew1 = document.getElementById('btnRwNewQuiz');
+        const bNew2 = document.getElementById('btnRwNewQuiz2');
+        if (bNew1) bNew1.onclick = resetQ;
+        if (bNew2) bNew2.onclick = resetQ;
+      }
+      document.querySelectorAll('[data-rwzoom]').forEach(el => {
+        el.onclick = () => openRwLightbox(el.dataset.rwzoom, el.dataset.rwcap || '');
       });
       return;
     }
@@ -939,6 +1467,7 @@ window.DLWortExtra = (function () {
     bindZuordnung,
     renderKreuzwort,
     bindKreuzwort,
-    renderStandalone
+    renderStandalone,
+    detachKeys
   };
 })();
