@@ -1108,4 +1108,362 @@
   for (const [id, chs] of Object.entries(NEW_GUIDES)) {
     window.DL_GRAMMATIK_V1_GUIDE[id] = chs;
   }
+
+  /* ── Enrich A1–A2 topics that lacked complete reference tables ─────────── */
+  window.DL_GRAMMATIK_V1_GUIDE['a1-personalpronomen'] = [
+    {
+      title: 'Tabelle: Nom. · Akk. · Dat.',
+      points: [
+        'Personalpronomen ersetzen Nomen (Personen und Dinge): der Tisch → er (Nom.) / ihn (Akk.) / ihm (Dat.).',
+        'Nominativ = Subjekt (Wer oder was?). Akkusativ = Direktobjekt (Wen oder was?). Dativ = Empfänger / nach Dativverben (Wem?).',
+        'Achtung bei „sie / Sie“: sie (Sg., die Frau) → Dativ „ihr“; sie (Pl., die Leute) → Dativ „ihnen“; Sie (höflich) → Dativ „Ihnen“ (groß!).'
+      ],
+      tables: [
+        {
+          headers: ['Nominativ (Wer?)', 'Akkusativ (Wen / Was?)', 'Dativ (Wem?)', 'Beispielsatz'],
+          rows: [
+            ['ich', 'mich', 'mir', 'Ich lerne. · Er sieht mich. · Er hilft mir.'],
+            ['du', 'dich', 'dir', 'Du kommst. · Ich rufe dich an. · Ich danke dir.'],
+            ['er (der …)', 'ihn', 'ihm', 'Er wohnt hier. · Ich kenne ihn. · Das gehört ihm.'],
+            ['sie (die …)', 'sie', 'ihr', 'Sie arbeitet. · Wir besuchen sie. · Ich antworte ihr.'],
+            ['es (das …)', 'es', 'ihm', 'Es regnet. · Ich kaufe es. · Es geht ihm gut.'],
+            ['wir', 'uns', 'uns', 'Wir spielen. · Sie laden uns ein. · Das schmeckt uns.'],
+            ['ihr', 'euch', 'euch', 'Ihr lernt. · Ich höre euch. · Ich gratuliere euch.'],
+            ['sie (Plural)', 'sie', 'ihnen', 'Sie kommen. · Ich treffe sie. · Ich helfe ihnen.'],
+            ['Sie (höflich)', 'Sie', 'Ihnen', 'Sie fragen. · Ich verstehe Sie. · Ich danke Ihnen.']
+          ]
+        }
+      ]
+    },
+    {
+      title: 'Dinge ersetzen (er · sie · es)',
+      points: [
+        'Im Deutschen richtet sich das Pronomen für Sachen nach dem grammatischen Artikel (der → er/ihn, die → sie, das → es) — nicht nur nach Personen!',
+        'Nach Präpositionen mit Akkusativ (für, ohne, durch, gegen, um) steht immer der Akkusativ: „für mich“, „ohne ihn“.',
+        'Nach Präpositionen mit Dativ (mit, zu, bei, von, aus, nach) steht immer der Dativ: „mit dir“, „bei uns“, „zu ihm“.'
+      ],
+      tables: [
+        {
+          headers: ['Nomen', 'Nominativ', 'Akkusativ', 'Dativ'],
+          rows: [
+            ['der Kaffee (m)', 'Er ist heiß.', 'Ich trinke ihn gern.', 'Mit ihm bleibe ich wach.'],
+            ['die Tasche (f)', 'Sie ist neu.', 'Ich kaufe sie.', 'In ihr liegt mein Schlüssel.'],
+            ['das Buch (n)', 'Es ist spannend.', 'Ich lese es.', 'Mit ihm lerne ich Deutsch.'],
+            ['die Kinder (Pl.)', 'Sie spielen.', 'Ich sehe sie.', 'Ich helfe ihnen.']
+          ]
+        }
+      ]
+    }
+  ];
+
+  const existingPoss = window.DL_GRAMMATIK_V1_GUIDE['a1-possessiv'] || [];
+  window.DL_GRAMMATIK_V1_GUIDE['a1-possessiv'] = [
+    {
+      title: 'Schritt 1 · Besitzer → Stamm',
+      points: [
+        'Possessivartikel funktionieren immer in 2 Schritten: (1) Der BESITZER bestimmt den Stamm (mein-, dein-, sein-, ihr- …). (2) Das NOMEN danach bestimmt die Endung (-, -e, -en, -em, -er).',
+        'Häufigste Falle: „sein“ gehört zu einem Mann / Neutrum (er/es → sein Auto, seine Tasche). „ihr“ gehört zu einer Frau / Plural (sie → ihr Auto, ihre Tasche).',
+        'Bei „euer“ fällt vor einer Endung das zweite „e“ weg: euer Buch → eure Tasche, euren Vater, eurem Kind.'
+      ],
+      tables: [
+        {
+          headers: ['Besitzer (Pronomen)', 'Possessiv-Stamm', 'maskulin / neutral (Nom.)', 'feminin / Plural (Nom.)'],
+          rows: [
+            ['ich', 'mein-', 'mein Bruder · mein Haus', 'meine Schwester · meine Bücher'],
+            ['du', 'dein-', 'dein Lehrer · dein Handy', 'deine Mutter · deine Freunde'],
+            ['er / es', 'sein-', 'sein Vater · sein Auto', 'seine Frau · seine Kinder'],
+            ['sie (Sg.)', 'ihr-', 'ihr Mann · ihr Büro', 'ihre Tasche · ihre Eltern'],
+            ['wir', 'unser-', 'unser Kurs · unser Zimmer', 'unsere Lehrerin · unsere Bücher'],
+            ['ihr', 'euer- / eur-', 'euer Hund · euer Haus', 'eure Katze · eure Freunde'],
+            ['sie (Pl.)', 'ihr-', 'ihr Garten · ihr Auto', 'ihre Schule · ihre Kinder'],
+            ['Sie (höflich)', 'Ihr- (groß!)', 'Ihr Pass · Ihr Ticket', 'Ihre Adresse · Ihre Unterlagen']
+          ]
+        }
+      ]
+    },
+    ...existingPoss
+  ];
+
+  /* ── Complete V1_GUIDE reference tables for the 7 B1–B2 topics ─────────── */
+  Object.assign(window.DL_GRAMMATIK_V1_GUIDE, {
+    'b1-lueckentext-mix': [
+      {
+        title: '3-Schritte-Check im Lückentext',
+        points: [
+          'Lies immer zuerst den ganzen Satz bis zum Punkt — das Verb am Satzende oder die Präposition entscheidet oft über die richtige Lösung.',
+          'Prüfe nacheinander: (1) Satztyp & Verbposition, (2) Kasus/Präposition/Endung, (3) logischer Zusammenhang zum Satz davor.'
+        ],
+        tables: [
+          {
+            headers: ['Prüfschritt', 'Leitfrage', 'Typische Signale', 'Beispiel'],
+            rows: [
+              ['1. Struktur & Verb', 'Hauptsatz (Pos. 2) oder Nebensatz (Verb am Ende)?', 'weil, dass, obwohl, wenn, ob', 'Ich komme später, weil ich noch arbeiten muss.'],
+              ['2. Rektion & Kasus', 'Welchen Kasus verlangt das Verb oder die Präposition?', 'auf + Akk./Dat., mit + Dat., für + Akk.', 'Ich freue mich sehr auf deine Feier.'],
+              ['3. Zeit & Modus', 'Realität, Vergangenheit oder irrealer Wunsch?', 'wenn … hätte/wäre/müsste → würde', 'Wenn ich Zeit hätte, würde ich dir helfen.'],
+              ['4. Artikel & Endung', 'Genus + Kasus + Artikeltyp (der / ein / ∅)?', 'mask. Akk. -en · Dativ -em/-er/-en', 'Wir brauchen einen neuen Tisch.']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Häufige B1-Signale im Kontext',
+        points: [
+          'Achte auf Doppelgänger: „weil“ (Nebensatz, Verb am Ende) ≠ „denn“ (Pos. 0, Verb auf Pos. 2) ≠ „deshalb“ (Pos. 1, Inversion).',
+          'Bei Verben mit Präposition entscheidet oft die Bedeutung über den Kasus: „sich freuen auf“ (Zukunft) vs. „sich freuen über“ (Gegenwart/Vergangenheit).'
+        ],
+        tables: [
+          {
+            headers: ['Kontrast', 'Verwendung', 'Beispiel'],
+            rows: [
+              ['sich freuen auf vs. über', 'auf = Zukunft · über = jetzt / schon passiert', 'Ich freue mich auf den Urlaub. · Ich freue mich über das Geschenk.'],
+              ['als vs. wenn', 'als = 1× Vergangenheit · wenn = Gegenwart / wiederholt', 'Als ich in Wien war, regnete es. · Immer wenn es regnet, nehme ich den Bus.'],
+              ['weil vs. deshalb', 'weil = Grund (NS) · deshalb = Folge (HS, Inversion)', 'Er bleibt zu Hause, weil er krank ist. · Er ist krank, deshalb bleibt er zu Hause.'],
+              ['obwohl vs. trotzdem', 'obwohl = Gegengrund (NS) · trotzdem = HS (Inversion)', 'Obwohl es kalt ist, joggt sie. · Es ist kalt, trotzdem joggt sie.']
+            ]
+          }
+        ]
+      }
+    ],
+
+    'b2-verben-valenz': [
+      {
+        title: 'Wichtige B2-Verben + Präposition',
+        points: [
+          'Auf B2-Niveau gehört zu jedem Verb nicht nur die Bedeutung, sondern die feste Präposition samt Kasus (Rektion).',
+          'Lerne neue Verben immer als kompletten Baustein: „verfügen über + Akk.“, „zweifeln an + Dat.“, „hinweisen auf + Akk.“.'
+        ],
+        tables: [
+          {
+            headers: ['Verb + Präposition', 'Kasus', 'Beispielsatz'],
+            rows: [
+              ['verfügen über', 'Akkusativ', 'Das Institut verfügt über moderne Labore.'],
+              ['hinweisen auf', 'Akkusativ', 'Die Leiterin wies auf den verbindlichen Termin hin.'],
+              ['verzichten auf', 'Akkusativ', 'Viele Pendler verzichten bewusst auf das Auto.'],
+              ['sich beziehen auf', 'Akkusativ', 'Mein Schreiben bezieht sich auf Ihre Anzeige.'],
+              ['zweifeln an', 'Dativ', 'Einige Mitglieder zweifeln an dem Sinn der Regel.'],
+              ['abhängen von', 'Dativ', 'Der Erfolg hängt von einer guten Planung ab.'],
+              ['beitragen zu', 'Dativ', 'Jeder kann zum Klimaschutz beitragen.'],
+              ['sich auseinandersetzen mit', 'Dativ', 'Der Artikel setzt sich kritisch mit dem Thema auseinander.']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'da(r)- als Korrelat vor Nebensatz',
+        points: [
+          'Folgt nach einem Verb mit Präposition ein dass-Satz, ob-Satz oder Infinitiv mit zu, steht im Hauptsatz ein Pronominaladverb (da + Präposition, bei Vokal dar + Präposition).',
+          'Bei Personen benutzt man niemals da(r)-, sondern Präposition + Pronomen („auf ihn“, „mit ihr“).'
+        ],
+        tables: [
+          {
+            headers: ['Verb + Präposition', 'Korrelat', 'Beispiel mit Nebensatz / Infinitiv'],
+            rows: [
+              ['hinweisen auf', 'darauf', 'Er wies ausdrücklich darauf hin, dass die Frist morgen endet.'],
+              ['sich verlassen auf', 'darauf', 'Sie können sich darauf verlassen, dass wir pünktlich liefern.'],
+              ['zweifeln an', 'daran', 'Ich zweifle daran, ob dieser Vorschlag realistisch ist.'],
+              ['sorgen für', 'dafür', 'Das Team sorgt dafür, alle Unterlagen rechtzeitig vorzubereiten.'],
+              ['sich gewöhnen an', 'daran', 'Man gewöhnt sich schnell daran, früh aufzustehen.']
+            ]
+          }
+        ]
+      }
+    ],
+
+    'b2-verbpraefixe': [
+      {
+        title: 'Trennbar vs. untrennbar',
+        points: [
+          'Trennbare Präfixe sind immer betont (AUFmachen, ANkommen). Im Partizip II steht „-ge-“ dazwischen (aufgemacht), bei „zu“ ebenso (aufzumachen).',
+          'Untrennbare Präfixe (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-) sind immer unbetont. Sie bilden das Partizip II OHNE „ge-“ (verstanden, bezahlt).'
+        ],
+        tables: [
+          {
+            headers: ['Typ', 'Präfixe', 'Betonung', 'Partizip II / zu-Infinitiv'],
+            rows: [
+              ['Immer trennbar', 'ab-, an-, auf-, aus-, ein-, mit-, nach-, vor-, weg-, zu-', 'Präfix betont (ANrufen)', 'angerufen · anzurufen'],
+              ['Immer untrennbar', 'be-, emp-, ent-, er-, ge-, miss-, ver-, zer-', 'Stamm betont (verSTEHen)', 'verstanden · zu verstehen'],
+              ['Doppelt (B2!)', 'durch-, über-, um-, unter-, wider-, wieder-', 'je nach Bedeutung!', 'umgefahren vs. umfahren']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Doppelte Präfixe (B2-Kontrast)',
+        points: [
+          'Faustregel für B2: Trennbare Formen (Präfix betont) haben meist eine konkrete, wörtliche Bedeutung. Untrennbare Formen (Stamm betont) sind oft abstrakt oder übertragen.'
+        ],
+        tables: [
+          {
+            headers: ['Verb', 'Trennbar (Präfix betont · konkret)', 'Untrennbar (Stamm betont · übertragen)'],
+            rows: [
+              ['umfahren', 'Er hat das Schild umgefahren. (gegen etwas fahren)', 'Der Lkw hat die Baustelle umfahren. (drum herum fahren)'],
+              ['übersetzen', 'Die Fähre setzt die Gäste über. (ans andere Ufer)', 'Sie hat den Bericht ins Englische übersetzt. (Sprache)'],
+              ['wiederholen', 'Er holt den Ball wieder. (zurückholen)', 'Der Dozent hat den Satz langsam wiederholt. (nochmals sagen)'],
+              ['durchschauen', 'Er schaut durch das Fenster durch. (hindurchsehen)', 'Sie hat den Trick sofort durchschaut. (erkennen)'],
+              ['unterstellen', 'Wir stellen die Räder unter. (unter ein Dach)', 'Man hat ihm falsche Motive unterstellt. (vorwerfen)']
+            ]
+          }
+        ]
+      }
+    ],
+
+    'b2-nomen-verb-b2': [
+      {
+        title: 'Aktivische Nomen-Verb-Verbindungen',
+        points: [
+          'Nomen-Verb-Verbindungen (Funktionsverbgefüge) bestehen aus einem festen Nomen (oft mit Präposition) und einem bedeutungsarmen Verb. Sie prägen gehobene B2/C1-Texte.',
+          'Lerne Artikel, Präposition und Verb immer als feste Einheit — das Verb darf nicht beliebig ausgetauscht werden.'
+        ],
+        tables: [
+          {
+            headers: ['Nomen-Verb-Verbindung', 'Bedeutung', 'Beispiel'],
+            rows: [
+              ['Kritik üben an + Dat.', 'kritisieren', 'Verbände üben scharfe Kritik an den Kürzungen.'],
+              ['Maßnahmen ergreifen', 'handeln / etwas tun', 'Die Leitung muss dringend Maßnahmen ergreifen.'],
+              ['in Kauf nehmen', 'Nachteile akzeptieren', 'Für den Job nimmt er einen langen Arbeitsweg in Kauf.'],
+              ['zur Verfügung stellen', 'anbieten / bereitstellen', 'Die Firma stellt allen Mitarbeitenden Laptops zur Verfügung.'],
+              ['in Betracht ziehen', 'überlegen / erwägen', 'Wir sollten auch alternative Lösungen in Betracht ziehen.'],
+              ['Rücksicht nehmen auf + Akk.', 'respektieren / achten auf', 'Bitte nehmen Sie Rücksicht auf die Nachbarn.'],
+              ['eine Entscheidung treffen', 'entscheiden', 'Der Vorstand hat gestern eine klare Entscheidung getroffen.']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Passivische NVV (ohne werden)',
+        points: [
+          'Viele Nomen-Verb-Verbindungen ersetzen das Passiv stilvoll, ohne „werden“ zu benutzen (z. B. „zur Verfügung stehen“ = „bereitgestellt werden“).'
+        ],
+        tables: [
+          {
+            headers: ['Nomen-Verb-Verbindung', 'Passiv-Entsprechung', 'Beispiel'],
+            rows: [
+              ['zur Verfügung stehen', 'bereitgestellt sein', 'Für Rückfragen stehen wir Ihnen gern zur Verfügung.'],
+              ['infrage kommen (für)', 'geeignet sein / gewählt werden können', 'Für die Stelle kommen nur erfahrene Bewerber infrage.'],
+              ['zur Diskussion stehen', 'diskutiert werden', 'Die Reform steht nächste Woche wieder zur Diskussion.'],
+              ['in Kraft treten', 'gültig werden', 'Das neue Gesetz tritt am 1. Januar in Kraft.'],
+              ['Anerkennung finden', 'anerkannt werden', 'Ihr Engagement fand im ganzen Team große Anerkennung.'],
+              ['unter Druck stehen', 'unter Druck gesetzt werden', 'Vor der Abgabe steht das Projektteam stark unter Druck.']
+            ]
+          }
+        ]
+      }
+    ],
+
+    'b2-redemittel-b2': [
+      {
+        title: 'Abwägen & Argumentieren',
+        points: [
+          'In B2-Aufsätzen und Diskussionen zählt nicht nur der Inhalt, sondern die korrekte grammatische Fortsetzung nach dem Redemittel (dass-Satz vs. Hauptsatz mit Inversion!).'
+        ],
+        tables: [
+          {
+            headers: ['Funktion', 'Redemittel', 'Satzbau & Beispiel'],
+            rows: [
+              ['Pro-Argument', 'Für diese Maßnahme spricht vor allem, dass …', 'Nebensatz (Verb am Ende): …, dass sie schnell umsetzbar ist.'],
+              ['Abwägen', 'Einerseits …, andererseits …', 'Hauptsatz (Inversion!): Einerseits spart es Zeit, andererseits steigen die Kosten.'],
+              ['Ergänzen', 'Hinzu kommt, dass … / Darüber hinaus …', 'Hinzu kommt, dass kleine Betriebe Unterstützung brauchen.'],
+              ['Wichtiger Aspekt', 'Man darf nicht außer Acht lassen, dass …', 'Man darf nicht außer Acht lassen, dass viele Faktoren mitspielen.']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Höflich einwenden & Fazit ziehen',
+        points: [
+          'Widersprich auf B2-Niveau zuerst anerkennend („Ich verstehe Ihren Punkt, …“) und leite dann sachlich den Einwand ein („jedoch / allerdings / dem möchte ich entgegenhalten, dass …“).'
+        ],
+        tables: [
+          {
+            headers: ['Funktion', 'Redemittel', 'Beispiel'],
+            rows: [
+              ['Höflicher Einwand', 'Das stimmt zwar, allerdings …', 'Das stimmt zwar, allerdings fehlen bisher verlässliche Daten.'],
+              ['Gegenargument', 'Dem möchte ich entgegenhalten, dass …', 'Dem möchte ich entgegenhalten, dass die Umsetzung zu teuer ist.'],
+              ['Zusammenfassen', 'Zusammenfassend lässt sich sagen, dass …', 'Zusammenfassend lässt sich sagen, dass beide Seiten Kompromisse brauchen.'],
+              ['Schlussfolgerung', 'Daraus folgt, dass … / Folglich …', 'Folglich sollten wir das Pilotprojekt zunächst regional testen.']
+            ]
+          }
+        ]
+      }
+    ],
+
+    'b2-redewendungen-b2': [
+      {
+        title: 'Häufige B2-Redewendungen',
+        points: [
+          'Redewendungen haben eine feste bildhafte Gesamtbedeutung — man kann sie nicht Wort für Wort übersetzen.',
+          'Die grammatische Form (Artikel, Kasus, Präposition) ist fest: „auf der Hand liegen“ (nicht: „in der Hand“), „ins Gewicht fallen“ (nicht: „auf das Gewicht“).'
+        ],
+        tables: [
+          {
+            headers: ['Redewendung', 'Bedeutung', 'Beispiel'],
+            rows: [
+              ['etwas unter vier Augen besprechen', 'privat / vertraulich zu zweit reden', 'Können wir das Problem kurz unter vier Augen besprechen?'],
+              ['auf der Hand liegen', 'völlig klar / offensichtlich sein', 'Die Lösung liegt doch auf der Hand!'],
+              ['nicht ins Gewicht fallen', 'unwichtig sein / kaum eine Rolle spielen', 'Fünf Minuten Verspätung fallen hier nicht ins Gewicht.'],
+              ['auf dem Laufenden bleiben', 'aktuell informiert bleiben', 'Durch Fachartikel bleibe ich immer auf dem Laufenden.'],
+              ['etwas auf die lange Bank schieben', 'etwas immer wieder aufschieben', 'Schieb die Steuererklärung nicht auf die lange Bank!'],
+              ['den Nagel auf den Kopf treffen', 'genau das Richtige sagen / treffen', 'Mit diesem Kommentar hast du den Nagel auf den Kopf getroffen.'],
+              ['über den Tellerrand schauen', 'offen für Neues / andere Perspektiven sein', 'Im Studium lernt man, über den Tellerrand zu schauen.']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Register & Verwendung (B2)',
+        points: [
+          'Neutrale Redewendungen (z. B. „auf der Hand liegen“, „ins Gewicht fallen“, „auf dem Laufenden bleiben“) passen sowohl in Gespräche als auch in sachliche B2-Texte.',
+          'Stark umgangssprachliche Idiome gehören in den Alltag oder persönliche Nachrichten — in formellen Beschwerden oder Berichten lieber neutrale Nomen-Verb-Verbindungen wählen.'
+        ],
+        tables: [
+          {
+            headers: ['Register', 'Alltag / Gespräch', 'Sachlich / Formell (B2-Schreiben)'],
+            rows: [
+              ['Offensichtlich sein', 'Das liegt doch auf der Hand.', 'Es ist offensichtlich, dass …'],
+              ['Aufschieben', 'etwas auf die lange Bank schieben', 'eine Entscheidung hinauszögern'],
+              ['Unwichtig sein', 'Das fällt nicht ins Gewicht.', 'Dieser Aspekt ist von geringer Bedeutung.']
+            ]
+          }
+        ]
+      }
+    ],
+
+    'b2-pruefung-mix': [
+      {
+        title: 'Sprachbausteine: Prüfungs-Check',
+        points: [
+          'In B2-Prüfungen (Goethe / telc Sprachbausteine) prüft jede Lücke genau einen grammatischen Mechanismus. Arbeite systematisch statt nach Gefühl!'
+        ],
+        tables: [
+          {
+            headers: ['Prüfpunkt', 'Worauf achten?', 'Typisches B2-Beispiel'],
+            rows: [
+              ['1. Relativpronomen', 'Bezugswort (Genus/Numerus) + Kasus im Relativsatz (auch Genitiv!)', 'Die Firma, deren Produkte gefragt sind, sitzt in Graz.'],
+              ['2. Präposition vs. Konnektor', 'Steht danach ein Nomen (Präp.) oder ein Verb am Ende (Konnektor)?', 'Trotz der schwierigen Lage … vs. Obwohl die Lage schwierig ist …'],
+              ['3. Indirekte Rede', 'Nach „betonte / erklärte / teilte mit“ oft Konjunktiv I (ohne dass)', 'Die Leiterin betonte, man müsse die Regeln beachten.'],
+              ['4. Zweiteilige Konnektoren', 'Beide Teile müssen exakt zusammenpassen!', 'weder … noch · sowohl … als auch · je … desto · zwar … aber']
+            ]
+          }
+        ]
+      },
+      {
+        title: 'Top B2-Stolperfallen',
+        points: [
+          'Verwechsle niemals „dessen“ (mask./neutr. Sg.) mit „deren“ (fem. Sg. und Plural)!',
+          'Bei „je … desto“ steht im „je“-Satz das Verb am Ende, im „desto“-Satz steht der Komparativ direkt nach „desto“ und danach sofort das konjugierte Verb!'
+        ],
+        tables: [
+          {
+            headers: ['Häufige Falle', 'Korrekte B2-Form', 'Merksatz'],
+            rows: [
+              ['Die Firma, dessen Produkte …', 'Die Firma, deren Produkte …', 'die Firma (feminin!) → Genitiv „deren“'],
+              ['Obwohl der schwierigen Lage …', 'Trotz der schwierigen Lage …', 'Nomen ohne Verb = Präposition (trotz + Gen.), kein Konnektor!'],
+              ['Je mehr man übt, desto man lernt.', 'Je mehr man übt, desto schneller lernt man.', 'desto + Komparativ + Verb (Pos. 2) + Subjekt!'],
+              ['Er sagte, er hat keine Zeit.', 'Er sagte, er habe keine Zeit.', 'Indirekte Rede in formellen B2-Texten → Konjunktiv I']
+            ]
+          }
+        ]
+      }
+    ]
+  });
 })();

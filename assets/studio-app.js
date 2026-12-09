@@ -1287,11 +1287,14 @@
     let body = '';
 
     if (st.gramTab === 'verstehen') {
+      const praxisCount = window.DLSatzbauPraxis ? window.DLSatzbauPraxis.countForTopic(g.id) : 0;
       if (window.DLGramVisual && window.DLGramVisual.hasTopic(g.id)) {
         body = window.DLGramVisual.render(g, esc, {
           totalUeb: totalV1Items + g.regel.length,
-          praxisCount: window.DLSatzbauPraxis ? window.DLSatzbauPraxis.countForTopic(g.id) : 0
-        }) + (g.id === 'a1-zeitangaben' ? renderClockWidget() : '');
+          praxisCount
+        }) +
+          (g.id !== 'a1-modalverben' && window.DLGramLab ? window.DLGramLab.render(g, esc) : '') +
+          (g.id === 'a1-zeitangaben' ? renderClockWidget() : '');
       } else {
       const modes = g.verstehen.modes;
       const mIdx = Math.min(gramContrastIdx, modes.length - 1);
@@ -1369,6 +1372,7 @@
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button type="button" class="btn btn-soft btn-sm" id="btnSpeakEx">🔊 Satz anhören</button>' +
             '<button type="button" class="btn btn-sm" id="btnAnimSlots">▶ Satzbau animieren</button>' +
+            (praxisCount ? '<button type="button" class="btn btn-soft btn-sm" id="btnToSatzbauPraxis">✍ Satzbau-Praxis (' + praxisCount + ')</button>' : '') +
           '</div>' +
           '<button type="button" class="btn btn-primary" id="btnToRegel">Weiter: Übungen (' + (totalV1Items + g.regel.length) + ') →</button>' +
         '</div>';
@@ -1595,6 +1599,7 @@
           save();
           render();
         });
+        if (g.id !== 'a1-modalverben' && window.DLGramLab) window.DLGramLab.bind($('app'), render, speakDe);
         const btnTR = $('btnToRegel');
         if (btnTR) btnTR.onclick = () => { st.gramTab = 'regel'; save(); render(); };
         document.querySelectorAll('[data-clk]').forEach(b => {
@@ -1646,6 +1651,15 @@
         runSlotSpotlight();
         speakDe(m.slots.map(s => s.t).join(' '));
       };
+      const btnPraxis = $('btnToSatzbauPraxis');
+      if (btnPraxis) {
+        btnPraxis.onclick = () => {
+          st.gramTab = 'praxis';
+          gramPraxisMode = 'satzbau';
+          save();
+          render();
+        };
+      }
       $('btnToRegel').onclick = () => { st.gramTab = 'regel'; save(); render(); };
       }
     } else if (st.gramTab === 'regel') {
