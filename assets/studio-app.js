@@ -1289,11 +1289,12 @@
     if (st.gramTab === 'verstehen') {
       const praxisCount = window.DLSatzbauPraxis ? window.DLSatzbauPraxis.countForTopic(g.id) : 0;
       if (window.DLGramVisual && window.DLGramVisual.hasTopic(g.id)) {
+        const isSpatialVisual = g.id === 'a2-wechselpraep' || g.id === 'a2-positions-direktional';
         body = window.DLGramVisual.render(g, esc, {
           totalUeb: totalV1Items + g.regel.length,
           praxisCount
         }) +
-          (g.id !== 'a1-modalverben' && g.id !== 'a1-satzstruktur' && window.DLGramLab ? window.DLGramLab.render(g, esc) : '') +
+          (isSpatialVisual && window.DLGramLab ? window.DLGramLab.render(g, esc) : '') +
           (g.id === 'a1-zeitangaben' ? renderClockWidget() : '');
       } else {
       const modes = g.verstehen.modes;
@@ -1599,7 +1600,7 @@
           save();
           render();
         });
-        if (g.id !== 'a1-modalverben' && g.id !== 'a1-satzstruktur' && window.DLGramLab) window.DLGramLab.bind($('app'), render, speakDe);
+        if ((g.id === 'a2-wechselpraep' || g.id === 'a2-positions-direktional') && window.DLGramLab) window.DLGramLab.bind($('app'), render, speakDe);
         const btnTR = $('btnToRegel');
         if (btnTR) btnTR.onclick = () => { st.gramTab = 'regel'; save(); render(); };
         document.querySelectorAll('[data-clk]').forEach(b => {

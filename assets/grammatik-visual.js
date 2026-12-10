@@ -15,10 +15,263 @@ window.DLGramVisual = (function () {
     modalSatzIdx: 0,
     satzTab: 0,      // 0: Umstellprobe, 1: Satzklammer, 2: Satztypen & Pos. 0
     satzPermIdx: 1,  // default 1 (Zeit vorn) so movement arrows are immediately visible!
-    satzKlammerIdx: 0
+    satzKlammerIdx: 0,
+    boardTab: {},    // topicId -> 0..2
+    boardPick: {}    // topicId + '_' + tab -> number
   };
 
   const VISUAL_TOPICS = {
+    'a1-negation': {
+      customType: 'board',
+      kicker: 'Visuelles System · Negation: kein vs. nicht (A1–A2)',
+      tabs: [
+        'kein vs. nicht (Entscheidung)',
+        'Deklination von kein-',
+        'Position von nicht im Satz'
+      ],
+      steps: [
+        {
+          title: 'Wann „kein“ und wann „nicht“? (Direktvergleich)',
+          sub: 'Die 1-Sekunden-Regel: Prüfe zuerst, ob vor dem Nomen ein unbestimmter Artikel („ein / eine“) oder kein Artikel („∅“) steht.',
+          svg:
+            '<svg class="gvs-move-svg" viewBox="0 0 800 72" preserveAspectRatio="none" aria-hidden="true">' +
+              '<rect x="235" y="4" width="330" height="24" rx="12" fill="#23498a"/>' +
+              '<text x="400" y="20" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">NOMEN MIT „ein / eine / ∅“?</text>' +
+              '<path d="M 320 28 L 200 48" stroke="#23498a" stroke-width="2.5"/>' +
+              '<path d="M 480 28 L 600 48" stroke="#2956a3" stroke-width="2.5"/>' +
+              '<rect x="75" y="46" width="250" height="22" rx="11" fill="#dceaff" stroke="#23498a" stroke-width="1.4"/>' +
+              '<text x="200" y="61" text-anchor="middle" fill="#173a78" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">JA → kein / keine / keinen</text>' +
+              '<rect x="445" y="46" width="310" height="22" rx="11" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.4"/>' +
+              '<text x="600" y="61" text-anchor="middle" fill="#173a78" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">NEIN (Verb · Adj. · der / mein) → nicht</text>' +
+            '</svg>',
+          tableHead: ['Positiv (+)', 'Negativ (−)', 'Warum?', 'Audio'],
+          tableRows: [
+            ['Ich habe <strong>ein</strong> Auto.', 'Ich habe <strong>kein</strong> Auto.', '<span class="gvm-use-badge">ein → kein</span>', 'Ich habe kein Auto.'],
+            ['Ich trinke <strong>∅</strong> Kaffee.', 'Ich trinke <strong>keinen</strong> Kaffee.', '<span class="gvm-use-badge">∅ + Nomen (Akk. m)</span>', 'Ich trinke keinen Kaffee.'],
+            ['Wir kaufen <strong>∅</strong> Äpfel.', 'Wir kaufen <strong>keine</strong> Äpfel.', '<span class="gvm-use-badge">unbest. Plural</span>', 'Wir kaufen keine Äpfel.'],
+            ['Das Buch ist <strong>neu</strong>.', 'Das Buch ist <strong>nicht</strong> neu.', '<span class="gvm-use-badge">Adjektiv → nicht</span>', 'Das Buch ist nicht neu.'],
+            ['Ich kenne <strong>den</strong> Mann.', 'Ich kenne den Mann <strong>nicht</strong>.', '<span class="gvm-use-badge">best. Artikel → nicht</span>', 'Ich kenne den Mann nicht.'],
+            ['Sie <strong>arbeitet</strong> heute.', 'Sie arbeitet heute <strong>nicht</strong>.', '<span class="gvm-use-badge">Verb / Satz → nicht</span>', 'Sie arbeitet heute nicht.']
+          ],
+          rules: [
+            { title: 'Merksatz: kein-', text: '<strong>kein-</strong> steht NUR vor Nomen mit unbestimmtem Artikel (<em>ein/eine</em>) oder ohne Artikel (<em>∅ Kaffee, ∅ Zeit, ∅ Kinder</em>).' },
+            { title: 'Merksatz: nicht', text: '<strong>nicht</strong> verneint alles andere: Verben, Adjektive, Adverbien, Ortsangaben sowie Nomen mit <em>der/die/das</em> oder <em>mein/dein</em>.' }
+          ]
+        },
+        {
+          title: 'Deklination von „kein-“ (genau wie „ein-“ + Plural!)',
+          sub: 'Vergleiche Nominativ, Akkusativ und Dativ direkt untereinander. Nur maskulin ändert sich im Akkusativ („keinen“)!',
+          tableHead: ['Kasus', 'maskulin (der)', 'neutral (das)', 'feminin (die)', 'Plural (die)'],
+          tableRows: [
+            ['<strong>Nominativ</strong> (Wer?)', '<strong>kein</strong> Tisch', '<strong>kein</strong> Buch', '<strong>keine</strong> Lampe', '<strong>keine</strong> Bücher'],
+            ['<strong>Akkusativ</strong> (Wen/Was?)', '<span class="gvs-subj-inline">keinen</span> Tisch', 'kein Buch', 'keine Lampe', 'keine Bücher'],
+            ['<strong>Dativ</strong> (Wem?)', '<span class="gvs-subj-inline">keinem</span> Tisch', '<span class="gvs-subj-inline">keinem</span> Buch', '<span class="gvs-subj-inline">keiner</span> Lampe', '<span class="gvs-subj-inline">keinen</span> Büchern']
+          ],
+          rules: [
+            { title: 'Singular = wie „ein-“', text: 'Wenn du <em>ein / einen / einem / einer</em> kennst, kennst du <em>kein / keinen / keinem / keiner</em> automatisch!' },
+            { title: 'Plural existiert bei „kein-“', text: 'Im Plural gibt es kein „ein“, aber sehr wohl <strong>keine</strong> (Nom./Akk.) und <strong>keinen + -n</strong> (Dativ).' }
+          ]
+        },
+        {
+          title: 'Wo steht „nicht“ im Satz? (Satzklammer beachten!)',
+          sub: 'Klicke durch die 5 typischen Positionen von „nicht“ — so siehst du genau, warum „nicht“ oft vor dem Satzende oder vor dem Fokus steht.',
+          pickRows: [
+            { label: 'Verb / ganzer Satz', p1: 'Ich', p2: 'verstehe', mid: 'das Wort', focus: 'nicht.', end: '—', note: 'Bei der Verneinung des ganzen Satzes (ohne Satzklammer) steht „nicht“ ganz am Satzende.', speak: 'Ich verstehe das Wort nicht.' },
+            { label: 'Vor Adjektiv', p1: 'Das Wetter', p2: 'ist', mid: 'heute', focus: 'nicht warm.', end: '—', note: 'Vor Adjektiven (warm, teuer, gut) und Adverbien steht „nicht“ direkt davor.', speak: 'Das Wetter ist heute nicht warm.' },
+            { label: 'Vor Ortsangabe', p1: 'Wir', p2: 'fahren', mid: 'morgen', focus: 'nicht nach Berlin.', end: '—', note: 'Vor festen Orts- oder Richtungsangaben mit Präposition (nach Berlin, im Büro) steht „nicht“ direkt davor.', speak: 'Wir fahren morgen nicht nach Berlin.' },
+            { label: 'In der Satzklammer', p1: 'Er', p2: 'kann', mid: 'heute', focus: 'nicht', end: 'kommen.', note: 'Bei Modalverben, trennbaren Verben und Perfekt steht „nicht“ VOR dem zweiten Verbteil / Präfix am Ende!', speak: 'Er kann heute nicht kommen.' },
+            { label: 'Teil-Negation', p1: 'Sie', p2: 'kommt', mid: 'nicht heute,', focus: 'sondern morgen.', end: '—', note: 'Willst du nur EIN bestimmtes Wort verneinen, steht „nicht“ direkt vor diesem Wort (oft mit „sondern“).', speak: 'Sie kommt nicht heute, sondern morgen.' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei nicht & kein',
+      traps: [
+        { bad: 'Ich habe nicht ein Auto.', good: 'Ich habe kein Auto.', why: '„nicht + ein“ wird im Deutschen immer zu „kein“ zusammengezogen!' },
+        { bad: 'Ich kenne keinen den Mann.', good: 'Ich kenne den Mann nicht.', why: 'Vor einem bestimmten Artikel (den, die, das) oder Possessivartikel (mein) steht IMMER „nicht“!' },
+        { bad: 'Er kann heute kommen nicht.', good: 'Er kann heute nicht kommen.', why: '„nicht“ steht in der Satzklammer VOR dem Infinitiv / Partizip II / Präfix am Satzende!' }
+      ]
+    },
+
+    'a1-nom-akk': {
+      customType: 'board',
+      kicker: 'Visuelles System · Nominativ & Akkusativ (A1)',
+      tabs: [
+        'Subjekt → Objekt & Rollentausch',
+        'Nur maskulin ändert sich!',
+        'Nominativ- vs. Akkusativ-Verben'
+      ],
+      steps: [
+        {
+          title: 'Wer handelt (Nominativ)? Wen / Was (Akkusativ)?',
+          sub: 'Vergleiche Normalstellung und Rollentausch direkt untereinander: Im Deutschen zeigt der ARTIKEL (der vs. den) die Rolle — nicht der Platz!',
+          pickRows: [
+            { label: 'Normal (Subjekt Pos. 1)', p1: 'Der Hund (Nom.)', p2: 'sieht', mid: 'im Park', focus: 'den Mann (Akk.).', end: '—', note: 'Wer sieht? → Der Hund (Nominativ = Subjekt). Wen sieht er? → den Mann (Akkusativ = Objekt, der → den!).', speak: 'Der Hund sieht im Park den Mann.' },
+            { label: 'Rollentausch (Objekt Pos. 1)', p1: 'Den Mann (Akk.)', p2: 'sieht', mid: 'im Park', focus: 'der Hund (Nom.).', end: '—', note: 'Gleiche Bedeutung! „Den Mann“ steht zwar auf Position 1, bleibt aber wegen „den“ das Objekt — „der Hund“ bleibt das Subjekt!', speak: 'Den Mann sieht im Park der Hund.' },
+            { label: 'Mit unbestimmtem Artikel', p1: 'Herr Weber (Nom.)', p2: 'kauft', mid: 'in der Bäckerei', focus: 'einen Kaffee (Akk.).', end: '—', note: 'Maskulin unbestimmt im Akkusativ: ein Kaffee → einen Kaffee! (Neutral/Feminin bleiben unverändert.)', speak: 'Herr Weber kauft in der Bäckerei einen Kaffee.' }
+          ]
+        },
+        {
+          title: 'Auf einen Blick: Nur MASKULIN ändert sich im Akkusativ!',
+          sub: 'Merke dir genau EINE einzige Zeile: Bei maskulin (der) kommt im Akkusativ immer „-n“ dazu. Neutral, feminin und Plural bleiben 100 % gleich!',
+          tableHead: ['Genus', 'Nominativ', 'Akkusativ', 'Beispiel (Akk.)', 'Audio'],
+          tableRows: [
+            ['<strong>maskulin</strong> (ändert sich!)', 'der · ein · kein · mein', '<span class="gvs-subj-inline">den · einen · keinen · meinen</span>', 'Ich nehme <strong>den</strong> Bus / <strong>einen</strong> Tee.', 'Ich nehme den Bus und einen Tee.'],
+            ['neutral (bleibt gleich)', 'das · ein · kein · mein', 'das · ein · kein · mein', 'Sie liest <strong>das</strong> Buch / <strong>ein</strong> Buch.', 'Sie liest ein Buch.'],
+            ['feminin (bleibt gleich)', 'die · eine · keine · meine', 'die · eine · keine · meine', 'Wir kaufen <strong>die</strong> Lampe / <strong>eine</strong> Lampe.', 'Wir kaufen eine Lampe.'],
+            ['Plural (bleibt gleich)', 'die · — · keine · meine', 'die · — · keine · meine', 'Er sucht <strong>die</strong> Schlüssel / <strong>keine</strong> Äpfel.', 'Er sucht die Schlüssel.']
+          ],
+          rules: [
+            { title: 'Die 1-Zeilen-Abkürzung', text: 'Im Akkusativ ändert sich NUR <strong>der → den</strong> (und <strong>ein → einen, kein → keinen, mein → meinen</strong>). Alles andere bleibt wie im Nominativ!' },
+            { title: 'Testfrage im Alltag', text: 'Frage immer: <strong>Wer</strong> handelt? (= Nominativ) — <strong>Wen oder was</strong> betrifft die Handlung? (= Akkusativ).' }
+          ]
+        },
+        {
+          title: 'Welche Verben verlangen Nominativ, welche Akkusativ?',
+          sub: 'Fast alle deutschen Verben mit Objekt stehen mit Akkusativ — nur eine kleine Gruppe („Gleichsetzungs-Verben“) verlangt IMMER Nominativ!',
+          tableHead: ['Kasus', 'Typische Verben', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>IMMER Nominativ</strong>', 'sein · werden · bleiben · heißen', 'Das ist <strong>ein</strong> neuer Tisch. Er wird <strong>ein</strong> guter Arzt.', 'Das ist ein neuer Tisch.'],
+            ['<strong>Akkusativ</strong> (Besitz & Bedarf)', 'haben · brauchen · suchen · finden · es gibt', 'Ich brauche <strong>einen</strong> Stift. Hier gibt es <strong>einen</strong> Park.', 'Ich brauche einen Stift. Hier gibt es einen Park.'],
+            ['<strong>Akkusativ</strong> (Alltag & Konsum)', 'kaufen · nehmen · essen · trinken · bestellen · mögen', 'Er bestellt <strong>einen</strong> Kaffee und <strong>einen</strong> Kuchen.', 'Er bestellt einen Kaffee und einen Kuchen.'],
+            ['<strong>Akkusativ</strong> (Personen & Dinge)', 'sehen · hören · kennen · besuchen · fragen · anrufen', 'Wir besuchen <strong>unseren</strong> Freund in Köln.', 'Wir besuchen unseren Freund in Köln.']
+          ],
+          rules: [
+            { title: 'Wichtige Falle: „es gibt“', text: 'Nach <strong>es gibt</strong> steht IMMER der Akkusativ: <em>Hier gibt es <strong>einen</strong> Supermarkt</em> (niemals „ein Supermarkt“!).' },
+            { title: 'Wichtige Falle: „sein / werden“', text: 'Nach <strong>sein / werden / bleiben</strong> steht niemals Akkusativ: <em>Das ist <strong>ein</strong> Hund</em> (nicht „einen Hund“!).' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Nominativ & Akkusativ',
+      traps: [
+        { bad: 'Das ist einen neuen Tisch.', good: 'Das ist ein neuer Tisch.', why: 'Nach „sein / werden / bleiben“ steht IMMER Nominativ, niemals Akkusativ!' },
+        { bad: 'Hier gibt es ein großer Park.', good: 'Hier gibt es einen großen Park.', why: '„es gibt“ verlangt IMMER Akkusativ (maskulin: ein → einen)!' },
+        { bad: 'Ich trinke gern ein Kaffee.', good: 'Ich trinke gern einen Kaffee.', why: '„der Kaffee“ ist maskulin → nach „trinken“ steht Akkusativ: einen Kaffee!' }
+      ]
+    },
+
+    'a2-perfekt': {
+      customType: 'board',
+      kicker: 'Visuelles System · Perfekt: haben vs. sein & Partizip II (A2)',
+      tabs: [
+        'Satzklammer (Präsens → Perfekt)',
+        'haben vs. sein (Entscheidung)',
+        'Partizip II (Die 4 Baupläne)'
+      ],
+      steps: [
+        {
+          title: 'Präsens → Perfekt: Die Satzklammer im Alltag',
+          sub: 'Im Perfekt steht „haben“ oder „sein“ konjugiert auf Position 2 — das Partizip II schließt den Satz ganz am Ende. Klicke auf eine Zeile!',
+          pickRows: [
+            { label: 'Regelmäßig (haben)', p1: 'Ich', p2: 'habe', mid: 'gestern zwei Stunden Deutsch', focus: '—', end: 'gelernt.', note: 'Präsens: „Ich lerne Deutsch.“ → Perfekt: Hilfsverb „habe“ auf Pos. 2 + Partizip II „gelernt“ (ge-…-t) am Ende.', speak: 'Ich habe gestern zwei Stunden Deutsch gelernt.' },
+            { label: 'Unregelmäßig (haben)', p1: 'Er', p2: 'hat', mid: 'eine lange E-Mail', focus: '—', end: 'geschrieben.', note: 'Unregelmäßige Verben enden im Partizip II auf „-en“ (oft mit Vokalwechsel: schreiben → geschrieben).', speak: 'Er hat eine lange E-Mail geschrieben.' },
+            { label: 'Trennbares Verb', p1: 'Wir', p2: 'haben', mid: 'am Samstag im Markt', focus: '—', end: 'eingekauft.', note: 'Bei trennbaren Verben rutscht „-ge-“ genau zwischen Präfix und Stamm: ein + ge + kauft!', speak: 'Wir haben am Samstag im Markt eingekauft.' },
+            { label: 'Untrennbar / -ieren', p1: 'Sie', p2: 'hat', mid: 'ihre Großeltern in Wien', focus: '—', end: 'besucht.', note: 'Verben mit be-, ver-, er-, ent-, ge- sowie Verben auf „-ieren“ (studiert) bilden das Partizip II OHNE „ge-“!', speak: 'Sie hat ihre Großeltern in Wien besucht.' },
+            { label: 'Bewegung A → B (sein)', p1: 'Am Sonntag', p2: 'sind', mid: 'wir mit dem Zug nach München', focus: '—', end: 'gefahren.', note: 'Ortswechsel von A nach B → Hilfsverb „sein“ (sind) auf Pos. 2 + Partizip II (gefahren) am Satzende!', speak: 'Am Sonntag sind wir mit dem Zug nach München gefahren.' }
+          ]
+        },
+        {
+          title: 'haben oder sein? Der klare 2-Spalten-Vergleich',
+          sub: 'Merke dir die kleinere Gruppe („sein“): Ortswechsel A → B, Zustandswechsel und 3 feste Ausnahmen. Fast alle anderen Verben (~90 %) nutzen „haben“!',
+          tableHead: ['Hilfsverb', 'Regel / Kategorie', 'Typische Verben + Beispiel', 'Audio'],
+          tableRows: [
+            ['<span class="gvs-subj-inline">sein</span>', '<strong>1. Ortswechsel (A → B)</strong>', 'gehen, fahren, fliegen, kommen, laufen · <em>Er <strong>ist</strong> nach Hause gegangen.</em>', 'Er ist nach Hause gegangen.'],
+            ['<span class="gvs-subj-inline">sein</span>', '<strong>2. Zustandswechsel</strong>', 'aufstehen, einschlafen, aufwachen, werden · <em>Ich <strong>bin</strong> um 6 Uhr aufgestanden.</em>', 'Ich bin um 6 Uhr aufgestanden.'],
+            ['<span class="gvs-subj-inline">sein</span>', '<strong>3. Feste Ausnahmen</strong>', 'sein (gewesen), bleiben (geblieben), passieren (passiert) · <em>Wir <strong>sind</strong> zu Hause geblieben.</em>', 'Wir sind zu Hause geblieben.'],
+            ['<strong>haben</strong> (~90 %)', '<strong>Alle Verben mit Akkusativobjekt</strong>', 'kaufen, essen, lesen, sehen, machen · <em>Sie <strong>hat</strong> einen Kuchen gebacken.</em>', 'Sie hat einen Kuchen gebacken.'],
+            ['<strong>haben</strong> (~90 %)', '<strong>Reflexive Verben & Ruhe</strong>', 'sich freuen, schlafen, arbeiten, warten · <em>Ich <strong>habe</strong> gut geschlafen.</em>', 'Ich habe gut geschlafen.']
+          ],
+          rules: [
+            { title: 'Alltags-Tipp: Präteritum!', text: 'Für <strong>sein</strong> (war), <strong>haben</strong> (hatte) und <strong>Modalverben</strong> (konnte, musste, wollte) benutzt man auch im gesprochenen Deutsch fast immer Präteritum!' },
+            { title: 'Achtung bei „bleiben“', text: 'Obwohl „bleiben“ KEINE Bewegung ist, bildet es das Perfekt immer mit <strong>sein</strong>: <em>Ich <strong>bin</strong> im Hotel geblieben.</em>' }
+          ]
+        },
+        {
+          title: 'Bildung des Partizip II · Die 4 Baupläne',
+          sub: 'Jedes deutsche Verb folgt genau einem dieser 4 Muster:',
+          tableHead: ['Verbtyp', 'Bauplan', 'Beispiele (Infinitiv → Partizip II)', 'Audio'],
+          tableRows: [
+            ['<strong>1. Regelmäßig</strong>', '<code>ge- + Stamm + -t</code>', 'lernen → <strong>gelernt</strong> · arbeiten → <strong>gearbeitet</strong>', 'lernen, gelernt. arbeiten, gearbeitet.'],
+            ['<strong>2. Unregelmäßig</strong>', '<code>ge- + Stamm* + -en</code>', 'trinken → <strong>getrunken</strong> · sprechen → <strong>gesprochen</strong> · gehen → <strong>gegangen</strong>', 'trinken, getrunken. sprechen, gesprochen.'],
+            ['<strong>3. Trennbar</strong>', '<code>Präfix + ge + Stamm + -t/-en</code>', 'anrufen → <strong>angerufen</strong> · aufmachen → <strong>aufgemacht</strong>', 'anrufen, angerufen. aufmachen, aufgemacht.'],
+            ['<strong>4. Untrennbar & -ieren</strong>', '<code>OHNE ge-!</code>', 'verstehen → <strong>verstanden</strong> · bezahlen → <strong>bezahlt</strong> · studieren → <strong>studiert</strong>', 'verstehen, verstanden. studieren, studiert.']
+          ],
+          rules: [
+            { title: 'Eselsbrücke für „ohne ge-“', text: 'Untrennbare Präfixe (<strong>be-, emp-, ent-, er-, ge-, miss-, ver-, zer-</strong>) und Verben auf <strong>-ieren</strong> (telefonieren, reparieren) bekommen NIE „ge-“!' },
+            { title: 'Stamm auf -t / -d', text: 'Bei Verben auf -t / -d (arbeiten, warten, antworten) fügt man ein „-e-“ ein: <strong>gearbeitet, gewartet, geantwortet</strong>.' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler im Perfekt',
+      traps: [
+        { bad: 'Ich habe am Wochenende nach Berlin gefahren.', good: 'Ich bin am Wochenende nach Berlin gefahren.', why: '„fahren“ ist ein Ortswechsel (A → B) → Perfekt mit „sein“!' },
+        { bad: 'Er hat das Buch geSTUDIERT / geVERSTANDEN.', good: 'Er hat das Buch studiert / verstanden.', why: 'Verben auf „-ieren“ und untrennbare Präfixe (ver-, be-, er- …) haben KEIN „ge-“!' },
+        { bad: 'Ich habe zu Hause geblieben.', good: 'Ich bin zu Hause geblieben.', why: '„bleiben“, „sein“ und „passieren“ bilden das Perfekt immer mit „sein“!' }
+      ]
+    },
+
+    'a1-artikel-best-unbest': {
+      customType: 'board',
+      kicker: 'Visuelles System · Bestimmte, unbestimmte & Nullartikel (A1)',
+      tabs: [
+        'Neu (ein) → Bekannt (der) → ∅',
+        'Alle Formen (Nom. · Akk. · Dat.)',
+        'Wann Nullartikel (∅)?'
+      ],
+      steps: [
+        {
+          title: 'Die 3 Stufen im Gespräch: ein → der → ∅',
+          sub: 'Vergleiche direkt untereinander, wann man unbestimmte Artikel (ein/eine), bestimmte Artikel (der/die/das) oder gar keinen Artikel (∅) benutzt.',
+          tableHead: ['Situation', 'Artikel-Typ', 'Beispiel im Zusammenhang', 'Audio'],
+          tableRows: [
+            ['<strong>1. Zum ersten Mal erwähnt</strong> (neu / egal welches)', '<span class="gvs-subj-inline">ein · eine · einen</span>', 'Im Park läuft <strong>ein</strong> Hund. Herr Weber kauft <strong>einen</strong> Tisch.', 'Im Park läuft ein Hund. Herr Weber kauft einen Tisch.'],
+            ['<strong>2. Schon bekannt</strong> (genau dieses Ding)', '<span class="gvs-subj-inline">der · die · das · den</span>', '<strong>Der</strong> Hund ist freundlich. <strong>Der</strong> Tisch steht im Wohnzimmer.', 'Der Hund ist freundlich. Der Tisch steht im Wohnzimmer.'],
+            ['<strong>3. Einmalig auf der Welt</strong>', 'der · die · das', '<strong>Die</strong> Sonne scheint heute warm. <strong>Der</strong> Mond ist hell.', 'Die Sonne scheint heute warm.'],
+            ['<strong>4. Unbest. Plural · Beruf · Stoff</strong>', '<strong>∅ (kein Artikel!)</strong>', 'Sie ist <strong>∅</strong> Ärztin, kauft <strong>∅</strong> Blumen und trinkt <strong>∅</strong> Kaffee.', 'Sie ist Ärztin, kauft Blumen und trinkt Kaffee.']
+          ],
+          rules: [
+            { title: 'Goldene Gesprächsregel', text: 'Erste Nennung = <strong>ein / eine / einen</strong> (neu). Zweite Nennung = <strong>der / die / das / den</strong> (beide wissen jetzt, was gemeint ist).' },
+            { title: 'Plural hat kein „ein“!', text: 'Singular: <em>Ich kaufe <strong>eine</strong> Blume.</em> → Plural: <em>Ich kaufe <strong>∅</strong> Blumen</em> (ohne Artikel!).' }
+          ]
+        },
+        {
+          title: 'Bestimmt (der) vs. unbestimmt (ein) im Kasus-Vergleich',
+          sub: 'Jede Zelle zeigt beide Formen direkt nebeneinander — achte besonders auf maskulin Akkusativ und alle Dativ-Endungen!',
+          tableHead: ['Kasus', 'maskulin', 'neutral', 'feminin', 'Plural'],
+          tableRows: [
+            ['<strong>Nominativ</strong> (Wer?)', 'der / ein', 'das / ein', 'die / eine', 'die / ∅'],
+            ['<strong>Akkusativ</strong> (Wen/Was?)', '<span class="gvs-subj-inline">den / einen</span>', 'das / ein', 'die / eine', 'die / ∅'],
+            ['<strong>Dativ</strong> (Wem?)', '<span class="gvs-subj-inline">dem / einem</span>', '<span class="gvs-subj-inline">dem / einem</span>', '<span class="gvs-subj-inline">der / einer</span>', '<span class="gvs-subj-inline">den (+ -n) / ∅ (+ -n)</span>']
+          ],
+          rules: [
+            { title: 'Dativ-Merkwort: m-r-m-n', text: 'Im Dativ enden die Artikel auf <strong>-m</strong> (mask./neutr.: dem/einem), <strong>-r</strong> (fem.: der/einer) und <strong>-n</strong> (Plural: den Kindern).' },
+            { title: 'Unbestimmt = wie kein-', text: 'Die Endungen von <em>ein-</em>, <em>kein-</em> und <em>mein-/dein-</em> sind im Singular zu 100 % identisch!' }
+          ]
+        },
+        {
+          title: 'Wann steht KEIN Artikel? (Die 5 Nullartikel-Regeln ∅)',
+          sub: 'In diesen 5 Fällen lässt das Deutsche den Artikel weg:',
+          tableHead: ['Kategorie', 'Regel', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>1. Berufe & Nationalitäten</strong>', 'nach <em>sein / werden / arbeiten als</em>', 'Frau Weber ist <strong>∅</strong> Ärztin. Er arbeitet als <strong>∅</strong> Koch.', 'Frau Weber ist Ärztin. Er arbeitet als Koch.'],
+            ['<strong>2. Unbestimmter Plural</strong>', 'Plural von „ein / eine“ hat keinen Artikel', 'Auf dem Tisch liegen <strong>∅</strong> Bücher und <strong>∅</strong> Stifte.', 'Auf dem Tisch liegen Bücher und Stifte.'],
+            ['<strong>3. Getränke & Stoffe</strong>', 'unzählbare Mengen (Kaffee, Wasser, Zeit, Geld)', 'Ich trinke gern <strong>∅</strong> Tee ohne <strong>∅</strong> Zucker.', 'Ich trinke gern Tee ohne Zucker.'],
+            ['<strong>4. Städte & Länder</strong>', 'die meisten Länder (Ausnahmen: die Schweiz, die Türkei, die USA)', 'Wir fahren nach <strong>∅</strong> Wien und <strong>∅</strong> Österreich.', 'Wir fahren nach Wien und Österreich.'],
+            ['<strong>5. Sprachen & Fächer</strong>', 'Sprachen und Schulfächer', 'Lina lernt <strong>∅</strong> Deutsch und <strong>∅</strong> Musik.', 'Lina lernt Deutsch und Musik.']
+          ],
+          rules: [
+            { title: 'Ausnahme mit Adjektiv!', text: 'Steht vor dem Beruf ein Adjektiv, kommt wieder ein Artikel dazu: <em>Sie ist <strong>∅</strong> Ärztin</em> → <em>Sie ist <strong>eine sehr gute</strong> Ärztin!</em>' },
+            { title: 'Länder mit Artikel', text: 'Merke die wichtigsten Länder MIT Artikel: <strong>die</strong> Schweiz, <strong>die</strong> Türkei, <strong>die</strong> Ukraine, <strong>die</strong> Niederlande (Pl.), <strong>die</strong> USA (Pl.).' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Artikeln',
+      traps: [
+        { bad: 'Frau Weber ist eine Ärztin.', good: 'Frau Weber ist Ärztin.', why: 'Berufe nach „sein / werden / arbeiten als“ stehen ohne Artikel (außer mit Adjektiv).' },
+        { bad: 'Ich kaufe ein Blumen und ein Kaffee.', good: 'Ich kaufe Blumen und Kaffee.', why: 'Unbestimmter Plural und unzählbare Stoffe haben KEINEN unbestimmten Artikel.' },
+        { bad: 'Ich sehe ein Hund. Ein Hund ist groß.', good: 'Ich sehe einen Hund. Der Hund ist groß.', why: 'Akkusativ maskulin: ein → einen. Bei der 2. Nennung ist der Hund bekannt → Der Hund!' }
+      ]
+    },
+
     'a1-satzstruktur': {
       customType: 'satzstruktur',
       kicker: 'Visuelles System · Position 2 & Satzklammer (A1–A2)',
@@ -1131,6 +1384,167 @@ window.DLGramVisual = (function () {
     );
   }
 
+  function renderVisualBoard(g, data, esc, opts) {
+    const tabIdx = Math.min(Math.max(st.boardTab[g.id] || 0, 0), data.tabs.length - 1);
+    const step = data.steps[tabIdx];
+    const totalUeb = (opts && opts.totalUeb) || 0;
+    const praxisCount = (opts && opts.praxisCount) || 0;
+    const nextTab = (tabIdx + 1) % data.tabs.length;
+
+    let bodyHtml = '';
+
+    if (step.svg) {
+      bodyHtml += '<div class="gvs-move-wrap" style="height:72px">' + step.svg + '</div>';
+    }
+
+    if (step.pickRows && step.pickRows.length) {
+      const pkKey = g.id + '_' + tabIdx;
+      const pIdx = Math.min(Math.max(st.boardPick[pkKey] || 0, 0), step.pickRows.length - 1);
+      const cur = step.pickRows[pIdx];
+      const hasEnd = cur.end && cur.end !== '—';
+      const hasFocus = cur.focus && cur.focus !== '—';
+
+      bodyHtml +=
+        '<div class="gvm-klammer-stage">' +
+          '<div class="gvm-klammer-slots">' +
+            '<div class="gvm-slot">' +
+              '<span class="gvm-slot-label">Position 1</span>' +
+              '<strong class="gvm-slot-word">' + esc(cur.p1) + '</strong>' +
+            '</div>' +
+            '<div class="gvm-slot gvm-slot-verb">' +
+              '<span class="gvm-slot-label">Position 2 · Verb</span>' +
+              '<strong class="gvm-slot-word">' + esc(cur.p2) + '</strong>' +
+            '</div>' +
+            '<div class="gvm-slot gvm-slot-mid">' +
+              '<span class="gvm-slot-label">Mittelfeld</span>' +
+              '<strong class="gvm-slot-word">' + esc(cur.mid) + '</strong>' +
+            '</div>' +
+            '<div class="gvm-slot ' + (hasEnd ? 'gvm-slot-end' : 'gvs-slot-p1 is-swapped') + '">' +
+              '<span class="gvm-slot-label">' + (hasEnd ? 'Satzende · Klammer' : 'Fokus / Ende') + '</span>' +
+              '<strong class="gvm-slot-word">' + esc(hasEnd ? cur.end : (hasFocus ? cur.focus : '—')) + '</strong>' +
+            '</div>' +
+          '</div>' +
+          '<div class="gvm-klammer-note">' +
+            '<span class="gv-caption-tag">' + esc(cur.label) + '</span>' +
+            '<p class="gvm-klammer-note-text" style="flex:1">' + esc(cur.note) + '</p>' +
+            '<button type="button" class="btn btn-soft btn-sm" data-gv-speak="' + esc(cur.speak) + '">🔊 Anhören</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="gvm-table-scroll">' +
+          '<table class="gvm-satz-table gvs-compare-table">' +
+            '<thead><tr>' +
+              '<th>Muster</th><th>Pos. 1</th><th class="gvs-pillar-head">Pos. 2</th><th>Mittelfeld</th><th>' + (step.pickRows.some(r => r.end && r.end !== '—') ? 'Ende / Fokus' : 'Fokus') + '</th><th class="gvm-col-audio">Audio</th>' +
+            '</tr></thead>' +
+            '<tbody>' +
+              step.pickRows.map((r, i) => {
+                const tail = (r.focus && r.focus !== '—' ? r.focus : '') + (r.end && r.end !== '—' ? ((r.focus && r.focus !== '—') ? ' ' : '') + r.end : '');
+                return '<tr class="gvm-satz-row' + (i === pIdx ? ' is-active' : '') + '" data-gvb-pick="' + i + '" tabindex="0">' +
+                  '<td><span class="gvm-use-badge">' + esc(r.label) + '</span></td>' +
+                  '<td>' + esc(r.p1) + '</td>' +
+                  '<td class="gvs-pillar-cell"><strong>' + esc(r.p2) + '</strong></td>' +
+                  '<td>' + esc(r.mid) + '</td>' +
+                  '<td class="gvm-cell-end"><strong>' + esc(tail) + '</strong></td>' +
+                  '<td class="gvm-col-audio"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(r.speak) + '" title="Satz anhören" aria-label="Satz anhören">🔊</button></td>' +
+                '</tr>';
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>';
+    }
+
+    if (step.tableHead && step.tableRows) {
+      const hasAudioCol = step.tableHead[step.tableHead.length - 1] === 'Audio';
+      bodyHtml +=
+        '<div class="gvm-table-scroll">' +
+          '<table class="gvm-satz-table gvs-compare-table">' +
+            '<thead><tr>' +
+              step.tableHead.map((h, hi) =>
+                '<th' + (hasAudioCol && hi === step.tableHead.length - 1 ? ' class="gvm-col-audio"' : '') + '>' + esc(h) + '</th>'
+              ).join('') +
+            '</tr></thead>' +
+            '<tbody>' +
+              step.tableRows.map(row =>
+                '<tr>' +
+                  row.map((cell, ci) => {
+                    if (hasAudioCol && ci === row.length - 1) {
+                      return '<td class="gvm-col-audio"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(cell) + '" title="Beispiel anhören" aria-label="Beispiel anhören">🔊</button></td>';
+                    }
+                    return '<td>' + cell + '</td>';
+                  }).join('') +
+                '</tr>'
+              ).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</div>';
+    }
+
+    if (step.rules && step.rules.length) {
+      bodyHtml +=
+        '<div class="gvm-rule-grid">' +
+          step.rules.map(r =>
+            '<div class="gvm-rule-box">' +
+              '<div class="gvm-rule-title">' + esc(r.title) + '</div>' +
+              '<p class="gvm-rule-text">' + r.text + '</p>' +
+            '</div>'
+          ).join('') +
+        '</div>';
+    }
+
+    return (
+      '<div class="gv-stage-wrap gvm-wrap" id="gvVisualStage" data-topic="' + esc(g.id) + '">' +
+        '<div class="work-top">' +
+          '<span class="kicker">' + esc(data.kicker) + '</span>' +
+          '<span class="badge tabular-nums">' + (tabIdx + 1) + ' / ' + data.tabs.length + ' Schritte</span>' +
+        '</div>' +
+
+        '<div class="gv-scene-tabs" role="tablist">' +
+          data.tabs.map((label, idx) =>
+            '<button type="button" class="gv-scene-tab' + (idx === tabIdx ? ' is-active' : '') + '" data-gvb-tab="' + idx + '">' +
+              '<span class="gv-scene-tab-num tabular-nums">' + (idx + 1) + '</span>' +
+              '<span>' + esc(label) + '</span>' +
+            '</button>'
+          ).join('') +
+        '</div>' +
+
+        '<div class="gvm-card">' +
+          '<div class="gvm-card-head">' +
+            '<div>' +
+              '<h3 class="gvm-card-title">' + esc(step.title) + '</h3>' +
+              '<p class="gvm-card-sub">' + esc(step.sub) + '</p>' +
+            '</div>' +
+          '</div>' +
+          bodyHtml +
+        '</div>' +
+
+        '<div class="gvm-step-nav">' +
+          '<button type="button" class="btn btn-soft btn-sm" data-gvb-tab="' + nextTab + '">' +
+            (tabIdx < data.tabs.length - 1 ? 'Nächster Schritt: ' + esc(data.tabs[nextTab]) + ' →' : 'Zurück zu Schritt 1: ' + esc(data.tabs[0]) + ' ↺') +
+          '</button>' +
+        '</div>' +
+
+        '<section class="gv-panel">' +
+          '<h3 class="gv-panel-title">' + esc(data.trapsTitle) + '</h3>' +
+          '<div class="gv-trap-list gvm-trap-grid">' +
+            data.traps.map(tr =>
+              '<div class="gv-trap-item">' +
+                '<div><span class="gv-trap-bad">✗ ' + esc(tr.bad) + '</span></div>' +
+                '<div><span class="gv-trap-good">✓ ' + esc(tr.good) + '</span></div>' +
+                '<span class="gv-trap-why">' + esc(tr.why) + '</span>' +
+              '</div>'
+            ).join('') +
+          '</div>' +
+        '</section>' +
+
+        '<div class="work-foot">' +
+          (praxisCount
+            ? '<button type="button" class="btn btn-soft" id="btnToSatzbauPraxis">✍ Satzbau-Praxis (' + praxisCount + ' freie Sätze)</button>'
+            : '<span></span>') +
+          '<button type="button" class="btn btn-primary" id="btnToRegel">Weiter: Übungen (' + totalUeb + ') →</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function render(g, esc, opts) {
     const data = VISUAL_TOPICS[g.id];
     if (!data) return '';
@@ -1140,6 +1554,9 @@ window.DLGramVisual = (function () {
     }
     if (data.customType === 'satzstruktur') {
       return renderSatzstruktur(g, data, esc, opts);
+    }
+    if (data.customType === 'board') {
+      return renderVisualBoard(g, data, esc, opts);
     }
 
     const sIdx = Math.min(st.sceneIdx[g.id] || 0, data.scenes.length - 1);
@@ -1366,6 +1783,28 @@ window.DLGramVisual = (function () {
     stage.querySelectorAll('[data-gvs-klammer]').forEach(row => {
       const pick = () => {
         st.satzKlammerIdx = Number(row.dataset.gvsKlammer) || 0;
+        onRerender();
+      };
+      row.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('[data-gv-speak]')) return;
+        pick();
+      });
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+      });
+    });
+
+    stage.querySelectorAll('[data-gvb-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        st.boardTab[g.id] = Number(btn.dataset.gvbTab) || 0;
+        onRerender();
+      });
+    });
+
+    stage.querySelectorAll('[data-gvb-pick]').forEach(row => {
+      const pick = () => {
+        const tIdx = st.boardTab[g.id] || 0;
+        st.boardPick[g.id + '_' + tIdx] = Number(row.dataset.gvbPick) || 0;
         onRerender();
       };
       row.addEventListener('click', (e) => {
