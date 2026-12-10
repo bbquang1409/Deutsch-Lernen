@@ -48,7 +48,7 @@ window.DLGramVisual = (function () {
           title: 'Komposita (Zusammengesetzte Nomen): Das LETZTE Wort bestimmt den Artikel!',
           sub: 'Egal wie lang ein deutsches Wort ist — schau einfach ganz nach rechts auf das Grundwort!',
           svg:
-            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">' +
+            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
               '<defs><marker id="gvsKompArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
               '<rect x="36" y="14" width="215" height="38" rx="12" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.4"/>' +
               '<text x="143" y="30" text-anchor="middle" fill="#46628a" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">WORT 1 (BESCHREIBT)</text>' +
@@ -223,7 +223,7 @@ window.DLGramVisual = (function () {
           title: 'Ab 21 gilt im Deutschen: Einer + „und“ + Zehner!',
           sub: 'Lies zweistellige Zahlen ab 21 immer von rechts nach links (24 = vier-und-zwanzig)!',
           svg:
-            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">' +
+            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
               '<defs><marker id="gvsZahlArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
               '<rect x="64" y="14" width="150" height="38" rx="12" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.5"/>' +
               '<text x="139" y="39" text-anchor="middle" fill="#142b50" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">2 · 4</text>' +
@@ -416,7 +416,7 @@ window.DLGramVisual = (function () {
           title: 'Possessivartikel funktionieren immer in 2 Schritten',
           sub: 'Erst den BESITZER bestimmen (Stamm: mein-, dein-, sein-, ihr- …), dann die ENDUNG nach dem Nomen wählen.',
           svg:
-            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">' +
+            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
               '<defs><marker id="gvsPossArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
               '<rect x="40" y="14" width="295" height="38" rx="12" fill="#23498a"/>' +
               '<text x="187" y="30" text-anchor="middle" fill="#dceaff" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">SCHRITT 1 · BESITZER</text>' +
@@ -672,7 +672,7 @@ window.DLGramVisual = (function () {
           title: 'Wann „kein“ und wann „nicht“? (Direktvergleich)',
           sub: 'Die 1-Sekunden-Regel: Prüfe zuerst, ob vor dem Nomen ein unbestimmter Artikel („ein / eine“) oder kein Artikel („∅“) steht.',
           svg:
-            '<svg class="gvs-move-svg" viewBox="0 0 800 72" preserveAspectRatio="none" aria-hidden="true">' +
+            '<svg class="gvs-move-svg" viewBox="0 0 800 72" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
               '<rect x="235" y="4" width="330" height="24" rx="12" fill="#23498a"/>' +
               '<text x="400" y="20" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">NOMEN MIT „ein / eine / ∅“?</text>' +
               '<path d="M 320 28 L 200 48" stroke="#23498a" stroke-width="2.5"/>' +
@@ -1540,7 +1540,7 @@ window.DLGramVisual = (function () {
 
           '<div class="gvm-klammer-stage">' +
             '<div class="gvm-klammer-arc-wrap" aria-hidden="true">' +
-              '<svg class="gvm-klammer-svg" viewBox="0 0 800 54" preserveAspectRatio="none">' +
+              '<svg class="gvm-klammer-svg" viewBox="0 0 800 54" preserveAspectRatio="xMidYMid meet">' +
                 '<defs><marker id="gvmArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,1 L8,5 L0,9 Z" fill="#23498a"/></marker></defs>' +
                 '<path d="M 270 46 Q 485 4 700 42" fill="none" stroke="#23498a" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#gvmArrow)"/>' +
                 '<rect x="415" y="4" width="140" height="22" rx="11" fill="#23498a"/>' +
