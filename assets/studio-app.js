@@ -1293,7 +1293,7 @@
           totalUeb: totalV1Items + g.regel.length,
           praxisCount
         }) +
-          (g.id !== 'a1-modalverben' && window.DLGramLab ? window.DLGramLab.render(g, esc) : '') +
+          (g.id !== 'a1-modalverben' && g.id !== 'a1-satzstruktur' && window.DLGramLab ? window.DLGramLab.render(g, esc) : '') +
           (g.id === 'a1-zeitangaben' ? renderClockWidget() : '');
       } else {
       const modes = g.verstehen.modes;
@@ -1599,7 +1599,7 @@
           save();
           render();
         });
-        if (g.id !== 'a1-modalverben' && window.DLGramLab) window.DLGramLab.bind($('app'), render, speakDe);
+        if (g.id !== 'a1-modalverben' && g.id !== 'a1-satzstruktur' && window.DLGramLab) window.DLGramLab.bind($('app'), render, speakDe);
         const btnTR = $('btnToRegel');
         if (btnTR) btnTR.onclick = () => { st.gramTab = 'regel'; save(); render(); };
         document.querySelectorAll('[data-clk]').forEach(b => {
