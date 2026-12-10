@@ -1736,114 +1736,86 @@ window.DLGramVisual = (function () {
       const pIdx = Math.min(Math.max(st.satzPermIdx || 0, 0), variants.length - 1);
       const cur = variants[pIdx];
 
-      const arrowSvg = cur.arrowMode === 'base'
-        ? '<svg class="gvs-move-svg" viewBox="0 0 800 66" preserveAspectRatio="none" aria-hidden="true">' +
-            '<defs><marker id="gvsArrB" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
-            '<rect x="205" y="6" width="160" height="24" rx="12" fill="#23498a"/>' +
-            '<text x="285" y="22" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ANKER · POS. 2 FEST</text>' +
-            '<path d="M 365 20 Q 545 4 715 52" fill="none" stroke="#23498a" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#gvsArrB)"/>' +
-            '<rect x="492" y="18" width="118" height="20" rx="10" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.2"/>' +
-            '<text x="551" y="32" text-anchor="middle" fill="#173a78" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">SATZKLAMMER</text>' +
-          '</svg>'
-        : '<svg class="gvs-move-svg" viewBox="0 0 800 66" preserveAspectRatio="none" aria-hidden="true">' +
-            '<defs>' +
-              '<marker id="gvsArrMain" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker>' +
-              '<marker id="gvsArrSub" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#3b6dbb"/></marker>' +
-            '</defs>' +
-            '<path d="M ' + (cur.arrowMode === 'zeit' ? '505' : '585') + ' 56 Q 315 2 108 52" fill="none" stroke="#23498a" stroke-width="3" marker-end="url(#gvsArrMain)"/>' +
-            '<rect x="242" y="4" width="198" height="22" rx="11" fill="#23498a"/>' +
-            '<text x="341" y="19" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">' + (cur.arrowMode === 'zeit' ? 'ZEIT → POS. 1 (TAUSCH)' : 'ORT → POS. 1 (TAUSCH)') + '</text>' +
-            '<path d="M 118 56 Q 275 30 430 54" fill="none" stroke="#3b6dbb" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#gvsArrSub)"/>' +
-            '<rect x="218" y="34" width="144" height="20" rx="10" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.2"/>' +
-            '<text x="290" y="48" text-anchor="middle" fill="#173a78" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Subjekt → hinter Pos. 2</text>' +
-          '</svg>';
-
       tabBody =
-        '<div class="gvm-card">' +
-          '<div class="gvm-card-head">' +
-            '<div>' +
-              '<h3 class="gvm-card-title">Die Umstellprobe · Was darf auf Position 1?</h3>' +
-              '<p class="gvm-card-sub">Schalte zwischen Subjekt, Zeit und Ort vorn um — und vergleiche alle 3 Varianten direkt untereinander. <strong>Position 2 bewegt sich niemals!</strong></p>' +
-            '</div>' +
-            '<div class="gvm-filter-bar" role="tablist">' +
+        '<div class="gve-sheet">' +
+          '<div class="gve-header">' +
+            '<h3 class="gve-title">Position 2 &amp; Umstellprobe</h3>' +
+            '<div class="gve-seg" role="tablist">' +
               variants.map((v, i) =>
-                '<button type="button" class="gvm-filter-btn' + (i === pIdx ? ' is-active' : '') + '" data-gvs-perm="' + i + '">' +
-                  esc(v.btn) +
+                '<button type="button" class="gve-seg-btn' + (i === pIdx ? ' is-active' : '') + '" data-gvs-perm="' + i + '">' +
+                  esc(v.btn.split(' (')[0]) +
                 '</button>'
               ).join('') +
             '</div>' +
           '</div>' +
 
-          '<div class="gvm-klammer-stage">' +
-            '<div class="gvs-move-wrap">' + arrowSvg + '</div>' +
-            '<div class="gvm-klammer-slots">' +
-              '<div class="gvm-slot gvs-slot-p1' + (cur.arrowMode !== 'base' ? ' is-swapped' : '') + '">' +
-                '<span class="gvm-slot-label">Position 1 · ' + esc(cur.pos1Role) + '</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.pos1) + '</strong>' +
-              '</div>' +
-              '<div class="gvm-slot gvm-slot-verb">' +
-                '<span class="gvm-slot-label">Position 2 · Verb (Anker)</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.verb) + '</strong>' +
-              '</div>' +
-              '<div class="gvm-slot gvm-slot-mid">' +
-                '<span class="gvm-slot-label">Mittelfeld</span>' +
-                '<div class="gvs-mid-chips">' +
-                  cur.midParts.map(mp =>
-                    '<span class="gvs-mid-chip' + (mp.isSubj ? ' is-subj' : '') + '">' +
-                      '<strong>' + esc(mp.text) + '</strong>' +
-                      '<em>' + esc(mp.role) + '</em>' +
-                    '</span>'
-                  ).join('') +
-                '</div>' +
-              '</div>' +
-              '<div class="gvm-slot gvm-slot-end">' +
-                '<span class="gvm-slot-label">Ende · Klammer</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.end) + '</strong>' +
-              '</div>' +
+          '<div class="gve-sentence-hero">' +
+            '<div class="gve-sent-line">' +
+              '<span class="gve-seg-word gve-w-p1' + (cur.arrowMode !== 'base' ? ' is-moved' : '') + '">' +
+                '<span class="gve-w-txt">' + esc(cur.pos1) + '</span>' +
+                '<span class="gve-w-lbl">Pos. 1 · ' + esc(cur.pos1Role) + '</span>' +
+              '</span>' +
+              '<span class="gve-seg-word gve-w-verb">' +
+                '<span class="gve-w-txt">' + esc(cur.verb) + '</span>' +
+                '<span class="gve-w-lbl">Pos. 2 · Verb</span>' +
+              '</span>' +
+              '<span class="gve-seg-word gve-w-mid">' +
+                '<span class="gve-w-txt">' +
+                  cur.midParts.map(mp => mp.isSubj ? '<u class="gve-subj-u">' + esc(mp.text) + '</u>' : esc(mp.text)).join(' ') +
+                '</span>' +
+                '<span class="gve-w-lbl">Mittelfeld</span>' +
+              '</span>' +
+              '<span class="gve-seg-word gve-w-end">' +
+                '<span class="gve-w-txt">' + esc(cur.end) + '</span>' +
+                '<span class="gve-w-lbl">Ende</span>' +
+              '</span>' +
+              '<button type="button" class="gvm-mini-speak gve-hero-speak" data-gv-speak="' + esc(cur.speak) + '" title="Satz anhören" aria-label="Satz anhören">🔊</button>' +
             '</div>' +
-            '<div class="gvm-klammer-note">' +
-              '<p class="gvm-klammer-note-text" style="flex:1">' + esc(cur.moveNote) + '</p>' +
-              '<button type="button" class="btn btn-soft btn-sm" data-gv-speak="' + esc(cur.speak) + '">🔊 Anhören</button>' +
+            '<div class="gve-klammer-line" aria-hidden="true">' +
+              '<span class="gve-kl-tag">Pos. 2</span>' +
+              '<span class="gve-kl-bar"></span>' +
+              '<span class="gve-kl-cap">Satzklammer</span>' +
+              '<span class="gve-kl-bar"></span>' +
+              '<span class="gve-kl-tag">Ende</span>' +
             '</div>' +
           '</div>' +
 
-          '<div class="gvs-stack-head">Direktvergleich untereinander · Position 2 bleibt immer in derselben Spalte!</div>' +
-          '<div class="gvm-table-scroll">' +
-            '<table class="gvm-satz-table gvs-compare-table">' +
-              '<thead>' +
-                '<tr>' +
-                  '<th>Fokus</th>' +
-                  '<th>Position 1</th>' +
-                  '<th class="gvs-pillar-head">Position 2 (Verb)</th>' +
-                  '<th>Mittelfeld</th>' +
-                  '<th>Ende</th>' +
-                  '<th class="gvm-col-audio">Audio</th>' +
-                '</tr>' +
-              '</thead>' +
-              '<tbody>' +
-                variants.map((v, i) =>
-                  '<tr class="gvm-satz-row' + (i === pIdx ? ' is-active' : '') + '" data-gvs-perm="' + i + '" tabindex="0">' +
-                    '<td><span class="gvm-use-badge">' + esc(v.btn.split(' (')[0]) + '</span></td>' +
-                    '<td><strong>' + esc(v.pos1) + '</strong></td>' +
-                    '<td class="gvs-pillar-cell"><strong>' + esc(v.verb) + '</strong></td>' +
-                    '<td>' + v.midParts.map(mp => mp.isSubj ? '<span class="gvs-subj-inline">' + esc(mp.text) + '</span>' : esc(mp.text)).join(' · ') + '</td>' +
-                    '<td class="gvm-cell-end"><strong>' + esc(v.end) + '</strong></td>' +
-                    '<td class="gvm-col-audio"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(v.speak) + '" title="Satz anhören" aria-label="Satz anhören">🔊</button></td>' +
-                  '</tr>'
-                ).join('') +
-              '</tbody>' +
-            '</table>' +
-          '</div>' +
+          '<div class="gve-editorial">' +
+            '<div class="gve-main-col">' +
+              '<div class="gve-table-wrap">' +
+                '<table class="gve-table">' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th>Position 1</th>' +
+                      '<th class="is-pos2">Position 2</th>' +
+                      '<th>Mittelfeld</th>' +
+                      '<th class="is-end">Ende</th>' +
+                      '<th class="gve-col-spk"></th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' +
+                    variants.map((v, i) =>
+                      '<tr class="gve-row' + (i === pIdx ? ' is-active' : '') + '" data-gvs-perm="' + i + '" tabindex="0">' +
+                        '<td>' + (v.arrowMode !== 'base' ? '<strong class="gve-accent">' + esc(v.pos1) + '</strong>' : esc(v.pos1)) + '</td>' +
+                        '<td class="is-pos2"><strong>' + esc(v.verb) + '</strong></td>' +
+                        '<td>' + v.midParts.map(mp => mp.isSubj ? '<u class="gve-subj-u">' + esc(mp.text) + '</u>' : esc(mp.text)).join(' ') + '</td>' +
+                        '<td class="is-end"><strong>' + esc(v.end) + '</strong></td>' +
+                        '<td class="gve-col-spk"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(v.speak) + '" title="Anhören" aria-label="Anhören">🔊</button></td>' +
+                      '</tr>'
+                    ).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
 
-          '<div class="gvs-vs-box">' +
-            '<div class="gvs-vs-item is-bad">' +
-              '<span class="gvs-vs-tag">✗ Falsch · Verb auf Pos. 3!</span>' +
-              '<div class="gvs-vs-sent"><span class="gvs-tok">1: Am Samstag</span> <span class="gvs-tok">2: ich</span> <span class="gvs-tok is-err">3: kaufe</span> im Supermarkt ein.</div>' +
-            '</div>' +
-            '<div class="gvs-vs-item is-good">' +
-              '<span class="gvs-vs-tag">✓ Richtig · Verb bleibt auf Pos. 2!</span>' +
-              '<div class="gvs-vs-sent"><span class="gvs-tok">1: Am Samstag</span> <span class="gvs-tok is-ok">2: kaufe</span> <span class="gvs-tok">3: ich</span> im Supermarkt ein.</div>' +
-            '</div>' +
+            '<aside class="gve-margin">' +
+              '<p class="gve-margin-p">Im Aussagesatz steht das konjugierte Verb <strong>immer auf Position 2</strong>.</p>' +
+              '<p class="gve-margin-p">Zeit oder Ort können auf Position 1 stehen — dann rückt das <u>Subjekt</u> direkt hinter das Verb.</p>' +
+              '<div class="gve-check">' +
+                '<div class="gve-check-bad">✗ Am Samstag ich kaufe ein.</div>' +
+                '<div class="gve-check-good">✓ Am Samstag <strong>kaufe</strong> <u>ich</u> ein.</div>' +
+              '</div>' +
+            '</aside>' +
           '</div>' +
         '</div>';
     } else if (tabIdx === 1) {
@@ -1852,125 +1824,107 @@ window.DLGramVisual = (function () {
       const cur = rows[kIdx];
 
       tabBody =
-        '<div class="gvm-card">' +
-          '<div class="gvm-card-head">' +
-            '<div>' +
-              '<h3 class="gvm-card-title">Die deutsche Satzklammer · Alle 3 Typen im Vergleich</h3>' +
-              '<p class="gvm-card-sub">Zwei Verbteile umrahmen das Mittelfeld wie eine Klammer: <strong>Verb 1 auf Position 2</strong> und <strong>Verb 2 / Präfix am Satzende</strong>. Klicke auf eine Zeile!</p>' +
-            '</div>' +
-            '<button type="button" class="btn btn-soft btn-sm" data-gv-speak="' + esc(cur.speak) + '">🔊 Beispiel anhören</button>' +
+        '<div class="gve-sheet">' +
+          '<div class="gve-header">' +
+            '<h3 class="gve-title">Satzklammer · Alle 3 Typen im Vergleich</h3>' +
+            '<button type="button" class="btn btn-soft btn-sm" data-gv-speak="' + esc(cur.speak) + '">🔊 Anhören</button>' +
           '</div>' +
 
-          '<div class="gvm-klammer-stage">' +
-            '<div class="gvm-klammer-arc-wrap" aria-hidden="true">' +
-              '<svg class="gvm-klammer-svg" viewBox="0 0 800 54" preserveAspectRatio="none">' +
-                '<defs><marker id="gvsKlamArr" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0,1 L8,5 L0,9 Z" fill="#23498a"/></marker></defs>' +
-                '<path d="M 270 46 Q 485 4 700 42" fill="none" stroke="#23498a" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#gvsKlamArr)"/>' +
-                '<rect x="395" y="4" width="180" height="22" rx="11" fill="#23498a"/>' +
-                '<text x="485" y="19" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">' + esc(cur.typ.toUpperCase()) + '</text>' +
-              '</svg>' +
+          '<div class="gve-sentence-hero">' +
+            '<div class="gve-sent-line">' +
+              '<span class="gve-seg-word"><span class="gve-w-txt">' + esc(cur.pos1) + '</span><span class="gve-w-lbl">Pos. 1</span></span>' +
+              '<span class="gve-seg-word gve-w-verb"><span class="gve-w-txt">' + esc(cur.verb) + '</span><span class="gve-w-lbl">Pos. 2 · Verb 1</span></span>' +
+              '<span class="gve-seg-word gve-w-mid"><span class="gve-w-txt">' + esc(cur.mid) + '</span><span class="gve-w-lbl">Mittelfeld</span></span>' +
+              '<span class="gve-seg-word gve-w-end"><span class="gve-w-txt">' + esc(cur.end) + '</span><span class="gve-w-lbl">' + esc(cur.endRole) + '</span></span>' +
             '</div>' +
-
-            '<div class="gvm-klammer-slots">' +
-              '<div class="gvm-slot">' +
-                '<span class="gvm-slot-label">Position 1</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.pos1) + '</strong>' +
-              '</div>' +
-              '<div class="gvm-slot gvm-slot-verb">' +
-                '<span class="gvm-slot-label">Position 2 · Verb 1</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.verb) + '</strong>' +
-              '</div>' +
-              '<div class="gvm-slot gvm-slot-mid">' +
-                '<span class="gvm-slot-label">Mittelfeld (eingerahmt)</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.mid) + '</strong>' +
-              '</div>' +
-              '<div class="gvm-slot gvm-slot-end">' +
-                '<span class="gvm-slot-label">Ende · ' + esc(cur.endRole) + '</span>' +
-                '<strong class="gvm-slot-word">' + esc(cur.end) + '</strong>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="gvm-klammer-note">' +
-              '<span class="gv-caption-tag">' + esc(cur.typ) + '</span>' +
-              '<p class="gvm-klammer-note-text">' + esc(cur.note) + '</p>' +
+            '<div class="gve-klammer-line" aria-hidden="true">' +
+              '<span class="gve-kl-tag">Verb 1</span>' +
+              '<span class="gve-kl-bar"></span>' +
+              '<span class="gve-kl-cap">' + esc(cur.typ) + '</span>' +
+              '<span class="gve-kl-bar"></span>' +
+              '<span class="gve-kl-tag">' + esc(cur.endRole) + '</span>' +
             '</div>' +
           '</div>' +
 
-          '<div class="gvm-table-scroll">' +
-            '<table class="gvm-satz-table gvs-compare-table">' +
-              '<thead>' +
-                '<tr>' +
-                  '<th>Klammer-Typ</th>' +
-                  '<th>Position 1</th>' +
-                  '<th class="gvs-pillar-head">Position 2</th>' +
-                  '<th>Mittelfeld</th>' +
-                  '<th>Ende (Klammer)</th>' +
-                  '<th class="gvm-col-audio">Audio</th>' +
-                '</tr>' +
-              '</thead>' +
-              '<tbody>' +
-                rows.map((r, i) =>
-                  '<tr class="gvm-satz-row' + (i === kIdx ? ' is-active' : '') + '" data-gvs-klammer="' + i + '" tabindex="0">' +
-                    '<td><span class="gvm-use-badge">' + esc(r.typ) + '</span></td>' +
-                    '<td>' + esc(r.pos1) + '</td>' +
-                    '<td class="gvs-pillar-cell"><strong>' + esc(r.verb) + '</strong></td>' +
-                    '<td>' + esc(r.mid) + '</td>' +
-                    '<td class="gvm-cell-end"><strong>' + esc(r.end) + '</strong></td>' +
-                    '<td class="gvm-col-audio"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(r.speak) + '" title="Satz anhören" aria-label="Satz anhören">🔊</button></td>' +
-                  '</tr>'
-                ).join('') +
-              '</tbody>' +
-            '</table>' +
+          '<div class="gve-editorial is-stacked">' +
+            '<div class="gve-main-col">' +
+              '<div class="gve-table-wrap">' +
+                '<table class="gve-table">' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th>Typ</th>' +
+                      '<th>Pos. 1</th>' +
+                      '<th class="is-pos2">Position 2</th>' +
+                      '<th>Mittelfeld</th>' +
+                      '<th class="is-end">Ende</th>' +
+                      '<th class="gve-col-spk"></th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' +
+                    rows.map((r, i) =>
+                      '<tr class="gve-row' + (i === kIdx ? ' is-active' : '') + '" data-gvs-klammer="' + i + '" tabindex="0">' +
+                        '<td class="gve-type-cell">' + esc(r.typ) + '</td>' +
+                        '<td>' + esc(r.pos1) + '</td>' +
+                        '<td class="is-pos2"><strong>' + esc(r.verb) + '</strong></td>' +
+                        '<td>' + esc(r.mid) + '</td>' +
+                        '<td class="is-end"><strong>' + esc(r.end) + '</strong></td>' +
+                        '<td class="gve-col-spk"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(r.speak) + '" title="Anhören" aria-label="Anhören">🔊</button></td>' +
+                      '</tr>'
+                    ).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+
+            '<aside class="gve-margin">' +
+              '<p class="gve-margin-p">Zwei Verbteile bilden die <strong>Satzklammer</strong>: Verb 1 steht auf Position 2, der zweite Teil ganz am Ende.</p>' +
+              '<p class="gve-margin-p">' + esc(cur.note) + '</p>' +
+            '</aside>' +
           '</div>' +
         '</div>';
     } else {
       tabBody =
-        '<div class="gvm-card">' +
-          '<div class="gvm-card-head">' +
-            '<div>' +
-              '<h3 class="gvm-card-title">Alle Hauptsatz-Typen & Position 0 auf einen Blick</h3>' +
-              '<p class="gvm-card-sub">Vergleiche direkt untereinander: Wo steht das Verb in Aussage, W-Frage, Ja/Nein-Frage und nach <strong>und · aber · oder · denn · sondern</strong>?</p>' +
-            '</div>' +
+        '<div class="gve-sheet">' +
+          '<div class="gve-header">' +
+            '<h3 class="gve-title">Satztypen &amp; Position 0 im Vergleich</h3>' +
           '</div>' +
 
-          '<div class="gvm-table-scroll">' +
-            '<table class="gvm-satz-table gvs-compare-table">' +
-              '<thead>' +
-                '<tr>' +
-                  '<th>Satztyp</th>' +
-                  '<th>Pos. 0</th>' +
-                  '<th>Pos. 1</th>' +
-                  '<th class="gvs-pillar-head">Verb (Pos. 2 / 1)</th>' +
-                  '<th>Mittelfeld</th>' +
-                  '<th>Ende</th>' +
-                  '<th class="gvm-col-audio">Audio</th>' +
-                '</tr>' +
-              '</thead>' +
-              '<tbody>' +
-                data.satztypen.map(r =>
-                  '<tr>' +
-                    '<td><strong>' + esc(r.typ) + '</strong><br><span class="gvm-use-badge">' + esc(r.badge) + '</span></td>' +
-                    '<td>' + (r.p0 !== '—' ? '<span class="gvs-subj-inline">' + esc(r.p0) + '</span>' : '—') + '</td>' +
-                    '<td>' + esc(r.p1) + '</td>' +
-                    '<td class="gvs-pillar-cell"><strong>' + esc(r.p2) + '</strong>' + (r.isPos1 ? ' <span class="gvm-pos-pill">Pos. 1</span>' : '') + '</td>' +
-                    '<td>' + esc(r.mid) + '</td>' +
-                    '<td class="gvm-cell-end"><strong>' + esc(r.end) + '</strong></td>' +
-                    '<td class="gvm-col-audio"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(r.speak) + '" title="Satz anhören" aria-label="Satz anhören">🔊</button></td>' +
-                  '</tr>'
-                ).join('') +
-              '</tbody>' +
-            '</table>' +
-          '</div>' +
+          '<div class="gve-editorial is-stacked">' +
+            '<div class="gve-main-col">' +
+              '<div class="gve-table-wrap">' +
+                '<table class="gve-table">' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th>Satztyp</th>' +
+                      '<th>Pos. 0</th>' +
+                      '<th>Pos. 1</th>' +
+                      '<th class="is-pos2">Verb</th>' +
+                      '<th>Mittelfeld</th>' +
+                      '<th class="is-end">Ende</th>' +
+                      '<th class="gve-col-spk"></th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' +
+                    data.satztypen.map(r =>
+                      '<tr>' +
+                        '<td class="gve-type-cell">' + esc(r.typ) + '</td>' +
+                        '<td>' + (r.p0 !== '—' ? '<strong class="gve-accent">' + esc(r.p0) + '</strong>' : '—') + '</td>' +
+                        '<td>' + esc(r.p1) + '</td>' +
+                        '<td class="is-pos2"><strong>' + esc(r.p2) + '</strong>' + (r.isPos1 ? ' <span class="gve-p1-mark">Pos. 1</span>' : '') + '</td>' +
+                        '<td>' + esc(r.mid) + '</td>' +
+                        '<td class="is-end"><strong>' + esc(r.end) + '</strong></td>' +
+                        '<td class="gve-col-spk"><button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(r.speak) + '" title="Anhören" aria-label="Anhören">🔊</button></td>' +
+                      '</tr>'
+                    ).join('') +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
 
-          '<div class="gvm-rule-grid">' +
-            '<div class="gvm-rule-box">' +
-              '<div class="gvm-rule-title">Position 0 zählt nicht als Position 1!</div>' +
-              '<p class="gvm-rule-text">Nach <strong>und · aber · oder · denn · sondern</strong> beginnt die Zählung ganz normal bei Position 1: <em>Aber (0) + am Samstag (1) + kaufe (2) + ich ein.</em></p>' +
-            '</div>' +
-            '<div class="gvm-rule-box">' +
-              '<div class="gvm-rule-title">Antworten: Ja · Nein · Doch</div>' +
-              '<p class="gvm-rule-text">Auf eine <strong>negative Frage</strong> („Kaufst du heute <em>nicht</em> ein?“) antwortet man bei Widerspruch mit <strong>Doch!</strong> (= doch, ich kaufe ein!), bei Zustimmung mit <strong>Nein</strong>.</p>' +
-            '</div>' +
+            '<aside class="gve-margin">' +
+              '<p class="gve-margin-p"><strong>Position 0</strong> (<em>und, aber, oder, denn, sondern</em>) zählt nicht — danach kommt normal Pos. 1 + Verb (Pos. 2).</p>' +
+              '<p class="gve-margin-p"><strong>Ja / Nein / Doch:</strong> Auf eine negative Frage (<em>„Kaufst du nicht ein?“</em>) antwortet man bei Widerspruch mit <strong>Doch!</strong></p>' +
+            '</aside>' +
           '</div>' +
         '</div>';
     }
@@ -1995,22 +1949,9 @@ window.DLGramVisual = (function () {
 
         '<div class="gvm-step-nav">' +
           '<button type="button" class="btn btn-soft btn-sm" data-gvs-tab="' + nextTab + '">' +
-            (tabIdx < data.tabs.length - 1 ? 'Nächster Schritt: ' + esc(data.tabs[nextTab]) + ' →' : 'Zurück zu Schritt 1: ' + esc(data.tabs[0]) + ' ↺') +
+            (tabIdx < data.tabs.length - 1 ? 'Weiter: ' + esc(data.tabs[nextTab]) + ' →' : 'Zurück zu Schritt 1 ↺') +
           '</button>' +
         '</div>' +
-
-        '<section class="gv-panel">' +
-          '<h3 class="gv-panel-title">' + esc(data.trapsTitle) + '</h3>' +
-          '<div class="gv-trap-list gvm-trap-grid">' +
-            data.traps.map(tr =>
-              '<div class="gv-trap-item">' +
-                '<div><span class="gv-trap-bad">✗ ' + esc(tr.bad) + '</span></div>' +
-                '<div><span class="gv-trap-good">✓ ' + esc(tr.good) + '</span></div>' +
-                '<span class="gv-trap-why">' + esc(tr.why) + '</span>' +
-              '</div>'
-            ).join('') +
-          '</div>' +
-        '</section>' +
 
         '<div class="work-foot">' +
           (praxisCount
