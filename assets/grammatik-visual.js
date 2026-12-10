@@ -21,6 +21,382 @@ window.DLGramVisual = (function () {
   };
 
   const VISUAL_TOPICS = {
+    'a1-kasus-training': {
+      customType: 'board',
+      kicker: 'Visuelles System · Nominativ · Akkusativ · Dativ (A2)',
+      tabs: [
+        'Das Kasus-Dreieck (Wer · Wem · Was)',
+        'Alle Artikel (Nom. · Akk. · Dat.)',
+        'Wortstellung (Dativ ↔ Akkusativ)'
+      ],
+      steps: [
+        {
+          title: 'Das Kasus-Dreieck: Wer handelt? Wem? Wen/Was?',
+          sub: 'Klicke durch die 4 Satzmuster und sieh sofort, wie Subjekt (Nom.), Empfänger (Dat.) und Sache (Akk.) zusammenwirken.',
+          pickRows: [
+            { label: 'Nom. + Dat. + Akk.', p1: 'Der Vater (Nom.)', p2: 'schenkt', mid: 'dem Sohn (Dat.)', focus: 'einen Ball (Akk.).', end: '—', note: 'Wer schenkt? → Der Vater (Nom.). Wem? → dem Sohn (Dat., Person). Was? → einen Ball (Akk., Sache).', speak: 'Der Vater schenkt dem Sohn einen Ball.' },
+            { label: 'Im Restaurant (Dat. + Akk.)', p1: 'Der Kellner (Nom.)', p2: 'bringt', mid: 'der Frau (Dat.)', focus: 'eine Suppe (Akk.).', end: '—', note: 'Typisch bei Geben-Verben (bringen, geben, zeigen, erklären): Person im Dativ, Sache im Akkusativ!', speak: 'Der Kellner bringt der Frau eine Suppe.' },
+            { label: 'Reines Dativ-Verb', p1: 'Lina (Nom.)', p2: 'hilft', mid: 'ihrem Bruder (Dat.)', focus: 'bei den Hausaufgaben.', end: '—', note: 'Nach reinen Dativ-Verben (helfen, danken, gehören, passen, schmecken) steht die Person direkt im Dativ — ohne Akkusativ!', speak: 'Lina hilft ihrem Bruder bei den Hausaufgaben.' },
+            { label: 'Dativ Plural (+ -n!)', p1: 'Wir (Nom.)', p2: 'danken', mid: 'den Freunden (Dat. Pl.)', focus: 'für die Hilfe.', end: '—', note: 'Achtung im Dativ Plural: Artikel „den“ UND das Nomen bekommt am Ende ein „-n“ (die Freunde → den Freunden)!', speak: 'Wir danken den Freunden für die Hilfe.' }
+          ]
+        },
+        {
+          title: 'Alle Artikel im 3-Kasus-Vergleich (Nom. · Akk. · Dat.)',
+          sub: 'Merke dir die beiden Schlüssel: Im Akkusativ ändert sich NUR maskulin (-n). Im Dativ gilt die Formel „m – m – r – n“!',
+          tableHead: ['Kasus', 'maskulin', 'neutral', 'feminin', 'Plural'],
+          tableRows: [
+            ['<strong>Nominativ</strong> (Wer?)', 'der / ein', 'das / ein', 'die / eine', 'die / ∅'],
+            ['<strong>Akkusativ</strong> (Wen/Was?)', '<span class="gvs-subj-inline">den / einen</span>', 'das / ein', 'die / eine', 'die / ∅'],
+            ['<strong>Dativ</strong> (Wem?)', '<span class="gvs-subj-inline">dem / einem</span>', '<span class="gvs-subj-inline">dem / einem</span>', '<span class="gvs-subj-inline">der / einer</span>', '<span class="gvs-subj-inline">den (+ -n)</span>']
+          ],
+          rules: [
+            { title: 'Dativ-Eselsbrücke: m – m – r – n', text: 'maskulin <strong>dem</strong> (-m), neutral <strong>dem</strong> (-m), feminin <strong>der</strong> (-r), Plural <strong>den + -n</strong> am Nomen (den Kindern, den Autos).' },
+            { title: 'Person vs. Sache', text: 'Bei Verben mit 2 Objekten ist der <strong>Empfänger (Person)</strong> fast immer <strong>Dativ</strong>, und die <strong>Sache</strong> fast immer <strong>Akkusativ</strong>.' }
+          ]
+        },
+        {
+          title: 'Wortstellung: Wann steht Dativ vor Akkusativ?',
+          sub: 'Vergleiche Nomen und Pronomen direkt untereinander — sobald der Akkusativ ein Pronomen ist („es / ihn / sie“), springt er nach vorn!',
+          tableHead: ['Kombination', 'Reihenfolge', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>2 Nomen</strong>', '<span class="gvm-use-badge">Dativ vor Akkusativ</span>', 'Ich gebe <strong>dem Freund</strong> (Dat.) <strong>das Buch</strong> (Akk.).', 'Ich gebe dem Freund das Buch.'],
+            ['<strong>1 Pronomen (Dat.) + 1 Nomen</strong>', '<span class="gvm-use-badge">Dativ vor Akkusativ</span>', 'Ich gebe <strong>ihm</strong> (Dat.) <strong>das Buch</strong> (Akk.).', 'Ich gebe ihm das Buch.'],
+            ['<strong>1 Pronomen (Akk.) + 1 Nomen</strong>', '<span class="gvs-subj-inline">Akkusativ vor Dativ!</span>', 'Ich gebe <strong>es</strong> (Akk.) <strong>dem Freund</strong> (Dat.).', 'Ich gebe es dem Freund.'],
+            ['<strong>2 Pronomen</strong>', '<span class="gvs-subj-inline">Akkusativ vor Dativ!</span>', 'Ich gebe <strong>es</strong> (Akk.) <strong>ihm</strong> (Dat.).', 'Ich gebe es ihm.']
+          ],
+          rules: [
+            { title: 'Kurzregel', text: '<strong>2 Nomen → Dativ zuerst.</strong> <strong>2 Pronomen → Akkusativ zuerst.</strong> Ein Pronomen steht immer VOR einem Nomen!' },
+            { title: 'Typisches Beispiel im Alltag', text: '<em>Gibst du mir das Salz? — Ja, ich gebe <strong>es dir</strong> sofort!</em> (Akkusativ „es“ vor Dativ „dir“!)' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler beim Kasus-Training',
+      traps: [
+        { bad: 'Ich helfe meinen Bruder.', good: 'Ich helfe meinem Bruder.', why: '„helfen“ ist ein reines Dativ-Verb (maskulin: mein → meinem)!' },
+        { bad: 'Er schenkt die Frau Blumen.', good: 'Er schenkt der Frau Blumen.', why: 'Empfänger = Dativ (feminin: die Frau → der Frau)!' },
+        { bad: 'Ich gebe ihm es morgen.', good: 'Ich gebe es ihm morgen.', why: 'Bei zwei Pronomen steht IMMER der Akkusativ („es“) vor dem Dativ („ihm“)!' }
+      ]
+    },
+
+    'a1-personalpronomen': {
+      customType: 'board',
+      kicker: 'Visuelles System · Personalpronomen (Nom. · Akk. · Dat.)',
+      tabs: [
+        'Vollständige 3-Kasus-Tabelle',
+        'Im Satz (Wer · Wen · Wem)',
+        'Dinge ersetzen (er · sie · es)'
+      ],
+      steps: [
+        {
+          title: 'Alle 9 Personalpronomen in Nominativ, Akkusativ & Dativ',
+          sub: 'Vergleiche alle Formen direkt nebeneinander und höre jedes Beispiel an. Achte besonders auf „ich / du / er / sie / Sie“!',
+          tableHead: ['Nominativ', 'Akkusativ', 'Dativ', 'Beispiel (Nom. · Akk. · Dat.)', 'Audio'],
+          tableRows: [
+            ['<strong>ich</strong>', '<span class="gvs-subj-inline">mich</span>', '<span class="gvs-subj-inline">mir</span>', 'Ich lerne. · Er sieht mich. · Er hilft mir.', 'Ich lerne. Er sieht mich. Er hilft mir.'],
+            ['<strong>du</strong>', '<span class="gvs-subj-inline">dich</span>', '<span class="gvs-subj-inline">dir</span>', 'Du kommst. · Ich rufe dich an. · Ich danke dir.', 'Du kommst. Ich rufe dich an. Ich danke dir.'],
+            ['<strong>er</strong> (der)', '<span class="gvs-subj-inline">ihn</span>', '<span class="gvs-subj-inline">ihm</span>', 'Er wohnt hier. · Ich kenne ihn. · Das gehört ihm.', 'Er wohnt hier. Ich kenne ihn. Das gehört ihm.'],
+            ['<strong>sie</strong> (die)', 'sie', '<span class="gvs-subj-inline">ihr</span>', 'Sie arbeitet. · Wir besuchen sie. · Ich antworte ihr.', 'Sie arbeitet. Wir besuchen sie. Ich antworte ihr.'],
+            ['<strong>es</strong> (das)', 'es', '<span class="gvs-subj-inline">ihm</span>', 'Es ist neu. · Ich kaufe es. · Es geht ihm gut.', 'Es ist neu. Ich kaufe es. Es geht ihm gut.'],
+            ['<strong>wir</strong>', 'uns', 'uns', 'Wir spielen. · Sie laden uns ein. · Das schmeckt uns.', 'Wir spielen. Sie laden uns ein. Das schmeckt uns.'],
+            ['<strong>ihr</strong>', 'euch', 'euch', 'Ihr lernt. · Ich höre euch. · Ich gratuliere euch.', 'Ihr lernt. Ich höre euch. Ich gratuliere euch.'],
+            ['<strong>sie</strong> (Pl.)', 'sie', '<span class="gvs-subj-inline">ihnen</span>', 'Sie kommen. · Ich treffe sie. · Ich helfe ihnen.', 'Sie kommen. Ich treffe sie. Ich helfe ihnen.'],
+            ['<strong>Sie</strong> (höfl.)', 'Sie', '<span class="gvs-subj-inline">Ihnen</span>', 'Sie fragen. · Ich verstehe Sie. · Ich danke Ihnen.', 'Sie fragen. Ich verstehe Sie. Ich danke Ihnen.']
+          ],
+          rules: [
+            { title: 'Leicht zu merken: wir & ihr', text: 'Bei <strong>wir (uns)</strong> und <strong>ihr (euch)</strong> sind Akkusativ und Dativ zu 100 % gleich!' },
+            { title: 'Achtung bei 3× „sie / Sie“', text: 'Dativ unterscheidet sie eindeutig: <strong>sie (Sg.) → ihr</strong> · <strong>sie (Pl.) → ihnen</strong> · <strong>Sie (höflich) → Ihnen</strong> (groß!).' }
+          ]
+        },
+        {
+          title: 'Personalpronomen im Satz (Subjekt · Objekt · Präposition)',
+          sub: 'Klicke auf einen Satz und sieh, welches Verb oder welche Präposition den Kasus des Pronomens bestimmt.',
+          pickRows: [
+            { label: 'Verb + Akkusativ', p1: 'Ich', p2: 'besuche', mid: 'am Samstag', focus: 'dich (Akk.).', end: '—', note: '„besuchen“ verlangt Akkusativ → du wird zu „dich“!', speak: 'Ich besuche am Samstag dich.' },
+            { label: 'Verb + Dativ', p1: 'Du', p2: 'hilfst', mid: 'immer gern', focus: 'mir (Dat.).', end: '—', note: '„helfen“ verlangt Dativ → ich wird zu „mir“!', speak: 'Du hilfst mir immer gern.' },
+            { label: 'Präposition + Akk.', p1: 'Das Geschenk', p2: 'ist', mid: 'für', focus: 'ihn (Akk.).', end: '—', note: 'Nach „für / ohne / durch / gegen / um“ steht IMMER Akkusativ → er wird zu „ihn“.', speak: 'Das Geschenk ist für ihn.' },
+            { label: 'Präposition + Dat.', p1: 'Wir', p2: 'fahren', mid: 'mit', focus: 'ihr (Dat.) nach Köln.', end: '—', note: 'Nach „mit / zu / bei / von / aus / nach“ steht IMMER Dativ → sie (Sg.) wird zu „ihr“.', speak: 'Wir fahren mit ihr nach Köln.' }
+          ]
+        },
+        {
+          title: 'Dinge ersetzen: Artikel bestimmt das Pronomen!',
+          sub: 'Im Deutschen ersetzt man nicht nur Personen, sondern auch Sachen nach ihrem grammatischen Artikel (der → er, die → sie, das → es).',
+          tableHead: ['Nomen (Artikel)', 'Nominativ', 'Akkusativ', 'Dativ', 'Audio'],
+          tableRows: [
+            ['<strong>der</strong> Kaffee (m)', '<strong>Er</strong> ist heiß.', 'Ich trinke <strong>ihn</strong>.', 'Mit <strong>ihm</strong> bleibe ich wach.', 'Der Kaffee ist heiß. Ich trinke ihn.'],
+            ['<strong>die</strong> Tasche (f)', '<strong>Sie</strong> ist neu.', 'Ich kaufe <strong>sie</strong>.', 'In <strong>ihr</strong> liegt mein Pass.', 'Die Tasche ist neu. Ich kaufe sie.'],
+            ['<strong>das</strong> Buch (n)', '<strong>Es</strong> ist gut.', 'Ich lese <strong>es</strong>.', 'Mit <strong>ihm</strong> lerne ich Deutsch.', 'Das Buch ist gut. Ich lese es.'],
+            ['<strong>die</strong> Kinder (Pl.)', '<strong>Sie</strong> spielen.', 'Ich sehe <strong>sie</strong>.', 'Ich helfe <strong>ihnen</strong>.', 'Die Kinder spielen. Ich helfe ihnen.']
+          ],
+          rules: [
+            { title: 'Typischer Fehler für Lernende', text: 'Sachen sind im Deutschen NICHT automatisch „es“! <em>Der Tisch → <strong>er / ihn</strong></em>, <em>die Lampe → <strong>sie</strong></em>!' },
+            { title: 'Genau wie der bestimmte Artikel', text: 'Schau auf den letzten Buchstaben: de<strong>r</strong> → e<strong>r</strong> · de<strong>n</strong> → ih<strong>n</strong> · de<strong>m</strong> → ih<strong>m</strong> · di<strong>e</strong> → si<strong>e</strong> · da<strong>s</strong> → e<strong>s</strong>!' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Personalpronomen',
+      traps: [
+        { bad: 'Wie geht es dich?', good: 'Wie geht es dir?', why: '„gehen“ in „Wie geht es …?“ verlangt IMMER Dativ (mir, dir, ihm, ihr, Ihnen)!' },
+        { bad: 'Wo ist der Schlüssel? — Es liegt hier.', good: 'Wo ist der Schlüssel? — Er liegt hier.', why: '„der Schlüssel“ ist maskulin → das Pronomen ist „er“ (nicht „es“)!' },
+        { bad: 'Ich danke Sie für die Hilfe.', good: 'Ich danke Ihnen für die Hilfe.', why: '„danken“ verlangt Dativ → höfliches „Sie“ wird zu „Ihnen“!' }
+      ]
+    },
+
+    'a1-possessiv': {
+      customType: 'board',
+      kicker: 'Visuelles System · Possessivartikel (2-Schritte-Regel)',
+      tabs: [
+        'Schritt 1: Besitzer → Stamm',
+        'Falle: sein (er) vs. ihr (sie)',
+        'Schritt 2: Endungen (Nom · Akk · Dat)'
+      ],
+      steps: [
+        {
+          title: 'Possessivartikel funktionieren immer in 2 Schritten',
+          sub: 'Erst den BESITZER bestimmen (Stamm: mein-, dein-, sein-, ihr- …), dann die ENDUNG nach dem Nomen wählen.',
+          svg:
+            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">' +
+              '<defs><marker id="gvsPossArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
+              '<rect x="40" y="14" width="295" height="38" rx="12" fill="#23498a"/>' +
+              '<text x="187" y="30" text-anchor="middle" fill="#dceaff" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">SCHRITT 1 · BESITZER</text>' +
+              '<text x="187" y="45" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">er → sein- · sie → ihr- · wir → unser-</text>' +
+              '<path d="M 338 33 L 444 33" stroke="#23498a" stroke-width="3" marker-end="url(#gvsPossArr)"/>' +
+              '<rect x="454" y="14" width="306" height="38" rx="12" fill="#edf4ff" stroke="#23498a" stroke-width="1.6"/>' +
+              '<text x="607" y="30" text-anchor="middle" fill="#2956a3" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">SCHRITT 2 · NOMEN (GENUS + KASUS)</text>' +
+              '<text x="607" y="45" text-anchor="middle" fill="#142b50" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Endung wie „ein-“: — / -e / -en / -em / -er</text>' +
+            '</svg>',
+          tableHead: ['Besitzer', 'Stamm', 'maskulin / neutral (Nom.)', 'feminin / Plural (Nom.)', 'Audio'],
+          tableRows: [
+            ['<strong>ich</strong>', 'mein-', 'mein Bruder · mein Haus', 'mein<strong>e</strong> Schwester · mein<strong>e</strong> Bücher', 'mein Bruder, meine Schwester'],
+            ['<strong>du</strong>', 'dein-', 'dein Lehrer · dein Handy', 'dein<strong>e</strong> Mutter · dein<strong>e</strong> Freunde', 'dein Lehrer, deine Mutter'],
+            ['<strong>er / es</strong>', '<span class="gvs-subj-inline">sein-</span>', 'sein Vater · sein Auto', 'sein<strong>e</strong> Frau · sein<strong>e</strong> Kinder', 'sein Vater, seine Frau'],
+            ['<strong>sie</strong> (Sg.)', '<span class="gvs-subj-inline">ihr-</span>', 'ihr Mann · ihr Büro', 'ihr<strong>e</strong> Tasche · ihr<strong>e</strong> Eltern', 'ihr Mann, ihre Tasche'],
+            ['<strong>wir</strong>', 'unser-', 'unser Kurs · unser Zimmer', 'unser<strong>e</strong> Lehrerin · unser<strong>e</strong> Bücher', 'unser Kurs, unsere Lehrerin'],
+            ['<strong>ihr</strong>', '<span class="gvs-subj-inline">euer- / eur-</span>', 'euer Hund · euer Haus', 'eur<strong>e</strong> Katze · eur<strong>e</strong> Freunde', 'euer Hund, eure Katze'],
+            ['<strong>sie</strong> (Pl.)', 'ihr-', 'ihr Garten · ihr Auto', 'ihr<strong>e</strong> Schule · ihr<strong>e</strong> Kinder', 'ihr Garten, ihre Schule'],
+            ['<strong>Sie</strong> (höfl.)', 'Ihr- (groß!)', 'Ihr Pass · Ihr Ticket', 'Ihr<strong>e</strong> Adresse · Ihr<strong>e</strong> Papiere', 'Ihr Pass, Ihre Adresse']
+          ]
+        },
+        {
+          title: 'Die häufigste Falle: „sein-“ (Mann) vs. „ihr-“ (Frau)',
+          sub: 'Der Stamm richtet sich NUR nach dem Besitzer — die Endung NUR nach dem Nomen danach! Vergleiche Lukas und Mia direkt:',
+          pickRows: [
+            { label: 'Lukas (er) + Schwester (die)', p1: 'Lukas', p2: 'besucht', mid: 'am Sonntag', focus: 'seine Schwester.', end: '—', note: 'Besitzer = Lukas (er → sein-). Nomen = die Schwester (fem. → -e). Ergebnis: seine Schwester!', speak: 'Lukas besucht am Sonntag seine Schwester.' },
+            { label: 'Lukas (er) + Bruder (der)', p1: 'Lukas', p2: 'besucht', mid: 'am Sonntag', focus: 'seinen Bruder.', end: '—', note: 'Besitzer = Lukas (er → sein-). Nomen = der Bruder (mask. Akk. → -en). Ergebnis: seinen Bruder!', speak: 'Lukas besucht am Sonntag seinen Bruder.' },
+            { label: 'Mia (sie) + Bruder (der)', p1: 'Mia', p2: 'besucht', mid: 'am Sonntag', focus: 'ihren Bruder.', end: '—', note: 'Besitzer = Mia (sie → ihr-). Nomen = der Bruder (mask. Akk. → -en). Ergebnis: ihren Bruder!', speak: 'Mia besucht am Sonntag ihren Bruder.' },
+            { label: 'Mia (sie) + Schwester (die)', p1: 'Mia', p2: 'besucht', mid: 'am Sonntag', focus: 'ihre Schwester.', end: '—', note: 'Besitzer = Mia (sie → ihr-). Nomen = die Schwester (fem. → -e). Ergebnis: ihre Schwester!', speak: 'Mia besucht am Sonntag ihre Schwester.' }
+          ]
+        },
+        {
+          title: 'Alle Endungen im Kasus-Vergleich (Nom. · Akk. · Dat.)',
+          sub: 'Die Endungen sind zu 100 % identisch mit „kein-“ (und im Singular mit „ein-“):',
+          tableHead: ['Kasus', 'maskulin', 'neutral', 'feminin', 'Plural'],
+          tableRows: [
+            ['<strong>Nominativ</strong>', 'mein / euer', 'mein / euer', 'mein<strong>e</strong> / eur<strong>e</strong>', 'mein<strong>e</strong> / eur<strong>e</strong>'],
+            ['<strong>Akkusativ</strong>', '<span class="gvs-subj-inline">meinen / euren</span>', 'mein / euer', 'mein<strong>e</strong> / eur<strong>e</strong>', 'mein<strong>e</strong> / eur<strong>e</strong>'],
+            ['<strong>Dativ</strong>', '<span class="gvs-subj-inline">meinem / eurem</span>', '<span class="gvs-subj-inline">meinem / eurem</span>', '<span class="gvs-subj-inline">meiner / eurer</span>', '<span class="gvs-subj-inline">meinen / euren (+ -n)</span>']
+          ],
+          rules: [
+            { title: 'Achtung bei „euer“!', text: 'Sobald „euer“ eine Endung bekommt, fällt das zweite „e“ weg: <em>euer Buch</em> → <strong>eure</strong> Tasche, <strong>euren</strong> Vater, <strong>eurem</strong> Kind!' },
+            { title: 'Höfliches „Ihr“ immer groß', text: 'Im Brief und im Gespräch mit „Sie“ schreibt man <strong>Ihr / Ihre / Ihren / Ihrem / Ihrer</strong> immer mit großem I!' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Possessivartikeln',
+      traps: [
+        { bad: 'Mia liebt seinen Vater. (Vater = maskulin)', good: 'Mia liebt ihren Vater.', why: 'Besitzer ist Mia (sie → ihr-). Maskulin Akkusativ gibt nur die Endung „-en“ → ihren!' },
+        { bad: 'Wo ist euere Lehrerin?', good: 'Wo ist eure Lehrerin?', why: 'Bei „euer“ + Endung fällt das „e“ vor dem „r“ weg: eure, euren, eurem, eurer!' },
+        { bad: 'Ich fahre mit mein Auto.', good: 'Ich fahre mit meinem Auto.', why: 'Nach „mit“ steht immer Dativ (neutral: mein → meinem)!' }
+      ]
+    },
+
+    'a2-reflexiv': {
+      customType: 'board',
+      kicker: 'Visuelles System · Reflexivpronomen (Akk. vs. Dat.)',
+      tabs: [
+        'Reflexiv vs. Nicht reflexiv',
+        'Akkusativ vs. Dativ (nur ich & du!)',
+        'Wann Dativ (mir / dir)?'
+      ],
+      steps: [
+        {
+          title: 'Was bedeutet „reflexiv“? Aktion zurück zu sich selbst!',
+          sub: 'Vergleiche direkt untereinander: Handelt das Subjekt an einer anderen Sache/Person oder an sich selbst?',
+          pickRows: [
+            { label: 'Nicht reflexiv (anderes Objekt)', p1: 'Ich', p2: 'wasche', mid: 'am Samstag', focus: 'das Auto.', end: '—', note: 'Das Subjekt (ich) handelt an einem anderen Objekt (das Auto) → normales Akkusativobjekt.', speak: 'Ich wasche am Samstag das Auto.' },
+            { label: 'Reflexiv (Akkusativ)', p1: 'Ich', p2: 'wasche', mid: 'jeden Morgen', focus: 'mich.', end: '—', note: 'Subjekt und Objekt sind dieselbe Person (ich → mich) → Reflexivpronomen im Akkusativ!', speak: 'Ich wasche mich jeden Morgen.' },
+            { label: 'Reflexiv (Dativ + 2. Objekt)', p1: 'Ich', p2: 'wasche', mid: 'mir (Dat.)', focus: 'die Hände (Akk.).', end: '—', note: 'Es gibt ein 2. Objekt im Akkusativ („die Hände“) → das Reflexivpronomen weicht in den Dativ aus: mir!', speak: 'Ich wasche mir die Hände.' },
+            { label: 'Echt reflexives Verb', p1: 'Wir', p2: 'freuen', mid: 'uns schon sehr', focus: 'auf den Urlaub.', end: '—', note: 'Echte reflexive Verben (sich freuen, sich beeilen, sich bedanken, sich erholen) stehen IMMER mit Reflexivpronomen!', speak: 'Wir freuen uns schon sehr auf den Urlaub.' }
+          ]
+        },
+        {
+          title: 'Akkusativ vs. Dativ: Nur „ich“ und „du“ unterscheiden sich!',
+          sub: 'Merke dir diese Abkürzung: Bei 4 von 6 Personen sind Akkusativ und Dativ zu 100 % gleich — nur „mich → mir“ und „dich → dir“ wechseln!',
+          tableHead: ['Person', 'Akkusativ (Standard)', 'Dativ (mit 2. Objekt)', 'Beispiel (Akk. / Dat.)', 'Audio'],
+          tableRows: [
+            ['<strong>ich</strong>', '<span class="gvs-subj-inline">mich</span>', '<span class="gvs-subj-inline">mir</span>', 'Ich beeile <strong>mich</strong>. · Ich putze <strong>mir</strong> die Zähne.', 'Ich beeile mich. Ich putze mir die Zähne.'],
+            ['<strong>du</strong>', '<span class="gvs-subj-inline">dich</span>', '<span class="gvs-subj-inline">dir</span>', 'Du freust <strong>dich</strong>. · Du kaufst <strong>dir</strong> ein Buch.', 'Du freust dich. Du kaufst dir ein Buch.'],
+            ['<strong>er / sie / es</strong>', '<strong>sich</strong>', '<strong>sich</strong> (gleich!)', 'Er wäscht <strong>sich</strong>. · Er wäscht <strong>sich</strong> die Hände.', 'Er wäscht sich. Er wäscht sich die Hände.'],
+            ['<strong>wir</strong>', '<strong>uns</strong>', '<strong>uns</strong> (gleich!)', 'Wir setzen <strong>uns</strong>. · Wir bestellen <strong>uns</strong> Tee.', 'Wir setzen uns. Wir bestellen uns Tee.'],
+            ['<strong>ihr</strong>', '<strong>euch</strong>', '<strong>euch</strong> (gleich!)', 'Ihr trefft <strong>euch</strong>. · Ihr zieht <strong>euch</strong> Jacken an.', 'Ihr trefft euch. Ihr zieht euch Jacken an.'],
+            ['<strong>sie / Sie</strong>', '<strong>sich</strong>', '<strong>sich</strong> (gleich!)', 'Sie erholen <strong>sich</strong>. · Sie merken <strong>sich</strong> das Wort.', 'Sie erholen sich. Sie merken sich das Wort.']
+          ],
+          rules: [
+            { title: 'Die 2-Wörter-Regel', text: 'Du musst dir für Dativ-Reflexivpronomen nur <strong>mir</strong> (statt mich) und <strong>dir</strong> (statt dich) merken — alle anderen Formen sind identisch!' },
+            { title: '3. Person & Sie = immer „sich“', text: 'Egal ob maskulin, feminin, neutral, Plural oder höflich „Sie“: Das Reflexivpronomen ist immer <strong>sich</strong> (niemals „ihn / ihr“)!' }
+          ]
+        },
+        {
+          title: 'Wann Akkusativ, wann Dativ? Die 2-Objekte-Regel',
+          sub: 'Zähle die Objekte im Satz: Gibt es neben dem Reflexivpronomen noch ein Akkusativobjekt (oft Körperteil oder Kleidung)?',
+          tableHead: ['1 Objekt → Akkusativ (mich / dich)', '2 Objekte → Dativ (mir / dir) + Akkusativ', 'Audio'],
+          tableRows: [
+            ['Ich wasche <strong>mich</strong>.', 'Ich wasche <strong>mir</strong> <em>die Hände</em>.', 'Ich wasche mich. Ich wasche mir die Hände.'],
+            ['Du kämmst <strong>dich</strong>.', 'Du kämmst <strong>dir</strong> <em>die Haare</em>.', 'Du kämmst dich. Du kämmst dir die Haare.'],
+            ['Ich ziehe <strong>mich</strong> an.', 'Ich ziehe <strong>mir</strong> <em>eine Jacke</em> an.', 'Ich ziehe mich an. Ich ziehe mir eine Jacke an.'],
+            ['Ich schminke <strong>mich</strong>.', 'Ich putze <strong>mir</strong> <em>die Zähne</em>.', 'Ich putze mir die Zähne.'],
+            ['<em>Feste Dativ-Verben:</em>', 'Ich merke <strong>mir</strong> <em>die Nummer</em>. · Ich stelle <strong>mir</strong> <em>das</em> vor.', 'Ich merke mir die Nummer.']
+          ],
+          rules: [
+            { title: 'Im Satzbau (Position von sich/mir)', text: 'Im Hauptsatz steht das Reflexivpronomen direkt hinter dem Verb (<em>Ich freue <strong>mich</strong></em>) — bei Inversion hinter dem Subjekt (<em>Heute freue ich <strong>mich</strong></em>).' },
+            { title: 'Perfekt IMMER mit „haben“', text: 'Alle reflexiven Verben bilden das Perfekt mit <strong>haben</strong>: <em>Ich <strong>habe</strong> mich gefreut. Wir <strong>haben</strong> uns beeilt.</em>' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Reflexivpronomen',
+      traps: [
+        { bad: 'Ich putze mich die Zähne.', good: 'Ich putze mir die Zähne.', why: '„die Zähne“ ist schon Akkusativobjekt → Reflexivpronomen im Dativ: mir!' },
+        { bad: 'Er freut ihn auf die Party.', good: 'Er freut sich auf die Party.', why: 'In der 3. Person (er/sie/es/sie/Sie) heißt das Reflexivpronomen IMMER „sich“!' },
+        { bad: 'Ich bin mich sehr gefreut.', good: 'Ich habe mich sehr gefreut.', why: 'Reflexive Verben bilden das Perfekt IMMER mit „haben“, niemals mit „sein“!' }
+      ]
+    },
+
+    'a2-praepositionen': {
+      customType: 'board',
+      kicker: 'Visuelles System · Präpositionen A1–A2 (Akk. & Dat.)',
+      tabs: [
+        'IMMER Akkusativ (FUDOGE)',
+        'IMMER Dativ (7 Kernpräp.)',
+        'Wohin? (nach · in · zu) & Woher?'
+      ],
+      steps: [
+        {
+          title: 'Präpositionen mit AKKUSATIV · Merkwort „FUDOGE“',
+          sub: 'Nach diesen 5 Präpositionen steht zu 100 % immer der Akkusativ (maskulin: der → den, ein → einen)!',
+          tableHead: ['Präposition', 'Bedeutung', 'Beispielsatz (Akkusativ)', 'Audio'],
+          tableRows: [
+            ['<strong>für</strong>', 'Empfänger · Zweck · Zeitraum', 'Das Geschenk ist <strong>für meinen</strong> Bruder. Ich bleibe <strong>für einen</strong> Tag.', 'Das Geschenk ist für meinen Bruder.'],
+            ['<strong>um</strong>', 'Uhrzeit · rund um einen Ort', 'Der Kurs beginnt <strong>um 9 Uhr</strong>. Wir gehen <strong>um den</strong> Park.', 'Der Kurs beginnt um neun Uhr. Wir gehen um den Park.'],
+            ['<strong>durch</strong>', 'hindurch (Weg / Mittel)', 'Wir spazieren <strong>durch den</strong> Wald und <strong>durch die</strong> Stadt.', 'Wir spazieren durch den Wald.'],
+            ['<strong>ohne</strong>', 'Gegenteil von „mit“ (oft ohne Artikel)', 'Ich trinke Kaffee <strong>ohne</strong> Zucker. Er geht <strong>ohne seinen</strong> Mantel raus.', 'Ich trinke Kaffee ohne Zucker.'],
+            ['<strong>gegen</strong>', 'Kontra · Kontakt · ungefähre Zeit', 'Das Team spielt <strong>gegen den</strong> Meister. Ich komme <strong>gegen 18 Uhr</strong>.', 'Ich komme gegen achtzehn Uhr.']
+          ],
+          rules: [
+            { title: 'Merkwort: F-U-D-O-G-E', text: '<strong>f</strong>ür · <strong>u</strong>m · <strong>d</strong>urch · <strong>o</strong>hne · <strong>g</strong>egen · (<strong>e</strong>ntlang) — dahinter steht IMMER Akkusativ!' },
+            { title: 'Kurzform „ums“', text: '„um das“ wird im Alltag oft zu <strong>ums</strong> verkürzt (<em>ums Haus gehen</em>), „für das“ zu <strong>fürs</strong> (<em>fürs Lernen</em>).' }
+          ]
+        },
+        {
+          title: 'Präpositionen mit DATIV · Die 7 wichtigsten',
+          sub: 'Nach diesen Präpositionen steht IMMER der Dativ (dem / dem / der / den + -n)!',
+          tableHead: ['Präposition', 'Bedeutung / Kurzform', 'Beispielsatz (Dativ)', 'Audio'],
+          tableRows: [
+            ['<strong>mit</strong>', 'Begleitung · Verkehrsmittel', 'Ich fahre <strong>mit dem</strong> Bus und gehe <strong>mit meiner</strong> Freundin ins Café.', 'Ich fahre mit dem Bus.'],
+            ['<strong>zu</strong>', 'Ziel (Person/Ort) · <em>zum / zur</em>', 'Er geht <strong>zum</strong> Arzt und fährt <strong>zur</strong> Arbeit.', 'Er geht zum Arzt und fährt zur Arbeit.'],
+            ['<strong>bei</strong>', 'Wo? (Person/Firma) · <em>beim</em>', 'Sie wohnt <strong>bei ihren</strong> Eltern und arbeitet <strong>beim</strong> Bäcker.', 'Sie wohnt bei ihren Eltern.'],
+            ['<strong>aus</strong>', 'Woher? (Land/Raum) · Material', 'Er kommt <strong>aus der</strong> Schweiz und geht <strong>aus dem</strong> Haus.', 'Er kommt aus der Schweiz.'],
+            ['<strong>von</strong>', 'Woher? (Person/Ort) · <em>vom</em>', 'Ich komme gerade <strong>vom</strong> Bahnhof. Das Buch ist <strong>von meinem</strong> Lehrer.', 'Ich komme gerade vom Bahnhof.'],
+            ['<strong>nach</strong>', 'Wohin? (Stadt/Land) · Zeit', 'Wir fliegen <strong>nach</strong> Wien. <strong>Nach dem</strong> Kurs essen wir zusammen.', 'Wir fliegen nach Wien. Nach dem Kurs essen wir zusammen.'],
+            ['<strong>seit</strong>', 'Zeitdauer (bis heute!)', 'Ich lerne <strong>seit einem</strong> Jahr Deutsch.', 'Ich lerne seit einem Jahr Deutsch.']
+          ],
+          rules: [
+            { title: 'Die 4 festen Kurzformen', text: 'bei dem → <strong>beim</strong> · von dem → <strong>vom</strong> · zu dem → <strong>zum</strong> · zu der → <strong>zur</strong>.' },
+            { title: 'Achtung bei „seit“', text: '„seit“ beschreibt etwas, das in der Vergangenheit begann und <strong>jetzt noch andauert</strong> → Verb steht im <strong>Präsens</strong>!' }
+          ]
+        },
+        {
+          title: 'Wohin? (nach · in · zu) & Woher? (aus · von) im Vergleich',
+          sub: 'Die wichtigste A1–A2-Entscheidung bei Orten und Reisen auf einen Blick:',
+          tableHead: ['Frage', 'Präposition', 'Wann benutzen?', 'Beispiele', 'Audio'],
+          tableRows: [
+            ['<strong>Wohin?</strong>', '<span class="gvs-subj-inline">nach</span>', 'Städte, Länder OHNE Artikel + „Hause“', 'nach Berlin · nach Deutschland · <strong>nach Hause</strong>', 'Ich fahre nach Berlin und dann nach Hause.'],
+            ['<strong>Wohin?</strong>', '<span class="gvs-subj-inline">in + Akk.</span>', 'Länder MIT Artikel · Räume / Gebäude', 'in die Schweiz · ins Kino · in den Park', 'Wir fliegen in die Schweiz und gehen ins Kino.'],
+            ['<strong>Wohin?</strong>', '<span class="gvs-subj-inline">zu + Dat.</span>', 'Personen, Berufe, Aktivitäten, Einrichtungen', 'zum Arzt · zu Anna · zur Arbeit · zum Bahnhof', 'Ich gehe zum Arzt und danach zu Anna.'],
+            ['<strong>Woher?</strong>', '<strong>aus + Dat.</strong>', 'Länder, Städte, geschlossene Räume', 'aus Vietnam · aus der Türkei · aus dem Büro', 'Sie kommt aus Vietnam und geht aus dem Büro.'],
+            ['<strong>Woher?</strong>', '<strong>von + Dat.</strong>', 'Personen, Aktivitäten, offene Orte', 'vom Arzt · von Anna · von der Arbeit · vom Bahnhof', 'Er kommt gerade vom Arzt und von der Arbeit.']
+          ],
+          rules: [
+            { title: 'zu Hause vs. nach Hause', text: 'Wo? → <strong>zu Hause</strong> (Ruhe). Wohin? → <strong>nach Hause</strong> (Bewegung). Woher? → <strong>von zu Hause</strong>.' },
+            { title: 'Gegenpaar merken', text: 'Wohin? <strong>in / nach</strong> ↔ Woher? <strong>aus</strong>. Wohin? <strong>zu</strong> ↔ Woher? <strong>von</strong>!' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Präpositionen',
+      traps: [
+        { bad: 'Ich fahre mit den Zug nach die Schweiz.', good: 'Ich fahre mit dem Zug in die Schweiz.', why: '„mit“ verlangt Dativ (dem Zug); Länder mit Artikel („die Schweiz“) brauchen „in + Akk.“!' },
+        { bad: 'Ich gehe nach dem Arzt.', good: 'Ich gehe zum Arzt.', why: 'Zu Personen und Berufen benutzt man IMMER „zu + Dativ“ (zu dem → zum)!' },
+        { bad: 'Ich wohne seit zwei Jahre hier.', good: 'Ich wohne seit zwei Jahren hier.', why: '„seit“ verlangt Dativ → im Dativ Plural bekommt das Nomen ein „-n“ (zwei Jahren)!' }
+      ]
+    },
+
+    'a2-verben-akk-dat': {
+      customType: 'board',
+      kicker: 'Visuelles System · Verben mit Dativ & Akkusativ (A2)',
+      tabs: [
+        'Reine Dativ-Verben',
+        'Verben mit Dativ + Akkusativ',
+        'Wortstellung (Dat. ↔ Akk.)'
+      ],
+      steps: [
+        {
+          title: 'Die wichtigsten reinen Dativ-Verben (OHNE Akkusativ)',
+          sub: 'Diese Verben verlangen direkt den Dativ (Wem?) — lerne sie als feste Gruppe!',
+          tableHead: ['Verb', 'Bedeutung / Gebrauch', 'Beispielsatz (Dativ)', 'Audio'],
+          tableRows: [
+            ['<strong>helfen</strong>', 'jemandem helfen', 'Kannst du <strong>mir</strong> bitte helfen? Ich helfe <strong>meiner</strong> Mutter.', 'Kannst du mir bitte helfen?'],
+            ['<strong>danken</strong>', 'sich bedanken bei', 'Wir danken <strong>Ihnen</strong> herzlich für die Einladung!', 'Wir danken Ihnen herzlich für die Einladung.'],
+            ['<strong>gehören</strong>', 'Besitz (Wem gehört das?)', 'Das Fahrrad gehört <strong>dem</strong> Nachbarn.', 'Das Fahrrad gehört dem Nachbarn.'],
+            ['<strong>passen / stehen</strong>', 'Größe / Aussehen (Kleidung)', 'Die Jacke passt <strong>dir</strong> perfekt und steht <strong>dir</strong> gut!', 'Die Jacke passt dir perfekt und steht dir gut.'],
+            ['<strong>schmecken / gefallen</strong>', 'Essen / Eindruck', 'Die Suppe schmeckt <strong>den</strong> Kindern. Das Bild gefällt <strong>mir</strong>.', 'Die Suppe schmeckt den Kindern. Das Bild gefällt mir.'],
+            ['<strong>antworten / gratulieren</strong>', 'Reaktion / Glückwunsch', 'Sie antwortet <strong>dem</strong> Chef. Wir gratulieren <strong>euch</strong>!', 'Sie antwortet dem Chef. Wir gratulieren euch.']
+          ],
+          rules: [
+            { title: 'Achtung: Subjekt bei gefallen / schmecken / passen!', text: 'Das Ding ist das Subjekt (Nominativ), die Person steht im Dativ: <em><strong>Die Schuhe</strong> (Pl., Nom.) gefallen <strong>mir</strong> (Dat.).</em>' },
+            { title: 'Wichtige Abgrenzung', text: '<strong>fragen</strong> (+ Akk.: ich frage <em>dich</em>) vs. <strong>antworten</strong> (+ Dat.: ich antworte <em>dir</em>)!' }
+          ]
+        },
+        {
+          title: 'Verben mit 2 Objekten: Person (Dativ) + Sache (Akkusativ)',
+          sub: 'Klicke auf eine Zeile — bei Verben des Gebens, Zeigens und Mitteilens gilt fast immer: Wem? = Person (Dativ), Was? = Sache (Akkusativ)!',
+          pickRows: [
+            { label: 'empfehlen', p1: 'Der Kellner', p2: 'empfiehlt', mid: 'dem Gast (Dat.)', focus: 'den Fisch (Akk.).', end: '—', note: 'Wem empfiehlt er etwas? → dem Gast (Dativ). Was empfiehlt er? → den Fisch (Akkusativ).', speak: 'Der Kellner empfiehlt dem Gast den Fisch.' },
+            { label: 'erklären', p1: 'Die Lehrerin', p2: 'erklärt', mid: 'den Schülern (Dat. Pl.)', focus: 'die Grammatik (Akk.).', end: '—', note: 'Dativ Plural „den Schülern“ (mit -n!) + Akkusativ „die Grammatik“.', speak: 'Die Lehrerin erklärt den Schülern die Grammatik.' },
+            { label: 'schenken / geben', p1: 'Wir', p2: 'schenken', mid: 'unserer Oma (Dat.)', focus: 'einen Blumenstrauß (Akk.).', end: '—', note: 'Feminin im Dativ: unsere → unserer Oma; maskulin im Akkusativ: ein → einen Blumenstrauß.', speak: 'Wir schenken unserer Oma einen Blumenstrauß.' },
+            { label: 'zeigen / leihen', p1: 'Lukas', p2: 'leiht', mid: 'seinem Freund (Dat.)', focus: 'sein Fahrrad (Akk.).', end: '—', note: 'Auch bei leihen, zeigen, bringen, schicken, kaufen (für jemanden): Person = Dativ, Sache = Akkusativ!', speak: 'Lukas leiht seinem Freund sein Fahrrad.' }
+          ]
+        },
+        {
+          title: 'Wortstellung im Vergleich: Nomen vs. Pronomen',
+          sub: 'Sieh alle 3 Stellungsregeln direkt untereinander:',
+          tableHead: ['Typ', 'Regel', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>2 Nomen</strong>', '<span class="gvm-use-badge">Dativ vor Akkusativ</span>', 'Sie erklärt <strong>dem Schüler</strong> (Dat.) <strong>die Regel</strong> (Akk.).', 'Sie erklärt dem Schüler die Regel.'],
+            ['<strong>Akkusativ = Pronomen</strong>', '<span class="gvs-subj-inline">Akkusativ vor Dativ!</span>', 'Sie erklärt <strong>sie</strong> (Akk.) <strong>dem Schüler</strong> (Dat.).', 'Sie erklärt sie dem Schüler.'],
+            ['<strong>2 Pronomen</strong>', '<span class="gvs-subj-inline">Akkusativ vor Dativ!</span>', 'Sie erklärt <strong>sie</strong> (Akk.) <strong>ihm</strong> (Dat.).', 'Sie erklärt sie ihm.']
+          ],
+          rules: [
+            { title: 'Goldene Eselsbrücke', text: '<strong>N</strong>omen: <strong>D</strong>ativ vor <strong>A</strong>kkusativ (N-D-A). <strong>P</strong>ronomen: <strong>A</strong>kkusativ vor <strong>D</strong>ativ (P-A-D)!' },
+            { title: 'Pronomen schlägt Nomen', text: 'Wenn nur EINES der beiden Objekte ein Pronomen ist, steht das Pronomen immer zuerst (<em>Sie erklärt <strong>ihm</strong> die Regel</em> / <em>Sie erklärt <strong>sie</strong> dem Schüler</em>).' }
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Dativ- & Akkusativ-Verben',
+      traps: [
+        { bad: 'Ich frage dir eine Frage.', good: 'Ich frage dich etwas.', why: '„fragen“ verlangt Akkusativ (dich) — nur „antworten“ verlangt Dativ (dir)!' },
+        { bad: 'Die Schuhe gefällt mir gut.', good: 'Die Schuhe gefallen mir gut.', why: '„Die Schuhe“ ist Plural-Subjekt (Nominativ) → Verb im Plural: gefallen!' },
+        { bad: 'Kannst du mir es zeigen?', good: 'Kannst du es mir zeigen?', why: 'Bei zwei Pronomen steht IMMER der Akkusativ („es“) vor dem Dativ („mir“)!' }
+      ]
+    },
+
     'a1-negation': {
       customType: 'board',
       kicker: 'Visuelles System · Negation: kein vs. nicht (A1–A2)',
