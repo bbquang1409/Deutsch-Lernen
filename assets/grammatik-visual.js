@@ -21,6 +21,268 @@ window.DLGramVisual = (function () {
   };
 
   const VISUAL_TOPICS = {
+    'a1-nomen-artikel': {
+      customType: 'board',
+      kicker: 'Visuelles System · Nomen, Genus (der · die · das) & Komposita (A1)',
+      tabs: [
+        '3 Genera & Endungs-Signale',
+        'Komposita (Letztes Wort gewinnt!)',
+        'Pluralbildung (Die 5 Muster)'
+      ],
+      steps: [
+        {
+          title: 'der · die · das — Die zuverlässigsten Endungs-Signale',
+          sub: 'Lerne jedes Nomen immer mit Artikel — und nutze diese klaren Endungs- und Bedeutungsregeln als Abkürzung!',
+          tableHead: ['Artikel', 'Sichere Endungen / Gruppen', 'Beispiele', 'Audio'],
+          tableRows: [
+            ['<span class="gvs-subj-inline">der</span> (maskulin)', '<strong>-er, -ling, -ismus, -or</strong> · Tage, Monate, Jahreszeiten', 'der Lehr<strong>er</strong>, der Mot<strong>or</strong> · der Montag, der Sommer', 'der Lehrer, der Motor, der Montag, der Sommer'],
+            ['<span class="gvs-subj-inline">die</span> (feminin)', '<strong>-ung, -heit, -keit, -schaft, -ion, -tät</strong> · oft <strong>-e</strong>', 'die Wohn<strong>ung</strong>, die Frei<strong>heit</strong>, die Nat<strong>ion</strong>, die Lamp<strong>e</strong>', 'die Wohnung, die Freiheit, die Nation, die Lampe'],
+            ['<span class="gvs-subj-inline">das</span> (neutral)', '<strong>-chen, -lein, -ment, -um, -ma</strong> · Verben als Nomen', 'das Mäd<strong>chen</strong>, das Doku<strong>ment</strong>, das Zentr<strong>um</strong>, das Lesen', 'das Mädchen, das Dokument, das Zentrum, das Lesen']
+          ],
+          rules: [
+            { title: '100 %-Regel: -chen & -lein', text: 'Alle Verkleinerungsformen auf <strong>-chen</strong> oder <strong>-lein</strong> sind IMMER neutral (<em>das Mädchen, das Brötchen, das Tischlein</em>)!' },
+            { title: '100 %-Regel: -ung, -heit, -keit, -schaft, -tät', text: 'Nomen mit diesen 5 Endungen sind im Deutschen zu 100 % feminin (<strong>die</strong>)!' }
+          ]
+        },
+        {
+          title: 'Komposita (Zusammengesetzte Nomen): Das LETZTE Wort bestimmt den Artikel!',
+          sub: 'Egal wie lang ein deutsches Wort ist — schau einfach ganz nach rechts auf das Grundwort!',
+          svg:
+            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">' +
+              '<defs><marker id="gvsKompArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
+              '<rect x="36" y="14" width="215" height="38" rx="12" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.4"/>' +
+              '<text x="143" y="30" text-anchor="middle" fill="#46628a" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">WORT 1 (BESCHREIBT)</text>' +
+              '<text x="143" y="45" text-anchor="middle" fill="#142b50" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">der Tisch · die Schule</text>' +
+              '<text x="271" y="40" text-anchor="middle" fill="#23498a" font-size="20" font-weight="800">+</text>' +
+              '<rect x="292" y="14" width="220" height="38" rx="12" fill="#23498a"/>' +
+              '<text x="402" y="30" text-anchor="middle" fill="#dceaff" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">LETZTES WORT (ARTIKEL!)</text>' +
+              '<text x="402" y="45" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">die Lampe · der Bus</text>' +
+              '<path d="M 518 33 L 560 33" stroke="#23498a" stroke-width="3" marker-end="url(#gvsKompArr)"/>' +
+              '<rect x="570" y="14" width="194" height="38" rx="12" fill="#dceaff" stroke="#23498a" stroke-width="1.6"/>' +
+              '<text x="667" y="30" text-anchor="middle" fill="#2956a3" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ERGEBNIS</text>' +
+              '<text x="667" y="45" text-anchor="middle" fill="#142b50" font-size="12" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">die Tischlampe · der Schulbus</text>' +
+            '</svg>',
+          tableHead: ['Wort 1', 'Letztes Wort (entscheidet!)', 'Kompositum', 'Audio'],
+          tableRows: [
+            ['der Tisch', '<strong>die</strong> Lampe', '<span class="gvs-subj-inline">die</span> Tischlampe', 'die Tischlampe'],
+            ['die Schule', '<strong>der</strong> Bus', '<span class="gvs-subj-inline">der</span> Schulbus', 'der Schulbus'],
+            ['der Kaffee', '<strong>das</strong> Haus', '<span class="gvs-subj-inline">das</span> Kaffeehaus', 'das Kaffeehaus'],
+            ['das Haus', '<strong>der</strong> Schlüssel', '<span class="gvs-subj-inline">der</span> Hausschlüssel', 'der Hausschlüssel'],
+            ['die Sonne', '<strong>die</strong> Brille', '<span class="gvs-subj-inline">die</span> Sonnenbrille', 'die Sonnenbrille']
+          ],
+          rules: [
+            { title: 'Auch der Plural kommt vom letzten Wort!', text: '<em>die Lampe → die Lampen</em> ⇒ <em>die Tischlampe → die Tischlampen</em>.' },
+            { title: 'Fugen-s / Fugen-n', text: 'Manchmal steht ein Verbindungsbuchstabe dazwischen (<em>Arbeit<strong>s</strong>platz, Sonne<strong>n</strong>brille</em>) — der Artikel bleibt trotzdem vom letzten Wort!' }
+          ]
+        },
+        {
+          title: 'Pluralbildung im Überblick · Die 5 Hauptmuster',
+          sub: 'Im Plural ist der bestimmte Artikel immer „die“ (Nom./Akk.) — die Nomen-Endung lernt man am besten direkt mit:',
+          tableHead: ['Muster', 'Typisch für', 'Beispiele (Sg. → Pl.)', 'Audio'],
+          tableRows: [
+            ['<strong>-(e)n</strong>', 'fast alle femininen Nomen (-e, -ung, -in)', 'die Lampe → die Lamp<strong>en</strong> · die Lehrerin → die Lehrerinn<strong>en</strong>', 'die Lampe, die Lampen. die Lehrerin, die Lehrerinnen.'],
+            ['<strong>-e (oft + Umlaut)</strong>', 'viele maskuline & neutrale Nomen', 'der Tisch → die Tisch<strong>e</strong> · der Stuhl → die St<strong>ü</strong>hl<strong>e</strong>', 'der Tisch, die Tische. der Stuhl, die Stühle.'],
+            ['<strong>-er (oft + Umlaut)</strong>', 'kurze neutrale Nomen', 'das Kind → die Kind<strong>er</strong> · das Buch → die B<strong>ü</strong>ch<strong>er</strong>', 'das Kind, die Kinder. das Buch, die Bücher.'],
+            ['<strong>-s</strong>', 'Fremdwörter & Endung -a / -i / -o / -u', 'das Auto → die Auto<strong>s</strong> · das Handy → die Handy<strong>s</strong>', 'das Auto, die Autos. das Handy, die Handys.'],
+            ['<strong>∅ (oder Umlaut)</strong>', 'Nomen auf -er, -el, -en, -chen', 'der Lehrer → die Lehrer · der Apfel → die <strong>Ä</strong>pfel', 'der Lehrer, die Lehrer. der Apfel, die Äpfel.']
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Nomen & Artikeln',
+      traps: [
+        { bad: 'die Mädchen · der Tischlampe', good: 'das Mädchen · die Tischlampe', why: '-chen ist IMMER „das“; bei Komposita bestimmt immer das LETZTE Wort (die Lampe) den Artikel!' },
+        { bad: 'die Autos → die Auton · die Kinder → die Kinds', good: 'die Autos · die Kinder', why: 'Nomen auf -o/-i/-a nehmen -s (Autos); „das Kind“ hat die Pluralform „die Kinder“!' },
+        { bad: 'der Lehrerin · das Wohnung', good: 'die Lehrerin · die Wohnung', why: 'Endungen -in (weibliche Personen) und -ung sind immer feminin (die)!' }
+      ]
+    },
+
+    'a2-welche-diese': {
+      customType: 'board',
+      kicker: 'Visuelles System · welche- & diese- (Frage & Hinweis)',
+      tabs: [
+        'Frage (welch-?) → Antwort (dies-!)',
+        'Endungen = wie der / die / das',
+        'dieser · welcher · jeder im Vergleich'
+      ],
+      steps: [
+        {
+          title: 'Frage („welch-?“) und Antwort („dies-!“) haben dieselbe Endung!',
+          sub: 'Klicke durch die 4 Dialoge und beobachte, wie die Endung von „welch-“ und „dies-“ exakt dem Artikel des Nomens entspricht.',
+          pickRows: [
+            { label: 'Nominativ maskulin (der)', p1: 'Welcher Rock', p2: 'gefällt', mid: 'dir besser?', focus: 'Dieser (Rock) hier!', end: '—', note: 'der Rock (Nom. mask.) → Endung „-er“: WelchER Rock? — DiesER!', speak: 'Welcher Rock gefällt dir besser? Dieser Rock hier!' },
+            { label: 'Nominativ feminin (die)', p1: 'Welche Jacke', p2: 'ist', mid: 'wärmer?', focus: 'Diese (Jacke) da!', end: '—', note: 'die Jacke (Nom. fem.) → Endung „-e“: WelchE Jacke? — DiesE!', speak: 'Welche Jacke ist wärmer? Diese Jacke da!' },
+            { label: 'Akkusativ maskulin (den)', p1: 'Welchen Kuchen', p2: 'nimmst', mid: 'du heute?', focus: 'Diesen (Kuchen) dort!', end: '—', note: 'den Kuchen (Akk. mask.) → Endung „-en“: WelchEN Kuchen? — DiesEN!', speak: 'Welchen Kuchen nimmst du heute? Diesen Kuchen dort!' },
+            { label: 'Dativ maskulin (dem)', p1: 'Mit welchem Bus', p2: 'fährst', mid: 'du zur Arbeit?', focus: 'Mit diesem (Bus)!', end: '—', note: 'mit dem Bus (Dat. mask.) → Endung „-em“: Mit welchEM Bus? — Mit diesEM!', speak: 'Mit welchem Bus fährst du zur Arbeit? Mit diesem Bus!' }
+          ]
+        },
+        {
+          title: 'Endungstabelle: 100 % identisch mit dem bestimmten Artikel!',
+          sub: 'Vergleiche den letzten Buchstaben von „der / die / das / den / dem“ direkt mit „welch- / dies-“:',
+          tableHead: ['Kasus', 'maskulin', 'neutral', 'feminin', 'Plural'],
+          tableRows: [
+            ['<strong>Nominativ</strong>', 'de<strong>r</strong> → welch<strong>er</strong> / dies<strong>er</strong>', 'da<strong>s</strong> → welch<strong>es</strong> / dies<strong>es</strong>', 'di<strong>e</strong> → welch<strong>e</strong> / dies<strong>e</strong>', 'di<strong>e</strong> → welch<strong>e</strong> / dies<strong>e</strong>'],
+            ['<strong>Akkusativ</strong>', '<span class="gvs-subj-inline">den → welchen / diesen</span>', 'da<strong>s</strong> → welch<strong>es</strong> / dies<strong>es</strong>', 'di<strong>e</strong> → welch<strong>e</strong> / dies<strong>e</strong>', 'di<strong>e</strong> → welch<strong>e</strong> / dies<strong>e</strong>'],
+            ['<strong>Dativ</strong>', '<span class="gvs-subj-inline">dem → welchem / diesem</span>', '<span class="gvs-subj-inline">dem → welchem / diesem</span>', '<span class="gvs-subj-inline">der → welcher / dieser</span>', '<span class="gvs-subj-inline">den → welchen / diesen</span>']
+          ],
+          rules: [
+            { title: 'Kein neues System lernen!', text: 'Wenn du <strong>der / das / die / den / dem</strong> kennst, hängst du einfach denselben Endlaut an <strong>welch-</strong> und <strong>dies-</strong> (nur „das“ → „-es“)!' },
+            { title: 'Als Pronomen (ohne Nomen)', text: 'Man kann das Nomen weglassen, wenn es klar ist: <em>Welchen Mantel kaufst du? — Ich kaufe <strong>diesen</strong>!</em>' }
+          ]
+        },
+        {
+          title: 'Alle Artikelwörter mit „der/die/das“-Endungen im Vergleich',
+          sub: 'Auch „jeder“, „mancher“ und „aller“ funktionieren nach exakt demselben Endungs-Muster:',
+          tableHead: ['Artikelwort', 'Funktion', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>welcher / welche / welches</strong>', 'Auswahl-Frage (Welches genau?)', '<strong>Welches</strong> Buch liest du gerade?', 'Welches Buch liest du gerade?'],
+            ['<strong>dieser / diese / dieses</strong>', 'Hinweis auf etwas Nahes (genau das hier)', '<strong>Dieses</strong> Buch ist sehr spannend!', 'Dieses Buch ist sehr spannend!'],
+            ['<strong>jeder / jede / jedes</strong>', 'alle einzeln (nur Singular!)', '<strong>Jeden</strong> Morgen trinke ich Kaffee.', 'Jeden Morgen trinke ich Kaffee.'],
+            ['<strong>alle</strong>', 'Gesamtheit (Plural)', '<strong>Alle</strong> Studenten haben bestanden.', 'Alle Studenten haben bestanden.']
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei welche- & diese-',
+      traps: [
+        { bad: 'Welcher Kuchen möchtest du? — Dieser!', good: 'Welchen Kuchen möchtest du? — Diesen!', why: '„möchten“ verlangt Akkusativ → maskulin: welchen Kuchen / diesen!' },
+        { bad: 'In welche Stadt wohnst du?', good: 'In welcher Stadt wohnst du?', why: '„wohnen“ = Wo? → Dativ feminin (die Stadt → in welcher Stadt)!' },
+        { bad: 'Welches Kinder spielen dort?', good: 'Welche Kinder spielen dort?', why: 'Plural Nominativ/Akkusativ hat immer die Endung „-e“ (welche / diese Kinder)!' }
+      ]
+    },
+
+    'a1-zeitangaben': {
+      customType: 'board',
+      kicker: 'Visuelles System · Zeitangaben: um · am · im & Uhrzeit (A1)',
+      tabs: [
+        'um · am · im (3-Stufen-System)',
+        'Dauer & Zeitpunkte (von·bis · seit · vor · in)',
+        'Offizielle vs. Alltags-Uhrzeit'
+      ],
+      steps: [
+        {
+          title: 'Die 3 Kernpräpositionen: um · am · im (von klein nach groß!)',
+          sub: 'Sortiert nach der Größe der Zeiteinheit: Uhrzeit (um) → Tag & Datum (am) → Monat & Jahreszeit (im).',
+          tableHead: ['Präposition', 'Zeiteinheit', 'Beispiele', 'Audio'],
+          tableRows: [
+            ['<span class="gvs-subj-inline">um</span>', '<strong>Uhrzeit</strong> (genauer Zeitpunkt)', 'um 8 Uhr · um halb neun · um Viertel vor zehn', 'Der Kurs beginnt um acht Uhr dreißig.'],
+            ['<span class="gvs-subj-inline">am</span> (= an dem)', '<strong>Tag · Tageszeit · Datum · Wochenende</strong>', 'am Montag · am Morgen · am 15. Mai · am Wochenende', 'Am Montag und am Wochenende habe ich Zeit.'],
+            ['<span class="gvs-subj-inline">im</span> (= in dem)', '<strong>Monat · Jahreszeit</strong>', 'im Januar · im Frühling · im Sommer · im Winter', 'Im Juli und im Sommer fahren wir ans Meer.'],
+            ['<strong>Ausnahme!</strong>', '<strong>Nacht</strong> + <strong>Jahreszahl ohne Präposition</strong>', '<strong>in der Nacht</strong> · Ich bin <strong>2001</strong> geboren (ohne „in“!).', 'In der Nacht ist es ruhig. Ich bin zweitausendeins geboren.']
+          ],
+          rules: [
+            { title: 'Die wichtigste Ausnahme: in der Nacht', text: 'Alle Tageszeiten stehen mit <strong>am</strong> (am Morgen, am Mittag, am Abend) — NUR die Nacht heißt <strong>in der Nacht</strong>!' },
+            { title: 'Jahreszahlen im Deutschen', text: 'Im Deutschen sagt man <strong>1998 / 2026</strong> (ohne „in“!) oder formell <strong>im Jahr 2026</strong> — niemals „in 2026“!' }
+          ]
+        },
+        {
+          title: 'Zeitdauer & Zeitpunkte: von … bis · ab · seit · vor · in',
+          sub: 'Vergleiche die 5 wichtigsten Zeitpräpositionen im Alltag direkt untereinander:',
+          tableHead: ['Präposition', 'Bedeutung + Kasus', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>von … bis</strong>', 'Startpunkt und Endpunkt', 'Das Geschäft ist <strong>von</strong> 9 <strong>bis</strong> 18 Uhr geöffnet.', 'Das Geschäft ist von neun bis achtzehn Uhr geöffnet.'],
+            ['<strong>ab</strong>', 'Startpunkt (offenes Ende)', '<strong>Ab</strong> Montag arbeite ich im neuen Büro.', 'Ab Montag arbeite ich im neuen Büro.'],
+            ['<strong>seit</strong> + Dat.', 'Dauer bis JETZT (Präsens!)', 'Ich wohne <strong>seit</strong> zwei Jahren in Hamburg.', 'Ich wohne seit zwei Jahren in Hamburg.'],
+            ['<strong>vor</strong> + Dat.', 'Vergangenheit (wie lange her?)', '<strong>Vor</strong> einer Woche habe ich die Prüfung gemacht.', 'Vor einer Woche habe ich die Prüfung gemacht.'],
+            ['<strong>in</strong> + Dat.', 'Zukunft (wann in der Zukunft?)', '<strong>In</strong> zehn Minuten fährt unser Zug ab.', 'In zehn Minuten fährt unser Zug ab.']
+          ],
+          rules: [
+            { title: 'Gegenpaar: vor vs. in', text: '<strong>vor + Dat.</strong> zeigt zurück in die Vergangenheit (<em>vor zwei Tagen</em>). <strong>in + Dat.</strong> zeigt nach vorn in die Zukunft (<em>in zwei Tagen</em>).' },
+            { title: 'Wann im Satz?', text: 'Zeitangaben stehen oft auf <strong>Position 1</strong> (<em>Am Samstag fahren wir weg</em>) oder im Mittelfeld vor Ort (<em>Wir fahren am Samstag nach Wien</em>).' }
+          ]
+        },
+        {
+          title: 'Uhrzeit im Vergleich: Alltag (inoffiziell) vs. Amt/Bahnhof (offiziell)',
+          sub: 'Achte bei „halb“ auf den klassischen Unterschied: „halb drei“ bedeutet 2:30 (eine halbe Stunde VOR drei) — nutze auch die interaktive Uhr direkt darunter!',
+          tableHead: ['Digital', 'Alltag (gesprochen · 12-Std.)', 'Offiziell (Bahnhof / TV · 24-Std.)', 'Audio'],
+          tableRows: [
+            ['<strong>14:00</strong>', 'zwei Uhr', 'vierzehn Uhr', 'Es ist zwei Uhr. Offiziell: vierzehn Uhr.'],
+            ['<strong>14:15</strong>', 'Viertel <strong>nach</strong> zwei', 'vierzehn Uhr fünfzehn', 'Es ist Viertel nach zwei.'],
+            ['<strong>14:30</strong>', '<span class="gvs-subj-inline">halb drei!</span> (30 Min. vor 3)', 'vierzehn Uhr dreißig', 'Es ist halb drei.'],
+            ['<strong>14:45</strong>', 'Viertel <strong>vor</strong> drei', 'vierzehn Uhr fünfundvierzig', 'Es ist Viertel vor drei.'],
+            ['<strong>14:55</strong>', 'fünf <strong>vor</strong> drei', 'vierzehn Uhr fünfundfünfzig', 'Es ist fünf vor drei.']
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Zeitangaben',
+      traps: [
+        { bad: 'Am Nacht schlafe ich tief.', good: 'In der Nacht schlafe ich tief.', why: 'Morgen/Mittag/Abend = am — aber die Nacht steht IMMER mit „in der Nacht“!' },
+        { bad: 'In 2024 bin ich nach Deutschland gekommen.', good: '2024 (oder: Im Jahr 2024) bin ich nach Deutschland gekommen.', why: 'Vor reinen Jahreszahlen steht im Deutschen KEIN „in“!' },
+        { bad: 'Es ist halb zwei (für 14:30).', good: 'Es ist halb drei (für 14:30).', why: '„halb drei“ bedeutet: die Hälfte auf dem Weg zu 3 Uhr = 2:30 / 14:30!' }
+      ]
+    },
+
+    'a1-zahlen': {
+      customType: 'board',
+      kicker: 'Visuelles System · Kardinal- & Ordinalzahlen (A1)',
+      tabs: [
+        'Kardinalzahlen (Einer VOR Zehner!)',
+        'Ordinalzahlen (1. · 2. · 3. · 20.)',
+        'Datum, Stockwerk & Jahreszahlen'
+      ],
+      steps: [
+        {
+          title: 'Ab 21 gilt im Deutschen: Einer + „und“ + Zehner!',
+          sub: 'Lies zweistellige Zahlen ab 21 immer von rechts nach links (24 = vier-und-zwanzig)!',
+          svg:
+            '<svg class="gvs-move-svg" viewBox="0 0 800 68" preserveAspectRatio="none" aria-hidden="true">' +
+              '<defs><marker id="gvsZahlArr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8 Z" fill="#23498a"/></marker></defs>' +
+              '<rect x="64" y="14" width="150" height="38" rx="12" fill="#edf4ff" stroke="#93b8ea" stroke-width="1.5"/>' +
+              '<text x="139" y="39" text-anchor="middle" fill="#142b50" font-size="22" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">2 · 4</text>' +
+              '<path d="M 222 33 L 288 33" stroke="#23498a" stroke-width="3" marker-end="url(#gvsZahlArr)"/>' +
+              '<rect x="298" y="14" width="145" height="38" rx="12" fill="#23498a"/>' +
+              '<text x="370" y="30" text-anchor="middle" fill="#dceaff" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">1. EINER (RECHTS)</text>' +
+              '<text x="370" y="45" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">vier (4)</text>' +
+              '<text x="466" y="39" text-anchor="middle" fill="#23498a" font-size="14" font-weight="800">+ und +</text>' +
+              '<rect x="492" y="14" width="244" height="38" rx="12" fill="#dceaff" stroke="#23498a" stroke-width="1.6"/>' +
+              '<text x="614" y="30" text-anchor="middle" fill="#2956a3" font-size="10.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">2. ZEHNER (LINKS) → ZUSAMMEN</text>' +
+              '<text x="614" y="45" text-anchor="middle" fill="#142b50" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">zwanzig (20) = vierundzwanzig</text>' +
+            '</svg>',
+          tableHead: ['Bereich', 'Regel / Besonderheit', 'Beispiele', 'Audio'],
+          tableRows: [
+            ['<strong>0–12</strong>', 'Grundzahlen (auswendig)', 'null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf', 'eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf.'],
+            ['<strong>13–19</strong>', 'Einer + <strong>-zehn</strong> (Achtung: 16, 17!)', 'dreizehn, vierzehn, fünfzehn, <strong>sechzehn</strong> (ohne s), <strong>siebzehn</strong> (ohne en)', 'sechzehn, siebzehn, achtzehn, neunzehn.'],
+            ['<strong>20–90</strong>', 'Zehner auf <strong>-zig</strong> (30: -ßig!)', 'zwanzig, <strong>dreißig</strong>, vierzig, fünfzig, <strong>sechzig</strong>, <strong>siebzig</strong>, achtzig, neunzig', 'zwanzig, dreißig, sechzig, siebzig.'],
+            ['<strong>21–99</strong>', '<strong>Einer + und + Zehner</strong> (ein-, nicht eins-!)', '21 = <strong>ein</strong>undzwanzig · 38 = achtunddreißig · 94 = vierundneunzig', 'einundzwanzig, achtunddreißig, vierundneunzig.'],
+            ['<strong>Preise</strong>', 'Euro zwischen Zahl und Cent', '2,50 € = <strong>zwei Euro fünfzig</strong> · 19,99 € = neunzehn Euro neunundneunzig', 'Fünf Äpfel kosten zwei Euro fünfzig.']
+          ]
+        },
+        {
+          title: 'Ordinalzahlen (mit Punkt: 1. · 2. · 3.) & die 4 Ausnahmen',
+          sub: 'Bis 19 hängt man „-te“ an, ab 20 „-ste“. Merke die 4 Sonderformen (1., 3., 7., 8.)!',
+          tableHead: ['Zahl', 'Kardinalzahl', 'Ordinalzahl (Nom.)', 'Nach „am / im“ (Dativ + -n!)', 'Audio'],
+          tableRows: [
+            ['<strong>1.</strong>', 'eins', '<span class="gvs-subj-inline">der erste</span> (Ausnahme!)', 'am / im <strong>ersten</strong>', 'der erste, am ersten'],
+            ['<strong>2.</strong>', 'zwei', 'der zweite', 'am / im <strong>zweiten</strong>', 'der zweite, am zweiten'],
+            ['<strong>3.</strong>', 'drei', '<span class="gvs-subj-inline">der dritte</span> (Ausnahme!)', 'am / im <strong>dritten</strong>', 'der dritte, am dritten'],
+            ['<strong>7.</strong>', 'sieben', '<span class="gvs-subj-inline">der siebte</span> (ohne -en)', 'am / im <strong>siebten</strong>', 'der siebte, am siebten'],
+            ['<strong>8.</strong>', 'acht', '<span class="gvs-subj-inline">der achte</span> (nur 1× t!)', 'am / im <strong>achten</strong>', 'der achte, am achten'],
+            ['<strong>20. / 31.</strong>', 'zwanzig / 31', 'der zwanzig<strong>ste</strong> / einunddreißig<strong>ste</strong>', 'am zwanzig<strong>sten</strong> / einunddreißig<strong>sten</strong>', 'der zwanzigste, am einunddreißigsten']
+          ],
+          rules: [
+            { title: 'Die klare Grenze: 19 vs. 20', text: '1. bis 19. → <strong>+ -te</strong> (der vierte, der neunzehnte). Ab 20. → <strong>+ -ste</strong> (der zwanzigste, der dreißigste).' },
+            { title: 'Nach „am / im“ immer „-n“!', text: '„am“ (= an dem) und „im“ (= in dem) stehen im Dativ → die Ordinalzahl endet IMMER auf <strong>-ten / -sten</strong>!' }
+          ]
+        },
+        {
+          title: 'Datum, Stockwerk & Jahreszahlen im Alltag',
+          sub: 'Vergleiche „Heute ist …“ (Nominativ) mit „Am …“ (Dativ) sowie Jahreszahlen vor und ab 2000:',
+          tableHead: ['Situation', 'Struktur', 'Beispielsatz', 'Audio'],
+          tableRows: [
+            ['<strong>Datum (Nominativ)</strong>', 'Heute ist <strong>der</strong> + Ordinalzahl (<strong>-e</strong>)', 'Heute ist <strong>der dritte</strong> Mai / <strong>der zwanzigste</strong> Juli.', 'Heute ist der dritte Mai.'],
+            ['<strong>Datum (Dativ)</strong>', '<strong>Am</strong> + Ordinalzahl (<strong>-en</strong>)', '<strong>Am dritten</strong> Mai habe ich Geburtstag.', 'Am dritten Mai habe ich Geburtstag.'],
+            ['<strong>Stockwerk</strong>', '<strong>im</strong> + Ordinalzahl (<strong>-en</strong>) + Stock', 'Wir wohnen <strong>im zweiten</strong> Stock (EG = Erdgeschoss).', 'Wir wohnen im zweiten Stock.'],
+            ['<strong>Jahreszahl bis 1999</strong>', 'in Hundertern sprechen!', '1998 = <strong>neunzehnhundert</strong>achtundneunzig', 'neunzehnhundertachtundneunzig'],
+            ['<strong>Jahreszahl ab 2000</strong>', 'normal mit „zweitausend“', '2026 = <strong>zweitausend</strong>sechsundzwanzig', 'zweitausendsechsundzwanzig']
+          ]
+        }
+      ],
+      trapsTitle: 'Typische Fehler bei Zahlen & Daten',
+      traps: [
+        { bad: 'Heute ist der drei Mai. / Am drei Mai.', good: 'Heute ist der dritte Mai. / Am dritten Mai.', why: 'Bei Daten benutzt man IMMER Ordinalzahlen (der dritte / am dritten)!' },
+        { bad: 'zwanzigundvier (24)', good: 'vierundzwanzig (24)', why: 'Im Deutschen stehen ab 21 die Einer VOR den Zehnern (4 + und + 20)!' },
+        { bad: 'der einste · der dreite · der achtte', good: 'der erste · der dritte · der achte', why: 'Merke die 4 unregelmäßigen Ordinalzahlen: erste (1.), dritte (3.), siebte (7.), achte (8.)!' }
+      ]
+    },
+
     'a1-kasus-training': {
       customType: 'board',
       kicker: 'Visuelles System · Nominativ · Akkusativ · Dativ (A2)',
