@@ -18,8 +18,8 @@ window.DLGramVisual = (function () {
     satzKlammerIdx: 0,
     boardTab: {},    // topicId -> 0..2
     boardPick: {},   // topicId + '_' + tab -> number
-    perfVerbIdx: 0,  // 0: einkaufen, 1: lernen, 2: fahren, 3: besuchen
-    perfStep: 3      // 0: Präsens, 1: Zeitwechsel, 2: Hilfsverb Pos.2, 3: Partizip II komplett
+    perfVerbIdx: 0,  // 0: lernen, 1: gehen, 2: lesen, 3: fahren, 4: einkaufen, 5: ankommen
+    perfStep: 1      // 1: Infinitiv & Präsens, 2: haben/sein, 3: Partizip II, 4: Satzbau
   };
 
   const VISUAL_TOPICS = {
@@ -791,84 +791,138 @@ window.DLGramVisual = (function () {
 
     'a2-perfekt': {
       customType: 'perfekt',
-      kicker: 'Interaktive Transformation · Präsens → Perfekt (A2)',
+      kicker: 'Perfekt · Vergangenheit im Alltag (A2)',
       tabs: [
-        'Live-Transformation (Präsens → Perfekt)',
+        'Formel & Live-Animation (6 Verben)',
         'haben vs. sein (Entscheidung)',
         'Partizip II (Die 4 Baupläne)'
       ],
       morphVerbs: [
         {
-          inf: 'einkaufen',
-          typ: 'Trennbares Verb · haben',
-          pref: 'ein', stem: 'kauf', infEnd: 'en',
-          hasGe: true, gePos: 'mid', p2End: 't',
-          partizip: 'eingekauft',
-          aux: 'habe', auxInf: 'haben',
-          praes: { p1: 'Heute', p2: 'kaufe', mid: 'ich', end: 'ein.' },
-          perf:  { p1: 'Gestern', p2: 'habe', mid: 'ich', end: 'eingekauft.' },
-          stepNotes: [
-            'Gegenwart (Präsens): Das trennbare Verb „einkaufen“ öffnet die Klammer — „kaufe“ auf Pos. 2, Präfix „ein“ am Ende.',
-            'Schritt 1 · Zeitwechsel: „Heute“ (Gegenwart) wechselt zu „Gestern“ (Vergangenheit).',
-            'Schritt 2 · Hilfsverb auf Pos. 2: „haben“ wird konjugiert („habe“) und übernimmt den festen Platz auf Position 2.',
-            'Schritt 3 · Partizip II am Ende: „ein“ + „-ge-“ + „kauf“ + „-t“ → „eingekauft“ schließt die Satzklammer am Satzende!'
-          ],
-          speakPraes: 'Heute kaufe ich ein.',
-          speakPerf: 'Gestern habe ich eingekauft.'
-        },
-        {
           inf: 'lernen',
-          typ: 'Regelmäßiges Verb · haben',
+          shortTag: 'normal · haben',
+          typ: 'Regelmäßig · nicht trennbar · haben',
           pref: '', stem: 'lern', infEnd: 'en',
-          hasGe: true, gePos: 'front', p2End: 't',
+          gePos: 'front', p2End: 't',
+          auswendig: false,
           partizip: 'gelernt',
           aux: 'habe', auxInf: 'haben',
+          auxWhy: 'Aktion mit Objekt (kein Ortswechsel) → haben',
           praes: { p1: 'Heute', p2: 'lerne', mid: 'ich Deutsch.', end: '' },
           perf:  { p1: 'Gestern', p2: 'habe', mid: 'ich Deutsch', end: 'gelernt.' },
           stepNotes: [
-            'Gegenwart (Präsens): „lerne“ steht allein konjugiert auf Position 2.',
-            'Schritt 1 · Zeitwechsel: „Heute“ wechselt zu „Gestern“ (Vergangenheit).',
-            'Schritt 2 · Hilfsverb auf Pos. 2: „habe“ rückt fest auf Position 2.',
-            'Schritt 3 · Partizip II am Ende: „ge-“ + „lern“ + „-t“ → „gelernt“ wandert ganz ans Satzende!'
+            'Schritt 1 · Ausgangssatz (Präsens): „lernen“ ist ein ganz normales, regelmäßiges Verb.',
+            'Schritt 2 · Hilfsverb wählen: Kein Ortswechsel → wir wählen „haben“ → konjugiert auf Pos. 2: „habe“.',
+            'Schritt 3 · Partizip II bilden: Regelmäßig nach Formel „ge- + Stamm + -t“ → ge·lern·t.',
+            'Schritt 4 · Perfekt-Satz bauen: „Gestern“ → „habe“ (Pos. 2) → „ich Deutsch“ → „gelernt.“ (Satzende).'
           ],
           speakPraes: 'Heute lerne ich Deutsch.',
           speakPerf: 'Gestern habe ich Deutsch gelernt.'
         },
         {
-          inf: 'fahren',
-          typ: 'Bewegung A → B · sein',
-          pref: '', stem: 'fahr', infEnd: 'en',
-          hasGe: true, gePos: 'front', p2End: 'en',
-          partizip: 'gefahren',
+          inf: 'gehen',
+          shortTag: 'normal · sein',
+          typ: 'Nicht trennbar · Bewegung A → B · sein',
+          pref: '', stem: 'geh', p2Stem: 'gang', infEnd: 'en',
+          gePos: 'front', p2End: 'en',
+          auswendig: true,
+          partizip: 'gegangen',
           aux: 'bin', auxInf: 'sein',
-          praes: { p1: 'Heute', p2: 'fahre', mid: 'ich nach München.', end: '' },
-          perf:  { p1: 'Gestern', p2: 'bin', mid: 'ich nach München', end: 'gefahren.' },
+          auxWhy: 'Bewegung von A nach B → sein',
+          praes: { p1: 'Heute', p2: 'gehe', mid: 'ich in den Park.', end: '' },
+          perf:  { p1: 'Gestern', p2: 'bin', mid: 'ich in den Park', end: 'gegangen.' },
           stepNotes: [
-            'Gegenwart (Präsens): „fahre“ beschreibt eine Bewegung von A nach B.',
-            'Schritt 1 · Zeitwechsel: „Heute“ wechselt zu „Gestern“.',
-            'Schritt 2 · Hilfsverb „sein“ auf Pos. 2: Wegen Ortswechsel (A → B) kommt „bin“ (nicht „habe“!) auf Position 2.',
-            'Schritt 3 · Unregelmäßiges Partizip II: „ge-“ + „fahr“ + „-en“ → „gefahren“ schließt die Satzklammer!'
+            'Schritt 1 · Ausgangssatz (Präsens): „gehen“ ist nicht trennbar, beschreibt aber eine Bewegung von A nach B.',
+            'Schritt 2 · Hilfsverb wählen: Bewegung A → B → wir wählen „sein“ → konjugiert auf Pos. 2: „bin“.',
+            'Schritt 3 · Partizip II (auswendig lernen!): Unregelmäßiger Stammwechsel: gehen → ge·gang·en.',
+            'Schritt 4 · Perfekt-Satz bauen: „Gestern“ → „bin“ (Pos. 2) → „ich in den Park“ → „gegangen.“ (Satzende).'
           ],
-          speakPraes: 'Heute fahre ich nach München.',
-          speakPerf: 'Gestern bin ich nach München gefahren.'
+          speakPraes: 'Heute gehe ich in den Park.',
+          speakPerf: 'Gestern bin ich in den Park gegangen.'
         },
         {
-          inf: 'besuchen',
-          typ: 'Untrennbares Verb · ohne ge-',
-          pref: 'be', stem: 'such', infEnd: 'en',
-          hasGe: false, gePos: 'none', p2End: 't',
-          partizip: 'besucht',
-          aux: 'habe', auxInf: 'haben',
-          praes: { p1: 'Heute', p2: 'besuche', mid: 'ich meine Oma.', end: '' },
-          perf:  { p1: 'Gestern', p2: 'habe', mid: 'ich meine Oma', end: 'besucht.' },
+          inf: 'lesen',
+          shortTag: 'e→ie · haben',
+          typ: 'Vokalwechsel (e → ie) · haben',
+          pref: '', stem: 'les', infEnd: 'en',
+          gePos: 'front', p2End: 'en',
+          auswendig: true,
+          partizip: 'gelesen',
+          aux: 'hat', auxInf: 'haben',
+          auxWhy: 'Verb mit Akkusativobjekt (ein Buch) → haben',
+          praes: { p1: 'Heute', p2: 'liest', mid: 'er ein Buch.', end: '' },
+          perf:  { p1: 'Gestern', p2: 'hat', mid: 'er ein Buch', end: 'gelesen.' },
           stepNotes: [
-            'Gegenwart (Präsens): „be-“ ist untrennbar — „besuche“ bleibt komplett auf Position 2.',
-            'Schritt 1 · Zeitwechsel: „Heute“ wechselt zu „Gestern“.',
-            'Schritt 2 · Hilfsverb auf Pos. 2: „habe“ übernimmt Position 2.',
-            'Schritt 3 · Partizip II OHNE „ge-“: Untrennbare Präfixe (be-, ver-, er- …) lassen „ge-“ weg → „be“ + „such“ + „-t“ = „besucht“!'
+            'Schritt 1 · Ausgangssatz (Präsens): „lesen“ wechselt im Präsens den Vokal (e → ie: er liest).',
+            'Schritt 2 · Hilfsverb wählen: Verb mit Objekt („ein Buch“) → wir wählen „haben“ → „hat“ (Pos. 2).',
+            'Schritt 3 · Partizip II (auswendig lernen!): Unregelmäßig mit Endung „-en“: lesen → ge·les·en.',
+            'Schritt 4 · Perfekt-Satz bauen: „Gestern“ → „hat“ (Pos. 2) → „er ein Buch“ → „gelesen.“ (Satzende).'
           ],
-          speakPraes: 'Heute besuche ich meine Oma.',
-          speakPerf: 'Gestern habe ich meine Oma besucht.'
+          speakPraes: 'Heute liest er ein Buch.',
+          speakPerf: 'Gestern hat er ein Buch gelesen.'
+        },
+        {
+          inf: 'fahren',
+          shortTag: 'a→ä · sein',
+          typ: 'Vokalwechsel (a → ä) · Bewegung · sein',
+          pref: '', stem: 'fahr', infEnd: 'en',
+          gePos: 'front', p2End: 'en',
+          auswendig: true,
+          partizip: 'gefahren',
+          aux: 'ist', auxInf: 'sein',
+          auxWhy: 'Ortswechsel nach München (A → B) → sein',
+          praes: { p1: 'Heute', p2: 'fährt', mid: 'sie nach München.', end: '' },
+          perf:  { p1: 'Gestern', p2: 'ist', mid: 'sie nach München', end: 'gefahren.' },
+          stepNotes: [
+            'Schritt 1 · Ausgangssatz (Präsens): „fahren“ wechselt im Präsens den Vokal (a → ä: sie fährt).',
+            'Schritt 2 · Hilfsverb wählen: Bewegung A → B → wir wählen „sein“ → konjugiert auf Pos. 2: „ist“.',
+            'Schritt 3 · Partizip II (auswendig lernen!): Unregelmäßig mit Endung „-en“: fahren → ge·fahr·en.',
+            'Schritt 4 · Perfekt-Satz bauen: „Gestern“ → „ist“ (Pos. 2) → „sie nach München“ → „gefahren.“ (Satzende).'
+          ],
+          speakPraes: 'Heute fährt sie nach München.',
+          speakPerf: 'Gestern ist sie nach München gefahren.'
+        },
+        {
+          inf: 'einkaufen',
+          shortTag: 'trennbar · haben',
+          typ: 'Trennbares Verb (ein-) · haben',
+          pref: 'ein', stem: 'kauf', infEnd: 'en',
+          gePos: 'mid', p2End: 't',
+          auswendig: false,
+          partizip: 'eingekauft',
+          aux: 'habe', auxInf: 'haben',
+          auxWhy: 'Handlung im Alltag (kein Ortswechsel) → haben',
+          praes: { p1: 'Heute', p2: 'kaufe', mid: 'ich', end: 'ein.' },
+          perf:  { p1: 'Gestern', p2: 'habe', mid: 'ich', end: 'eingekauft.' },
+          stepNotes: [
+            'Schritt 1 · Ausgangssatz (Präsens): „einkaufen“ ist trennbar — „kaufe“ (Pos. 2) … „ein“ (Ende).',
+            'Schritt 2 · Hilfsverb wählen: Kein Ortswechsel → wir wählen „haben“ → konjugiert auf Pos. 2: „habe“.',
+            'Schritt 3 · Partizip II bilden: Bei trennbaren Verben rutscht „-ge-“ in die Mitte: ein + ge + kauf + t.',
+            'Schritt 4 · Perfekt-Satz bauen: „Gestern“ → „habe“ (Pos. 2) → „ich“ → „eingekauft.“ (Satzende).'
+          ],
+          speakPraes: 'Heute kaufe ich ein.',
+          speakPerf: 'Gestern habe ich eingekauft.'
+        },
+        {
+          inf: 'ankommen',
+          shortTag: 'trennbar · sein',
+          typ: 'Trennbares Verb (an-) · Bewegung · sein',
+          pref: 'an', stem: 'komm', infEnd: 'en',
+          gePos: 'mid', p2End: 'en',
+          auswendig: true,
+          partizip: 'angekommen',
+          aux: 'ist', auxInf: 'sein',
+          auxWhy: 'Ortswechsel / Ziel erreichen → sein',
+          praes: { p1: 'Heute', p2: 'kommt', mid: 'der Zug pünktlich', end: 'an.' },
+          perf:  { p1: 'Gestern', p2: 'ist', mid: 'der Zug pünktlich', end: 'angekommen.' },
+          stepNotes: [
+            'Schritt 1 · Ausgangssatz (Präsens): „ankommen“ ist trennbar — „kommt“ (Pos. 2) … „an“ (Ende).',
+            'Schritt 2 · Hilfsverb wählen: Bewegung / Ankunft an einem Ziel → wir wählen „sein“ → „ist“ (Pos. 2).',
+            'Schritt 3 · Partizip II (auswendig lernen!): Trennbar + unregelmäßig: an + ge + komm + en.',
+            'Schritt 4 · Perfekt-Satz bauen: „Gestern“ → „ist“ (Pos. 2) → „der Zug pünktlich“ → „angekommen.“ (Ende).'
+          ],
+          speakPraes: 'Heute kommt der Zug pünktlich an.',
+          speakPerf: 'Gestern ist der Zug pünktlich angekommen.'
         }
       ],
       steps: [
@@ -2191,72 +2245,66 @@ window.DLGramVisual = (function () {
   }
 
   let perfAnimTimer = null;
+  let perfAutoTimer = null;
+
+  function clearPerfTimers() {
+    if (perfAnimTimer) { clearInterval(perfAnimTimer); perfAnimTimer = null; }
+    if (perfAutoTimer) { clearTimeout(perfAutoTimer); perfAutoTimer = null; }
+  }
 
   function renderPerfektAnimator(g, data, esc, opts) {
     const tabIdx = Math.min(Math.max(st.boardTab[g.id] || 0, 0), data.tabs.length - 1);
     if (tabIdx > 0) {
+      clearPerfTimers();
       return renderVisualBoard(g, data, esc, opts);
     }
 
     const vIdx = Math.min(Math.max(st.perfVerbIdx || 0, 0), data.morphVerbs.length - 1);
     const v = data.morphVerbs[vIdx];
-    const step = Math.min(Math.max(typeof st.perfStep === 'number' ? st.perfStep : 3, 0), 3);
+    const initStep = Math.min(Math.max(typeof st.perfStep === 'number' ? st.perfStep : 1, 1), 4);
     const totalUeb = (opts && opts.totalUeb) || 0;
     const praxisCount = (opts && opts.praxisCount) || 0;
 
-    // Build Infinitiv morpheme chips
     const infMorph =
       (v.pref ? '<span class="gvp-m is-pref">' + esc(v.pref) + '</span><span class="gvp-dot">·</span>' : '') +
       '<span class="gvp-m is-stem">' + esc(v.stem) + '</span><span class="gvp-dot">·</span>' +
       '<span class="gvp-m is-end">' + esc(v.infEnd) + '</span>';
 
-    // Build Partizip II morpheme chips
+    const stemP2 = v.p2Stem || v.stem;
     let p2Morph = '';
     if (v.gePos === 'mid') {
       p2Morph =
         '<span class="gvp-m is-pref">' + esc(v.pref) + '</span>' +
         '<span class="gvp-m is-ge">+ge+</span>' +
-        '<span class="gvp-m is-stem">' + esc(v.stem) + '</span>' +
-        '<span class="gvp-m is-p2end">' + esc(v.p2End) + '</span>';
-    } else if (v.gePos === 'front') {
-      p2Morph =
-        '<span class="gvp-m is-ge">ge-</span>' +
-        '<span class="gvp-m is-stem">' + esc(v.stem) + '</span>' +
+        '<span class="gvp-m is-stem">' + esc(stemP2) + '</span>' +
         '<span class="gvp-m is-p2end">' + esc(v.p2End) + '</span>';
     } else {
       p2Morph =
-        '<span class="gvp-m is-pref">' + esc(v.pref) + '</span>' +
-        '<span class="gvp-m is-noge">∅ kein ge-</span>' +
-        '<span class="gvp-m is-stem">' + esc(v.stem) + '</span>' +
+        '<span class="gvp-m is-ge">ge-</span>' +
+        '<span class="gvp-m is-stem' + (v.p2Stem ? ' is-chg' : '') + '">' + esc(stemP2) + '</span>' +
         '<span class="gvp-m is-p2end">' + esc(v.p2End) + '</span>';
     }
 
-    // Proportional SVG branching arrows (NEVER preserveAspectRatio="none"!)
-    const showLeft = step >= 2;
-    const showRight = step >= 3;
     const branchSvg =
-      '<svg class="gvp-branch-svg" viewBox="0 0 640 76" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+      '<svg class="gvp-branch-svg" viewBox="0 0 640 82" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
         '<defs>' +
           '<marker id="gvpArrOn" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#23498a"/></marker>' +
           '<marker id="gvpArrOff" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c7dbf4"/></marker>' +
         '</defs>' +
-        '<path class="gvp-arrow' + (showLeft ? ' is-on' : '') + '" d="M 300 6 C 240 26, 175 28, 155 66" fill="none" stroke="' + (showLeft ? '#23498a' : '#c7dbf4') + '" stroke-width="2.5" marker-end="url(#' + (showLeft ? 'gvpArrOn' : 'gvpArrOff') + ')"/>' +
-        '<path class="gvp-arrow' + (showRight ? ' is-on' : '') + '" d="M 340 6 C 405 26, 465 28, 485 66" fill="none" stroke="' + (showRight ? '#23498a' : '#c7dbf4') + '" stroke-width="2.5" marker-end="url(#' + (showRight ? 'gvpArrOn' : 'gvpArrOff') + ')"/>' +
-        '<text x="168" y="18" text-anchor="middle" fill="' + (showLeft ? '#23498a' : '#8aa2c4') + '" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Pos. 2 · ' + esc(v.auxInf) + '</text>' +
-        '<text x="476" y="18" text-anchor="middle" fill="' + (showRight ? '#23498a' : '#8aa2c4') + '" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Ende · Partizip II</text>' +
+        '<path class="gvp-path-bg" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="#dceaff" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
+        '<path class="gvp-path-bg" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="#dceaff" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
+        '<path class="gvp-path-live is-left" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="#23498a" stroke-width="2.8" marker-end="url(#gvpArrOn)"/>' +
+        '<path class="gvp-path-live is-right" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="#23498a" stroke-width="2.8" marker-end="url(#gvpArrOn)"/>' +
+        '<text class="gvp-svg-lbl is-left" x="164" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Pos. 2 · ' + esc(v.auxInf) + '</text>' +
+        '<text class="gvp-svg-lbl is-right" x="478" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Ende · Partizip II</text>' +
       '</svg>';
 
     const stepLabels = [
-      '0 · Präsens',
-      '1 · Zeitwechsel',
-      '2 · Pos. 2 (' + v.aux + ')',
-      '3 · Partizip II'
+      '1 · Präsens',
+      '2 · haben / sein',
+      '3 · Partizip II',
+      '4 · Satz bilden'
     ];
-
-    const liveP1 = step >= 1 ? v.perf.p1 : v.praes.p1;
-    const liveP2 = step >= 2 ? v.perf.p2 : v.praes.p2;
-    const liveMid = step >= 2 ? v.perf.mid : v.praes.mid;
-    const liveEnd = step >= 3 ? v.perf.end : (step >= 2 ? '…' : (v.praes.end || ''));
 
     return (
       '<div class="gv-stage-wrap gvm-wrap" id="gvVisualStage" data-topic="' + esc(g.id) + '">' +
@@ -2274,85 +2322,107 @@ window.DLGramVisual = (function () {
           ).join('') +
         '</div>' +
 
-        '<div class="gve-sheet">' +
-          '<div class="gve-header">' +
-            '<div>' +
-              '<h3 class="gve-title">Live-Transformation · Präsens → Perfekt</h3>' +
-              '<p class="gvp-sub">Wähle ein Verb und starte die Animation — sieh Schritt für Schritt, wie sich das Verb aufteilt und verwandelt.</p>' +
+        '<div class="gve-sheet gvp-sheet">' +
+          '<div class="gvp-formula-intro">' +
+            '<div class="gvp-formula-lead">' +
+              '<span class="gvp-formula-kicker">Was ist das Perfekt?</span>' +
+              '<p class="gvp-formula-desc">Mit dem <strong>Perfekt</strong> erzählen wir über Ereignisse in der <strong>Vergangenheit</strong> (Standard im gesprochenen Deutsch).</p>' +
             '</div>' +
-            '<button type="button" class="btn btn-primary btn-sm" id="btnPerfPlay">▶ Animation abspielen</button>' +
-          '</div>' +
-
-          '<div class="gvp-verb-bar" role="tablist" aria-label="Verb wählen">' +
-            data.morphVerbs.map((mv, i) =>
-              '<button type="button" class="gvp-verb-btn' + (i === vIdx ? ' is-active' : '') + '" data-gvp-verb="' + i + '">' +
-                '<strong>' + esc(mv.inf) + '</strong>' +
-                '<span>' + esc(mv.typ) + '</span>' +
-              '</button>'
-            ).join('') +
-          '</div>' +
-
-          '<div class="gvp-morph-stage">' +
-            '<div class="gvp-inf-row">' +
-              '<span class="gvp-row-tag">INFINITIV</span>' +
-              '<div class="gvp-inf-word">' + infMorph + '</div>' +
-            '</div>' +
-
-            branchSvg +
-
-            '<div class="gvp-split-row">' +
-              '<div class="gvp-split-col' + (showLeft ? ' is-on' : '') + '">' +
-                '<span class="gvp-split-lbl">Position 2 · Hilfsverb (' + esc(v.auxInf) + ')</span>' +
-                '<div class="gvp-split-val">' + esc(v.aux) + '</div>' +
-              '</div>' +
-              '<div class="gvp-split-col' + (showRight ? ' is-on' : '') + '">' +
-                '<span class="gvp-split-lbl">Satzende · Partizip II</span>' +
-                '<div class="gvp-split-val gvp-p2-build">' + p2Morph + '</div>' +
-              '</div>' +
+            '<div class="gvp-formula-eq" aria-label="Perfekt Formel">' +
+              '<span class="gvp-eq-part is-aux"><strong>haben / sein</strong><em>Pos. 2 (konjugiert)</em></span>' +
+              '<span class="gvp-eq-plus">+</span>' +
+              '<span class="gvp-eq-part is-p2"><strong>Partizip II</strong><em>Satzende</em></span>' +
             '</div>' +
           '</div>' +
 
-          '<div class="gvp-compare-lines">' +
-            '<div class="gvp-line is-ref' + (step === 0 ? ' is-focus' : '') + '">' +
-              '<span class="gvp-line-badge">Gegenwart · Präsens</span>' +
-              '<div class="gvp-line-sent">' +
-                '<span>' + esc(v.praes.p1) + '</span> ' +
-                '<strong class="gvp-tok-v">' + esc(v.praes.p2) + '</strong> ' +
-                '<span>' + esc(v.praes.mid) + '</span> ' +
-                (v.praes.end ? '<strong class="gvp-tok-end">' + esc(v.praes.end) + '</strong>' : '') +
-              '</div>' +
-              '<button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(v.speakPraes) + '" title="Präsens anhören" aria-label="Präsens anhören">🔊</button>' +
+          '<div class="gvp-connected-wrap">' +
+            '<div class="gvp-verb-tabs" role="tablist" aria-label="Beispielverb wählen">' +
+              data.morphVerbs.map((mv, i) =>
+                '<button type="button" class="gvp-vtab' + (i === vIdx ? ' is-active' : '') + '" data-gvp-verb="' + i + '">' +
+                  '<strong>' + esc(mv.inf) + '</strong>' +
+                  '<span>' + esc(mv.shortTag) + '</span>' +
+                '</button>'
+              ).join('') +
             '</div>' +
 
-            '<div class="gvp-line is-live' + (step > 0 ? ' is-focus' : '') + '">' +
-              '<span class="gvp-line-badge">' + (step === 0 ? 'Bereit → Schritt 1' : 'Vergangenheit · Perfekt') + '</span>' +
-              '<div class="gvp-line-sent">' +
-                '<span class="gvp-anim-tok' + (step === 1 ? ' is-pop' : '') + (step >= 1 ? ' is-changed' : '') + '">' + esc(liveP1) + '</span> ' +
-                '<strong class="gvp-anim-tok gvp-tok-v' + (step === 2 ? ' is-pop' : '') + '">' + esc(liveP2) + '</strong> ' +
-                '<span>' + esc(liveMid) + '</span> ' +
-                (liveEnd ? '<strong class="gvp-anim-tok gvp-tok-end' + (step === 3 ? ' is-pop' : '') + '">' + esc(liveEnd) + '</strong>' : '') +
+            '<div class="gvp-stage" id="gvpStage" data-step="' + initStep + '">' +
+              '<div class="gvp-stage-top">' +
+                '<span class="gvp-stage-typ">' + esc(v.typ) + '</span>' +
+                '<div class="gvp-ctrl-row">' +
+                  '<button type="button" class="gvp-ctrl-btn" id="btnPerfPause">⏸ Pause</button>' +
+                  '<button type="button" class="gvp-ctrl-btn is-primary" id="btnPerfPlay">↺ Nochmal abspielen</button>' +
+                '</div>' +
               '</div>' +
-              '<button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(v.speakPerf) + '" title="Perfekt anhören" aria-label="Perfekt anhören">🔊</button>' +
-            '</div>' +
 
-            (step === 3
-              ? '<div class="gve-klammer-line gvp-kl-done" aria-hidden="true">' +
+              '<div class="gvp-morph-stage">' +
+                '<div class="gvp-inf-row">' +
+                  '<span class="gvp-row-tag">INFINITIV</span>' +
+                  '<div class="gvp-inf-word">' + infMorph + '</div>' +
+                '</div>' +
+
+                '<div class="gvp-aux-choice">' +
+                  '<span class="gvp-choice-lbl">Hilfsverb:</span>' +
+                  '<span class="gvp-choice-pill' + (v.auxInf === 'haben' ? ' is-chosen' : '') + '">haben</span>' +
+                  '<span class="gvp-choice-or">oder</span>' +
+                  '<span class="gvp-choice-pill' + (v.auxInf === 'sein' ? ' is-chosen' : '') + '">sein</span>' +
+                  '<span class="gvp-choice-why">' + esc(v.auxWhy) + '</span>' +
+                '</div>' +
+
+                branchSvg +
+
+                '<div class="gvp-split-row">' +
+                  '<div class="gvp-split-col is-col-left">' +
+                    '<span class="gvp-split-lbl">Position 2 · Hilfsverb (' + esc(v.auxInf) + ')</span>' +
+                    '<div class="gvp-split-val">' + esc(v.aux) + '</div>' +
+                  '</div>' +
+                  '<div class="gvp-split-col is-col-right">' +
+                    '<span class="gvp-split-lbl">Satzende · Partizip II' + (v.auswendig ? ' · <em class="gvp-mem-tag">auswendig lernen!</em>' : '') + '</span>' +
+                    '<div class="gvp-split-val gvp-p2-build">' + p2Morph + '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="gvp-compare-lines">' +
+                '<div class="gvp-line is-ref">' +
+                  '<span class="gvp-line-badge">Gegenwart · Präsens</span>' +
+                  '<div class="gvp-line-sent">' +
+                    '<span>' + esc(v.praes.p1) + '</span> ' +
+                    '<strong class="gvp-tok-v">' + esc(v.praes.p2) + '</strong> ' +
+                    '<span>' + esc(v.praes.mid) + '</span> ' +
+                    (v.praes.end ? '<strong class="gvp-tok-end">' + esc(v.praes.end) + '</strong>' : '') +
+                  '</div>' +
+                  '<button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(v.speakPraes) + '" title="Präsens anhören" aria-label="Präsens anhören">🔊</button>' +
+                '</div>' +
+
+                '<div class="gvp-line is-live">' +
+                  '<span class="gvp-line-badge">Vergangenheit · Perfekt</span>' +
+                  '<div class="gvp-line-sent gvp-seq-sent">' +
+                    '<span class="gvp-seq s1">' + esc(v.perf.p1) + '</span> ' +
+                    '<strong class="gvp-seq s2 gvp-tok-v">' + esc(v.perf.p2) + '</strong> ' +
+                    '<span class="gvp-seq s3">' + esc(v.perf.mid) + '</span> ' +
+                    '<strong class="gvp-seq s4 gvp-tok-end">' + esc(v.perf.end) + '</strong>' +
+                  '</div>' +
+                  '<button type="button" class="gvm-mini-speak" data-gv-speak="' + esc(v.speakPerf) + '" title="Perfekt anhören" aria-label="Perfekt anhören">🔊</button>' +
+                '</div>' +
+
+                '<div class="gve-klammer-line gvp-kl-done" aria-hidden="true">' +
                   '<span class="gve-kl-tag">Pos. 2 · ' + esc(v.aux) + '</span>' +
                   '<span class="gve-kl-bar"></span>' +
                   '<span class="gve-kl-cap">Perfekt-Satzklammer</span>' +
                   '<span class="gve-kl-bar"></span>' +
                   '<span class="gve-kl-tag">Ende · ' + esc(v.partizip) + '</span>' +
-                '</div>'
-              : '') +
-          '</div>' +
+                '</div>' +
+              '</div>' +
 
-          '<div class="gvp-stepper">' +
-            '<div class="gve-seg" role="tablist">' +
-              stepLabels.map((lbl, si) =>
-                '<button type="button" class="gve-seg-btn' + (si === step ? ' is-active' : '') + '" data-gvp-step="' + si + '">' + esc(lbl) + '</button>'
-              ).join('') +
+              '<div class="gvp-stepper">' +
+                '<div class="gve-seg" role="tablist">' +
+                  stepLabels.map((lbl, si) =>
+                    '<button type="button" class="gve-seg-btn' + (si + 1 === initStep ? ' is-active' : '') + '" data-gvp-step="' + (si + 1) + '">' + esc(lbl) + '</button>'
+                  ).join('') +
+                '</div>' +
+                '<p class="gvp-step-note" id="gvpStepNote">' + esc(v.stepNotes[initStep - 1]) + '</p>' +
+              '</div>' +
             '</div>' +
-            '<p class="gvp-step-note">' + esc(v.stepNotes[step]) + '</p>' +
           '</div>' +
         '</div>' +
 
@@ -2657,41 +2727,86 @@ window.DLGramVisual = (function () {
       });
     });
 
-    stage.querySelectorAll('[data-gvp-verb]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (perfAnimTimer) { clearInterval(perfAnimTimer); perfAnimTimer = null; }
-        st.perfVerbIdx = Number(btn.dataset.gvpVerb) || 0;
-        st.perfStep = 3;
-        onRerender();
-      });
-    });
+    const perfStage = stage.querySelector('#gvpStage');
+    if (perfStage && VISUAL_TOPICS[g.id] && VISUAL_TOPICS[g.id].morphVerbs) {
+      clearPerfTimers();
+      const vData = VISUAL_TOPICS[g.id].morphVerbs[Math.min(st.perfVerbIdx || 0, VISUAL_TOPICS[g.id].morphVerbs.length - 1)];
+      const noteEl = stage.querySelector('#gvpStepNote');
+      const pauseBtn = stage.querySelector('#btnPerfPause');
+      let isPaused = false;
 
-    stage.querySelectorAll('[data-gvp-step]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (perfAnimTimer) { clearInterval(perfAnimTimer); perfAnimTimer = null; }
-        st.perfStep = Number(btn.dataset.gvpStep) || 0;
-        onRerender();
-      });
-    });
+      const applyStepInPlace = (s) => {
+        st.perfStep = s;
+        perfStage.dataset.step = String(s);
+        stage.querySelectorAll('[data-gvp-step]').forEach(b => {
+          b.classList.toggle('is-active', Number(b.dataset.gvpStep) === s);
+        });
+        if (noteEl && vData.stepNotes[s - 1]) {
+          noteEl.textContent = vData.stepNotes[s - 1];
+        }
+      };
 
-    const btnPerfPlay = stage.querySelector('#btnPerfPlay');
-    if (btnPerfPlay) {
-      btnPerfPlay.addEventListener('click', () => {
-        if (perfAnimTimer) { clearInterval(perfAnimTimer); perfAnimTimer = null; }
-        st.perfStep = 0;
-        onRerender();
-        let curStep = 0;
+      const runSequence = (fromStep) => {
+        clearPerfTimers();
+        isPaused = false;
+        if (pauseBtn) pauseBtn.textContent = '⏸ Pause';
+        let cur = fromStep;
+        applyStepInPlace(cur);
         perfAnimTimer = setInterval(() => {
-          curStep++;
-          if (curStep > 3) {
-            clearInterval(perfAnimTimer);
-            perfAnimTimer = null;
+          if (!document.body.contains(perfStage)) { clearPerfTimers(); return; }
+          cur++;
+          if (cur > 4) {
+            clearPerfTimers();
+            if (pauseBtn) pauseBtn.textContent = '✓ Fertig';
             return;
           }
-          st.perfStep = curStep;
+          applyStepInPlace(cur);
+        }, 2200);
+      };
+
+      stage.querySelectorAll('[data-gvp-verb]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearPerfTimers();
+          st.perfVerbIdx = Number(btn.dataset.gvpVerb) || 0;
+          st.perfStep = 1;
           onRerender();
-        }, 1150);
+        });
       });
+
+      stage.querySelectorAll('[data-gvp-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearPerfTimers();
+          isPaused = true;
+          if (pauseBtn) pauseBtn.textContent = '▶ Weiter';
+          applyStepInPlace(Number(btn.dataset.gvpStep) || 1);
+        });
+      });
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          if (perfAnimTimer || perfAutoTimer) {
+            clearPerfTimers();
+            isPaused = true;
+            pauseBtn.textContent = '▶ Weiter';
+          } else {
+            const nextS = (st.perfStep || 1) >= 4 ? 1 : (st.perfStep || 1) + 1;
+            runSequence(nextS);
+          }
+        });
+      }
+
+      const btnPerfPlay = stage.querySelector('#btnPerfPlay');
+      if (btnPerfPlay) {
+        btnPerfPlay.addEventListener('click', () => runSequence(1));
+      }
+
+      // Autorun gently ~1.5s after page/verb load so learner sees Step 1 first, then watches 2 -> 3 -> 4 smoothly
+      if (st.perfStep < 4) {
+        perfAutoTimer = setTimeout(() => {
+          if (!document.body.contains(perfStage) || isPaused) return;
+          runSequence(Math.max(st.perfStep || 1, 1) + 1);
+        }, 1500);
+      }
     }
 
     stage.querySelectorAll('[data-gv-speak]').forEach(btn => {
