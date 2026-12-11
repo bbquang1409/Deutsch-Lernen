@@ -2285,17 +2285,22 @@ window.DLGramVisual = (function () {
         '<span class="gvp-m is-p2end">' + esc(v.p2End) + '</span>';
     }
 
+    const isSein = v.auxInf === 'sein';
+    const leftColor = isSein ? '#0f766e' : '#1d4ed8';
+    const rightColor = '#c81e3a';
+
     const branchSvg =
       '<svg class="gvp-branch-svg" viewBox="0 0 640 82" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
         '<defs>' +
-          '<marker id="gvpArrOn" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#23498a"/></marker>' +
-          '<marker id="gvpArrOff" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#c7dbf4"/></marker>' +
+          '<marker id="gvpArrLeft" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="' + leftColor + '"/></marker>' +
+          '<marker id="gvpArrRight" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="' + rightColor + '"/></marker>' +
+          '<marker id="gvpArrOff" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#cbd8eb"/></marker>' +
         '</defs>' +
-        '<path class="gvp-path-bg" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="#dceaff" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
-        '<path class="gvp-path-bg" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="#dceaff" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
-        '<path class="gvp-path-live is-left" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="#23498a" stroke-width="2.8" marker-end="url(#gvpArrOn)"/>' +
-        '<path class="gvp-path-live is-right" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="#23498a" stroke-width="2.8" marker-end="url(#gvpArrOn)"/>' +
-        '<text class="gvp-svg-lbl is-left" x="164" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Pos. 2 · ' + esc(v.auxInf) + '</text>' +
+        '<path class="gvp-path-bg" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="#e2ecfb" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
+        '<path class="gvp-path-bg" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="#e2ecfb" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
+        '<path class="gvp-path-live is-left" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="' + leftColor + '" stroke-width="3" marker-end="url(#gvpArrLeft)"/>' +
+        '<path class="gvp-path-live is-right" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="' + rightColor + '" stroke-width="3" marker-end="url(#gvpArrRight)"/>' +
+        '<text class="gvp-svg-lbl is-left' + (isSein ? ' is-sein' : '') + '" x="164" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Pos. 2 · ' + esc(v.auxInf) + '</text>' +
         '<text class="gvp-svg-lbl is-right" x="478" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Ende · Partizip II</text>' +
       '</svg>';
 
@@ -2345,7 +2350,7 @@ window.DLGramVisual = (function () {
               ).join('') +
             '</div>' +
 
-            '<div class="gvp-stage" id="gvpStage" data-step="' + initStep + '">' +
+            '<div class="gvp-stage' + (isSein ? ' is-aux-sein' : ' is-aux-haben') + '" id="gvpStage" data-step="' + initStep + '">' +
               '<div class="gvp-stage-top">' +
                 '<span class="gvp-stage-typ">' + esc(v.typ) + '</span>' +
                 '<div class="gvp-ctrl-row">' +
@@ -2362,9 +2367,9 @@ window.DLGramVisual = (function () {
 
                 '<div class="gvp-aux-choice">' +
                   '<span class="gvp-choice-lbl">Hilfsverb:</span>' +
-                  '<span class="gvp-choice-pill' + (v.auxInf === 'haben' ? ' is-chosen' : '') + '">haben</span>' +
+                  '<span class="gvp-choice-pill is-haben' + (v.auxInf === 'haben' ? ' is-chosen' : '') + '">haben</span>' +
                   '<span class="gvp-choice-or">oder</span>' +
-                  '<span class="gvp-choice-pill' + (v.auxInf === 'sein' ? ' is-chosen' : '') + '">sein</span>' +
+                  '<span class="gvp-choice-pill is-sein' + (v.auxInf === 'sein' ? ' is-chosen' : '') + '">sein</span>' +
                   '<span class="gvp-choice-why">' + esc(v.auxWhy) + '</span>' +
                 '</div>' +
 
@@ -2761,7 +2766,7 @@ window.DLGramVisual = (function () {
             return;
           }
           applyStepInPlace(cur);
-        }, 2200);
+        }, 3600);
       };
 
       stage.querySelectorAll('[data-gvp-verb]').forEach(btn => {
@@ -2800,12 +2805,12 @@ window.DLGramVisual = (function () {
         btnPerfPlay.addEventListener('click', () => runSequence(1));
       }
 
-      // Autorun gently ~1.5s after page/verb load so learner sees Step 1 first, then watches 2 -> 3 -> 4 smoothly
+      // Autorun gently ~2.4s after page/verb load so learner reads Step 1 calmly, then watches 2 -> 3 -> 4 at whiteboard pace
       if (st.perfStep < 4) {
         perfAutoTimer = setTimeout(() => {
           if (!document.body.contains(perfStage) || isPaused) return;
           runSequence(Math.max(st.perfStep || 1, 1) + 1);
-        }, 1500);
+        }, 2400);
       }
     }
 
