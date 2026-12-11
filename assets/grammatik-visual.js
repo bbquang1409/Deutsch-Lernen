@@ -2327,8 +2327,8 @@ window.DLGramVisual = (function () {
         '</div>' +
 
         '<div class="gve-sheet gvp-sheet">' +
-          '<div class="gvp-formula-intro">' +
-            '<span class="gvp-formula-kicker">Formel · Perfekt (Vergangenheit)</span>' +
+          '<div class="gvp-system-hero">' +
+            '<span class="gvp-formula-kicker">Formel &amp; Gesamtsystem · Perfekt (Vergangenheit)</span>' +
             '<div class="gvp-formula-eq" aria-label="Perfekt Formel: haben oder sein plus Partizip II">' +
               '<span class="gvp-eq-lhs">Perfekt</span>' +
               '<span class="gvp-eq-op">=</span>' +
@@ -2342,7 +2342,40 @@ window.DLGramVisual = (function () {
                 '<em>Satzende</em>' +
               '</span>' +
             '</div>' +
-            '<p class="gvp-formula-desc">Mit dem <strong>Perfekt</strong> erzählen wir über Ereignisse in der Vergangenheit (Standard im gesprochenen Deutsch).</p>' +
+            '<p class="gvp-formula-desc">Mit dem <strong>Perfekt</strong> erzählen wir über Ereignisse in der <strong>Vergangenheit</strong> (Standard im gesprochenen Deutsch). Alle Regeln auf einen Blick:</p>' +
+
+            '<div class="gvp-sys-grid">' +
+              '<div class="gvp-sys-col">' +
+                '<div class="gvp-sys-head">1 · Hilfsverb (Pos. 2)</div>' +
+                '<ul class="gvp-sys-list">' +
+                  '<li><strong class="is-h">haben</strong> (~90 %): Aktionen, Verben mit Objekt, reflexive Verben</li>' +
+                  '<li><strong class="is-s">sein</strong>: Bewegung A → B (<em>gehen, fahren</em>), Zustandswechsel (<em>aufstehen</em>) + <em>sein, bleiben, passieren</em></li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="gvp-sys-col">' +
+                '<div class="gvp-sys-head">2 · Partizip II (Satzende)</div>' +
+                '<ul class="gvp-sys-list">' +
+                  '<li>Regelmäßig: <strong class="is-r">ge-</strong> + Stamm + <strong class="is-a">-t</strong> (<em>gelernt</em>)</li>' +
+                  '<li>Unregelmäßig: <strong class="is-r">ge-</strong> + Stamm* + <strong class="is-a">-en</strong> (<em>gegangen, gelesen</em>)</li>' +
+                  '<li>Trennbar: <strong class="is-a">Präfix</strong> + <strong class="is-r">-ge-</strong> + … (<em>eingekauft</em>)</li>' +
+                  '<li>Untrennbar (<em>be-, ver-, er-</em>) &amp; <em>-ieren</em>: <strong>ohne ge-</strong> (<em>besucht, studiert</em>)</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div class="gvp-sys-col">' +
+                '<div class="gvp-sys-head">3 · Satzklammer &amp; Satztypen</div>' +
+                '<ul class="gvp-sys-list">' +
+                  '<li><strong>Aussage:</strong> Ich <strong class="is-h">habe</strong> gestern <strong class="is-r">gelernt</strong>.</li>' +
+                  '<li><strong>Inversion:</strong> <strong class="is-a">Gestern</strong> <strong class="is-h">habe</strong> ich <strong class="is-r">gelernt</strong>.</li>' +
+                  '<li><strong>W-Frage:</strong> <strong class="is-a">Was</strong> <strong class="is-h">hast</strong> du gestern <strong class="is-r">gelernt</strong>?</li>' +
+                  '<li><strong>Ja/Nein-Frage:</strong> <strong class="is-h">Hast</strong> du gestern <strong class="is-r">gelernt</strong>? <em>(Pos. 1!)</em></li>' +
+                '</ul>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="gvp-ex-divider">' +
+            '<span class="gvp-ex-kicker">Konkrete Beispiele · Live-Animation (6 typische Verben)</span>' +
+            '<span class="gvp-ex-hint">6 repräsentative Muster für haben/sein, Vokalwechsel &amp; trennbare Verben:</span>' +
           '</div>' +
 
           '<div class="gvp-connected-wrap">' +
