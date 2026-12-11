@@ -2327,15 +2327,21 @@ window.DLGramVisual = (function () {
 
         '<div class="gve-sheet gvp-sheet">' +
           '<div class="gvp-formula-intro">' +
-            '<div class="gvp-formula-lead">' +
-              '<span class="gvp-formula-kicker">Was ist das Perfekt?</span>' +
-              '<p class="gvp-formula-desc">Mit dem <strong>Perfekt</strong> erzählen wir über Ereignisse in der <strong>Vergangenheit</strong> (Standard im gesprochenen Deutsch).</p>' +
+            '<span class="gvp-formula-kicker">Formel · Perfekt (Vergangenheit)</span>' +
+            '<div class="gvp-formula-eq" aria-label="Perfekt Formel: haben oder sein plus Partizip II">' +
+              '<span class="gvp-eq-lhs">Perfekt</span>' +
+              '<span class="gvp-eq-op">=</span>' +
+              '<span class="gvp-eq-part is-aux">' +
+                '<strong><span class="is-h">haben</span> <span class="is-sl">/</span> <span class="is-s">sein</span></strong>' +
+                '<em>Pos. 2 · konjugiert</em>' +
+              '</span>' +
+              '<span class="gvp-eq-op">+</span>' +
+              '<span class="gvp-eq-part is-p2">' +
+                '<strong>Partizip II</strong>' +
+                '<em>Satzende</em>' +
+              '</span>' +
             '</div>' +
-            '<div class="gvp-formula-eq" aria-label="Perfekt Formel">' +
-              '<span class="gvp-eq-part is-aux"><strong>haben / sein</strong><em>Pos. 2 (konjugiert)</em></span>' +
-              '<span class="gvp-eq-plus">+</span>' +
-              '<span class="gvp-eq-part is-p2"><strong>Partizip II</strong><em>Satzende</em></span>' +
-            '</div>' +
+            '<p class="gvp-formula-desc">Mit dem <strong>Perfekt</strong> erzählen wir über Ereignisse in der Vergangenheit (Standard im gesprochenen Deutsch).</p>' +
           '</div>' +
 
           '<div class="gvp-connected-wrap">' +
