@@ -2289,17 +2289,15 @@ window.DLGramVisual = (function () {
     const leftColor = isSein ? '#0f766e' : '#1d4ed8';
     const rightColor = '#c81e3a';
 
+    // Pure progressive branching arrows: NO ghost lines, NO premature floating marker-end arrowheads!
+    // Curve left:  M 300 8 C 235 28, 175 34, 158 66  (tangent at end points down-left ~118deg)
+    // Curve right: M 340 8 C 405 28, 465 34, 482 66  (tangent at end points down-right ~62deg)
     const branchSvg =
       '<svg class="gvp-branch-svg" viewBox="0 0 640 82" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-        '<defs>' +
-          '<marker id="gvpArrLeft" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="' + leftColor + '"/></marker>' +
-          '<marker id="gvpArrRight" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="' + rightColor + '"/></marker>' +
-          '<marker id="gvpArrOff" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#cbd8eb"/></marker>' +
-        '</defs>' +
-        '<path class="gvp-path-bg" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="#e2ecfb" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
-        '<path class="gvp-path-bg" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="#e2ecfb" stroke-width="2.5" marker-end="url(#gvpArrOff)"/>' +
-        '<path class="gvp-path-live is-left" d="M 300 8 C 235 28, 175 34, 155 72" fill="none" stroke="' + leftColor + '" stroke-width="3" marker-end="url(#gvpArrLeft)"/>' +
-        '<path class="gvp-path-live is-right" d="M 340 8 C 405 28, 465 34, 485 72" fill="none" stroke="' + rightColor + '" stroke-width="3" marker-end="url(#gvpArrRight)"/>' +
+        '<path class="gvp-path-live is-left" d="M 300 8 C 235 28, 175 34, 158 66" fill="none" stroke="' + leftColor + '" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<polygon class="gvp-head is-left" points="154,74 166,64 152,58" fill="' + leftColor + '"/>' +
+        '<path class="gvp-path-live is-right" d="M 340 8 C 405 28, 465 34, 482 66" fill="none" stroke="' + rightColor + '" stroke-width="2.8" stroke-linecap="round"/>' +
+        '<polygon class="gvp-head is-right" points="486,74 474,64 488,58" fill="' + rightColor + '"/>' +
         '<text class="gvp-svg-lbl is-left' + (isSein ? ' is-sein' : '') + '" x="164" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Pos. 2 · ' + esc(v.auxInf) + '</text>' +
         '<text class="gvp-svg-lbl is-right" x="478" y="20" text-anchor="middle" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Ende · Partizip II</text>' +
       '</svg>';
