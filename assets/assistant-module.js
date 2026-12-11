@@ -98,7 +98,19 @@ window.DLAssistant = (function () {
     ['nha o', ['wohnung', 'wohnen'], null, null],
     ['thi thu', ['prüfung', 'modelltest', 'goethe', 'telc'], null, null],
     ['ket qua', ['ergebnisse'], 'results', 'Meine Ergebnisse'],
-    ['da luu', ['gespeichert'], 'merkbox', 'Gespeichert zum Wiederholen']
+    ['da luu', ['gespeichert'], 'merkbox', 'Gespeichert zum Wiederholen'],
+    ['horen', ['hören'], 'hoeren', 'Hören · Training & Prüfungen'],
+    ['schreiben', ['schreiben'], 'schreiben', 'Schreiben · Prüfung & Werkstatt'],
+    ['lesen', ['lesen'], 'lesen', 'Lesen · Texte & Prüfung'],
+    ['sprechen', ['sprechen', 'phonetik'], 'sprechen', 'Sprechen · Phonetik & Shadowing'],
+    ['grammatik', ['grammatik'], 'grammatik', 'Grammatik · Regeln & Übungen'],
+    ['wortschatz', ['wortschatz'], 'wortschatz', 'Wortschatz · Themen & Übungen'],
+    ['adjektivendung', ['adjektivdeklination', 'adjektive'], null, null],
+    ['der die das', ['nomen & artikel', 'artikel'], null, null],
+    ['thi b1', ['b1', 'pruefung', 'goethe', 'telc'], 'hoeren-pruefung', 'Prüfungstraining · Goethe / telc B1'],
+    ['thi a1', ['a1', 'goethe', 'telc'], 'schreiben', 'Prüfungstraining · A1'],
+    ['thi a2', ['a2', 'goethe', 'telc'], 'hoeren-pruefung', 'Prüfungstraining · A2'],
+    ['thi b2', ['b2', 'goethe', 'telc'], 'hoeren-pruefung', 'Prüfungstraining · B2']
   ];
 
   let apiRef = null;
@@ -273,6 +285,28 @@ window.DLAssistant = (function () {
     return { total: rows.length, gradedCnt: graded.length, avgAll, last, weakest, savedCnt: getSavedCount() };
   }
 
+  function scoreHit(item, terms) {
+    if (item.kind === 'Bereich') return 1000;
+    const titleN = stripVi(item.title || '');
+    const subN = stripVi(item.sub || '');
+    const lvlN = stripVi(item.level || '');
+    const allText = titleN + ' ' + subN + ' ' + lvlN;
+    let score = 0;
+    const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const rawT of terms) {
+      const t = stripVi(rawT).trim();
+      if (!t || t.length < 2) continue;
+      const wordRe = new RegExp('(^|[^a-z0-9])' + escRe(t) + '([^a-z0-9]|$)');
+      const startRe = new RegExp('(^|[^a-z0-9])' + escRe(t));
+      if (wordRe.test(titleN)) score += 300;
+      else if (startRe.test(titleN)) score += 200;
+      else if (wordRe.test(subN) || wordRe.test(lvlN)) score += 110;
+      else if (startRe.test(subN)) score += 60;
+      else if (allText.includes(t)) score += 10;
+    }
+    return score;
+  }
+
   function runCoachSearch(rawQuery) {
     const q = String(rawQuery || '').trim();
     if (!q) return [];
@@ -288,7 +322,8 @@ window.DLAssistant = (function () {
 
     const expandedTerms = [q];
     for (const [viKey, deTerms, directArea, directLabel] of VI_TO_DE_MAP) {
-      if (qNorm.includes(viKey) || (viKey.includes(qNorm) && qNorm.length >= 3)) {
+      const keyHit = qNorm === viKey || qNorm.includes(viKey) || (viKey.includes(qNorm) && qNorm.length >= 4);
+      if (keyHit) {
         if (directArea && apiRef && apiRef.go) {
           pushUnique({
             kind: 'Bereich',
@@ -302,13 +337,21 @@ window.DLAssistant = (function () {
       }
     }
 
+    // Split multi-word queries into individual words so multi-word queries still find strong matches
+    const tokens = qNorm.split(/\s+/).filter(w => w.length >= 2);
+    if (tokens.length > 1) {
+      tokens.forEach(tok => { if (!expandedTerms.includes(tok)) expandedTerms.push(tok); });
+    }
+
     if (apiRef && typeof apiRef.searchAll === 'function') {
       for (const term of expandedTerms) {
         const found = apiRef.searchAll(term) || [];
         found.forEach(pushUnique);
-        if (hits.length >= 6) break;
       }
     }
+
+    const scoreTerms = expandedTerms.concat(tokens);
+    hits.sort((a, b) => scoreHit(b, scoreTerms) - scoreHit(a, scoreTerms));
     return hits.slice(0, 6);
   }
 

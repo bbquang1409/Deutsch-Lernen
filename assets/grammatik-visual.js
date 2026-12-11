@@ -19,7 +19,8 @@ window.DLGramVisual = (function () {
     boardTab: {},    // topicId -> 0..2
     boardPick: {},   // topicId + '_' + tab -> number
     perfVerbIdx: 0,  // 0: lernen, 1: gehen, 2: lesen, 3: fahren, 4: einkaufen, 5: ankommen
-    perfStep: 1      // 1: Infinitiv & Präsens, 2: haben/sein, 3: Partizip II, 4: Satzbau
+    perfStep: 1,     // 1: Infinitiv & Präsens, 2: haben/sein, 3: Partizip II, 4: Satzbau
+    perfSpeed: 1     // 0.5 | 1 | 2
   };
 
   const VISUAL_TOPICS = {
@@ -85,7 +86,7 @@ window.DLGramVisual = (function () {
             ['<strong>-(e)n</strong>', 'fast alle femininen Nomen (-e, -ung, -in)', 'die Lampe → die Lamp<strong>en</strong> · die Lehrerin → die Lehrerinn<strong>en</strong>', 'die Lampe, die Lampen. die Lehrerin, die Lehrerinnen.'],
             ['<strong>-e (oft + Umlaut)</strong>', 'viele maskuline & neutrale Nomen', 'der Tisch → die Tisch<strong>e</strong> · der Stuhl → die St<strong>ü</strong>hl<strong>e</strong>', 'der Tisch, die Tische. der Stuhl, die Stühle.'],
             ['<strong>-er (oft + Umlaut)</strong>', 'kurze neutrale Nomen', 'das Kind → die Kind<strong>er</strong> · das Buch → die B<strong>ü</strong>ch<strong>er</strong>', 'das Kind, die Kinder. das Buch, die Bücher.'],
-            ['<strong>-s</strong>', 'Fremdwörter & Endung -a / -i / -o / -u', 'das Auto → die Auto<strong>s</strong> · das Handy → die Handy<strong>s</strong>', 'das Auto, die Autos. das Handy, die Handys.'],
+            ['<strong>-s</strong>', 'Fremdwörter, oft auf -a / -i / -o / -u / -y', 'das Auto → die Auto<strong>s</strong> · das Handy → die Handy<strong>s</strong>', 'das Auto, die Autos. das Handy, die Handys.'],
             ['<strong>∅ (oder Umlaut)</strong>', 'Nomen auf -er, -el, -en, -chen', 'der Lehrer → die Lehrer · der Apfel → die <strong>Ä</strong>pfel', 'der Lehrer, die Lehrer. der Apfel, die Äpfel.']
           ]
         }
@@ -93,7 +94,7 @@ window.DLGramVisual = (function () {
       trapsTitle: 'Typische Fehler bei Nomen & Artikeln',
       traps: [
         { bad: 'die Mädchen · der Tischlampe', good: 'das Mädchen · die Tischlampe', why: '-chen ist IMMER „das“; bei Komposita bestimmt immer das LETZTE Wort (die Lampe) den Artikel!' },
-        { bad: 'die Autos → die Auton · die Kinder → die Kinds', good: 'die Autos · die Kinder', why: 'Nomen auf -o/-i/-a nehmen -s (Autos); „das Kind“ hat die Pluralform „die Kinder“!' },
+        { bad: 'die Autos → die Auton · die Kinder → die Kinds', good: 'die Autos · die Kinder', why: 'Fremdwörter auf -o/-i/-y nehmen oft -s (Autos, Handys; Ausnahmen z. B. Firma → Firmen, Thema → Themen); „das Kind“ hat die Pluralform „die Kinder“!' },
         { bad: 'der Lehrerin · das Wohnung', good: 'die Lehrerin · die Wohnung', why: 'Endungen -in (weibliche Personen) und -ung sind immer feminin (die)!' }
       ]
     },
@@ -287,7 +288,7 @@ window.DLGramVisual = (function () {
 
     'a1-kasus-training': {
       customType: 'board',
-      kicker: 'Visuelles System · Nominativ · Akkusativ · Dativ (A2)',
+      kicker: 'Visuelles System · Nominativ · Akkusativ · Dativ (A1–A2)',
       tabs: [
         'Das Kasus-Dreieck (Wer · Wem · Was)',
         'Alle Artikel (Nom. · Akk. · Dat.)',
@@ -545,7 +546,7 @@ window.DLGramVisual = (function () {
       steps: [
         {
           title: 'Präpositionen mit AKKUSATIV · Merkwort „FUDOGE“',
-          sub: 'Nach diesen 5 Präpositionen steht zu 100 % immer der Akkusativ (maskulin: der → den, ein → einen)!',
+          sub: 'Nach diesen 5 Präpositionen steht immer der Akkusativ (maskulin: der → den, ein → einen). Hinweis: „entlang“ im Merkwort FUDOGE steht nachgestellt mit Akkusativ, vorangestellt oft mit Dativ/Genitiv!',
           tableHead: ['Präposition', 'Bedeutung', 'Beispielsatz (Akkusativ)', 'Audio'],
           tableRows: [
             ['<strong>für</strong>', 'Empfänger · Zweck · Zeitraum', 'Das Geschenk ist <strong>für meinen</strong> Bruder. Ich bleibe <strong>für einen</strong> Tag.', 'Das Geschenk ist für meinen Bruder.'],
@@ -726,7 +727,7 @@ window.DLGramVisual = (function () {
       ],
       trapsTitle: 'Typische Fehler bei nicht & kein',
       traps: [
-        { bad: 'Ich habe nicht ein Auto.', good: 'Ich habe kein Auto.', why: '„nicht + ein“ wird im Deutschen immer zu „kein“ zusammengezogen!' },
+        { bad: 'Ich habe nicht ein Auto.', good: 'Ich habe kein Auto.', why: '„nicht + ein“ wird im Deutschen meist zu „kein“ zusammengezogen (Ausnahme bei Kontrast: „nicht ein Auto, sondern zwei“).' },
         { bad: 'Ich kenne keinen den Mann.', good: 'Ich kenne den Mann nicht.', why: 'Vor einem bestimmten Artikel (den, die, das) oder Possessivartikel (mein) steht IMMER „nicht“!' },
         { bad: 'Er kann heute kommen nicht.', good: 'Er kann heute nicht kommen.', why: '„nicht“ steht in der Satzklammer VOR dem Infinitiv / Partizip II / Präfix am Satzende!' }
       ]
@@ -1001,7 +1002,7 @@ window.DLGramVisual = (function () {
             ['<strong>Dativ</strong> (Wem?)', '<span class="gvs-subj-inline">dem / einem</span>', '<span class="gvs-subj-inline">dem / einem</span>', '<span class="gvs-subj-inline">der / einer</span>', '<span class="gvs-subj-inline">den (+ -n) / ∅ (+ -n)</span>']
           ],
           rules: [
-            { title: 'Dativ-Merkwort: m-r-m-n', text: 'Im Dativ enden die Artikel auf <strong>-m</strong> (mask./neutr.: dem/einem), <strong>-r</strong> (fem.: der/einer) und <strong>-n</strong> (Plural: den Kindern).' },
+            { title: 'Dativ-Merkwort: m – m – r – n', text: 'Im Dativ enden die Artikel auf <strong>-m</strong> (mask.: dem/einem), <strong>-m</strong> (neutr.: dem/einem), <strong>-r</strong> (fem.: der/einer) und <strong>-n</strong> (Plural: den Kindern).' },
             { title: 'Unbestimmt = wie kein-', text: 'Die Endungen von <em>ein-</em>, <em>kein-</em> und <em>mein-/dein-</em> sind im Singular zu 100 % identisch!' }
           ]
         },
@@ -2358,8 +2359,14 @@ window.DLGramVisual = (function () {
               '<div class="gvp-stage-top">' +
                 '<span class="gvp-stage-typ">' + esc(v.typ) + '</span>' +
                 '<div class="gvp-ctrl-row">' +
+                  '<span class="gvp-speed-grp" role="group" aria-label="Tempo">' +
+                    [0.5, 1, 2].map(sp =>
+                      '<button type="button" class="gvp-spd-btn' + ((st.perfSpeed || 1) === sp ? ' is-active' : '') + '" data-gvp-speed="' + sp + '">' + String(sp).replace('.', ',') + '×</button>'
+                    ).join('') +
+                  '</span>' +
                   '<button type="button" class="gvp-ctrl-btn" id="btnPerfPause">⏸ Pause</button>' +
-                  '<button type="button" class="gvp-ctrl-btn is-primary" id="btnPerfPlay">↺ Nochmal abspielen</button>' +
+                  '<button type="button" class="gvp-ctrl-btn" id="btnPerfSkip">Sofort zeigen</button>' +
+                  '<button type="button" class="gvp-ctrl-btn is-primary" id="btnPerfPlay">↺ Nochmal</button>' +
                 '</div>' +
               '</div>' +
 
@@ -2755,6 +2762,11 @@ window.DLGramVisual = (function () {
         }
       };
 
+      const stepDelayMs = () => {
+        const sp = st.perfSpeed || 1;
+        return sp === 0.5 ? 4000 : (sp === 2 ? 1200 : 2400);
+      };
+
       const runSequence = (fromStep) => {
         clearPerfTimers();
         isPaused = false;
@@ -2770,8 +2782,30 @@ window.DLGramVisual = (function () {
             return;
           }
           applyStepInPlace(cur);
-        }, 3600);
+        }, stepDelayMs());
       };
+
+      stage.querySelectorAll('[data-gvp-speed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.perfSpeed = Number(btn.dataset.gvpSpeed) || 1;
+          stage.querySelectorAll('[data-gvp-speed]').forEach(b => {
+            b.classList.toggle('is-active', Number(b.dataset.gvpSpeed) === st.perfSpeed);
+          });
+          if (perfAnimTimer && (st.perfStep || 1) < 4) {
+            runSequence(st.perfStep || 1);
+          }
+        });
+      });
+
+      const skipBtn = stage.querySelector('#btnPerfSkip');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', () => {
+          clearPerfTimers();
+          isPaused = true;
+          if (pauseBtn) pauseBtn.textContent = '✓ Fertig';
+          applyStepInPlace(4);
+        });
+      }
 
       stage.querySelectorAll('[data-gvp-verb]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2809,12 +2843,12 @@ window.DLGramVisual = (function () {
         btnPerfPlay.addEventListener('click', () => runSequence(1));
       }
 
-      // Autorun gently ~2.4s after page/verb load so learner reads Step 1 calmly, then watches 2 -> 3 -> 4 at whiteboard pace
+      // Autorun quickly (~0.85s) so learners immediately see motion without staring at a blank pause
       if (st.perfStep < 4) {
         perfAutoTimer = setTimeout(() => {
           if (!document.body.contains(perfStage) || isPaused) return;
           runSequence(Math.max(st.perfStep || 1, 1) + 1);
-        }, 2400);
+        }, 850);
       }
     }
 
