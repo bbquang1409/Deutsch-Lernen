@@ -1334,8 +1334,13 @@
 
       body =
         '<div class="work-top">' +
-          '<span class="kicker">Kernprinzip · Visualisierung</span>' +
+          '<span class="kicker">Kernprinzip &amp; Formel · ' + esc(g.level) + '</span>' +
           '<span class="badge">' + (mIdx + 1) + ' / ' + modes.length + ' Muster</span>' +
+        '</div>' +
+        '<div class="gvp-system-hero" style="margin-bottom:14px">' +
+          '<span class="gvp-formula-kicker">Formel &amp; Kernregel · ' + esc(m.label) + '</span>' +
+          '<div class="gvp-b1-formula">' + esc(g.sub) + '</div>' +
+          '<p class="gvp-b1-rule">' + esc(m.rule) + '</p>' +
         '</div>' +
         '<div style="text-align:center">' +
           '<div class="pill-bar" role="tablist">' +
@@ -1364,7 +1369,6 @@
             : '') +
           (legendParts.length ? '<div class="role-legend">' + legendParts.join('') + '</div>' : '') +
         '</div>' +
-        '<p class="core-rule">' + esc(m.rule) + '</p>' +
         (g.id === 'a1-zeitangaben' ? renderClockWidget() : '') +
         (window.DLGramLab ? window.DLGramLab.render(g, esc) : '') +
         compareHtml +

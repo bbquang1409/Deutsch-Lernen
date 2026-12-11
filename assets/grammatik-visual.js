@@ -1549,6 +1549,415 @@ window.DLGramVisual = (function () {
     return !!VISUAL_TOPICS[id];
   }
 
+  const FORMULA_HEROES = {
+  "a1-modalverben": {
+    "kicker": "Formel & Gesamtsystem · Modalverben (A1–A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">Modalverb</span></strong><em>Pos. 2 · konjugiert</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part\"><strong>…</strong><em>Mittelfeld</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part is-p2\"><strong>Infinitiv</strong><em>Satzende (ohne zu!)</em></span>",
+    "desc": "Modalverben zeigen Pflicht, Fähigkeit, Erlaubnis, Wunsch oder Auftrag — und öffnen immer eine Satzklammer.",
+    "cols": [
+      {
+        "head": "1 · Konjugation (Präsens)",
+        "items": [
+          "Im Singular: <strong class=\"is-r\">ich = er/sie/es</strong> (ohne -e / -t!)",
+          "Vokalwechsel im Singular bei <em>müssen, können, dürfen, wollen</em>",
+          "Im Plural (<em>wir, ihr, sie/Sie</em>) immer regelmäßig"
+        ]
+      },
+      {
+        "head": "2 · Die 6 Modalverben",
+        "items": [
+          "<strong class=\"is-h\">müssen</strong> (Pflicht) · <strong class=\"is-s\">können</strong> (Fähigkeit/Chance)",
+          "<strong class=\"is-r\">nicht dürfen</strong> (Verbot!) ≠ <strong class=\"is-a\">nicht müssen</strong> (keine Pflicht)",
+          "<strong>möchten</strong> (höflich) vs. <strong>wollen</strong> (direkt) · <strong>sollen</strong> (Auftrag/Frage)"
+        ]
+      },
+      {
+        "head": "3 · Satztypen",
+        "items": [
+          "<strong>Aussage:</strong> Ich <strong class=\"is-h\">muss</strong> früh <strong class=\"is-r\">aufstehen</strong>.",
+          "<strong>W-Frage:</strong> Wann <strong class=\"is-h\">musst</strong> du <strong class=\"is-r\">aufstehen</strong>?",
+          "<strong>Ja/Nein:</strong> <strong class=\"is-h\">Kannst</strong> du mir <strong class=\"is-r\">helfen</strong>? <em>(Pos. 1!)</em>"
+        ]
+      }
+    ]
+  },
+  "a1-satzstruktur": {
+    "kicker": "Formel & Gesamtsystem · Verbposition & Satzklammer (A1–A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part\"><strong><span class=\"is-a\">Pos. 1</span></strong><em>1 Satzglied</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">Verb 1</span></strong><em>Pos. 2 · FEST!</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part\"><strong>Mittelfeld</strong><em>Rest</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part is-p2\"><strong>Verb 2 / Präfix</strong><em>Satzende</em></span>",
+    "desc": "Im deutschen Hauptsatz ist Position 2 der feste Anker — egal ob Subjekt, Zeit oder Ort auf Position 1 steht.",
+    "cols": [
+      {
+        "head": "1 · Position 2 & Inversion",
+        "items": [
+          "Auf Pos. 1 steht genau <strong>EIN</strong> Satzglied (Subjekt, Zeit oder Ort).",
+          "Rückt <strong class=\"is-a\">Zeit/Ort</strong> auf Pos. 1, rutscht das <u>Subjekt</u> direkt hinter das Verb (Pos. 3)."
+        ]
+      },
+      {
+        "head": "2 · Satzklammer (3 Typen)",
+        "items": [
+          "<strong>Trennbar:</strong> Ich <strong class=\"is-h\">kaufe</strong> heute <strong class=\"is-r\">ein</strong>.",
+          "<strong>Modalverb:</strong> Wir <strong class=\"is-h\">wollen</strong> ans Meer <strong class=\"is-r\">fahren</strong>.",
+          "<strong>Perfekt:</strong> Er <strong class=\"is-h\">hat</strong> viel <strong class=\"is-r\">gelernt</strong>."
+        ]
+      },
+      {
+        "head": "3 · Fragen & Pos. 0",
+        "items": [
+          "<strong>W-Frage:</strong> <strong class=\"is-a\">Wann</strong> <strong class=\"is-h\">kaufst</strong> du <strong class=\"is-r\">ein</strong>? (Verb Pos. 2)",
+          "<strong>Ja/Nein-Frage:</strong> <strong class=\"is-h\">Kaufst</strong> du <strong class=\"is-r\">ein</strong>? (Verb Pos. 1!)",
+          "<strong>Pos. 0</strong> (<em>und, aber, oder, denn, sondern</em>) zählt nicht mit!"
+        ]
+      }
+    ]
+  },
+  "a1-negation": {
+    "kicker": "Formel & Gesamtsystem · Negation: kein vs. nicht (A1–A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">kein-</span></strong><em>Nomen mit ein / ∅</em></span><span class=\"gvp-eq-op\">vs.</span><span class=\"gvp-eq-part is-p2\"><strong>nicht</strong><em>Verb · Adj. · der / mein</em></span>",
+    "desc": "Zwei Negationswörter, klare Arbeitsteilung: „kein-“ verneint unbestimmte Nomen, „nicht“ verneint alles andere.",
+    "cols": [
+      {
+        "head": "1 · Wann kein-?",
+        "items": [
+          "Vor Nomen mit <em>ein/eine</em> oder Nullartikel <em>∅</em> (<em>kein Auto, keinen Kaffee, keine Zeit</em>).",
+          "Endungen wie <em>ein-</em> + zusätzlich Plural (<em>keine / keinen</em>)."
+        ]
+      },
+      {
+        "head": "2 · Wann nicht?",
+        "items": [
+          "Bei Verben, Adjektiven, Adverbien, Ortsangaben.",
+          "Vor Nomen mit bestimmtem Artikel (<em>den Mann nicht</em>) oder Possessiv (<em>mein Auto nicht</em>)."
+        ]
+      },
+      {
+        "head": "3 · Position von nicht",
+        "items": [
+          "Satznegation: am Satzende (<em>Ich verstehe das <strong class=\"is-r\">nicht</strong>.</em>)",
+          "In der Satzklammer: VOR Verb 2 / Präfix (<em>Er kann <strong class=\"is-r\">nicht</strong> kommen.</em>)"
+        ]
+      }
+    ]
+  },
+  "a1-nom-akk": {
+    "kicker": "Formel & Gesamtsystem · Nominativ & Akkusativ (A1)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">Nominativ (Wer?)</span></strong><em>Subjekt</em></span><span class=\"gvp-eq-op\">→</span><span class=\"gvp-eq-part\"><strong>Verb</strong><em>Pos. 2</em></span><span class=\"gvp-eq-op\">→</span><span class=\"gvp-eq-part is-p2\"><strong>Akkusativ (Wen/Was?)</strong><em>nur mask. -n!</em></span>",
+    "desc": "Im Deutschen zeigt der Artikel (der vs. den) die Satzrolle — im Akkusativ ändert sich NUR maskulin!",
+    "cols": [
+      {
+        "head": "1 · Die 1-Zeilen-Regel",
+        "items": [
+          "Nur <strong class=\"is-r\">maskulin</strong> ändert sich: <em>der → den · ein → einen · kein → keinen · mein → meinen</em>.",
+          "Neutral, feminin und Plural bleiben 100 % gleich!"
+        ]
+      },
+      {
+        "head": "2 · Verben",
+        "items": [
+          "<strong>IMMER Nominativ:</strong> <em>sein, werden, bleiben, heißen</em>.",
+          "<strong>Akkusativ (~90 %):</strong> <em>haben, brauchen, suchen, kaufen, nehmen, sehen, es gibt</em>."
+        ]
+      }
+    ]
+  },
+  "a1-artikel-best-unbest": {
+    "kicker": "Formel & Gesamtsystem · Bestimmt · Unbestimmt · Nullartikel (A1)",
+    "formulaHtml": "<span class=\"gvp-eq-part\"><strong><span class=\"is-a\">1. ein / eine</span></strong><em>neu im Gespräch</em></span><span class=\"gvp-eq-op\">→</span><span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">2. der / die / das</span></strong><em>schon bekannt</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part is-p2\"><strong>3. ∅ (kein Artikel)</strong><em>Beruf · Stoff · Plural</em></span>",
+    "desc": "Artikel zeigen Bekanntheit, Genus und Kasus — bei Berufen, unzählbaren Stoffen und unbestimmtem Plural entfällt der Artikel.",
+    "cols": [
+      {
+        "head": "1 · Gesprächsfluss",
+        "items": [
+          "Erste Nennung = <strong class=\"is-a\">ein/eine/einen</strong> (egal welches).",
+          "Zweite Nennung = <strong class=\"is-h\">der/die/das/den</strong> (genau dieses Ding)."
+        ]
+      },
+      {
+        "head": "2 · Dativ-Merkwort",
+        "items": [
+          "<strong>m – m – r – n</strong>: mask. <em>dem</em>, neutr. <em>dem</em>, fem. <em>der</em>, Plural <em>den + -n</em>."
+        ]
+      },
+      {
+        "head": "3 · Nullartikel (∅)",
+        "items": [
+          "Berufe (<em>Sie ist ∅ Ärztin</em>), Getränke/Stoffe (<em>∅ Kaffee</em>), unbest. Plural (<em>∅ Blumen</em>), Städte/Länder."
+        ]
+      }
+    ]
+  },
+  "a1-nomen-artikel": {
+    "kicker": "Formel & Gesamtsystem · Genus (der · die · das), Komposita & Plural (A1)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">der</span> · <span class=\"is-r\">die</span> · <span class=\"is-s\">das</span></strong><em>immer mit Nomen lernen</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part\"><strong><span class=\"is-a\">Kompositum</span></strong><em>letztes Wort gewinnt!</em></span>",
+    "desc": "Jedes deutsche Nomen hat ein festes Genus — bei zusammengesetzten Nomen bestimmt immer das letzte Wort Artikel und Plural.",
+    "cols": [
+      {
+        "head": "1 · Sichere Endungen",
+        "items": [
+          "<strong class=\"is-h\">der:</strong> -er, -ling, -ismus, -or, Tage/Monate",
+          "<strong class=\"is-r\">die:</strong> -ung, -heit, -keit, -schaft, -ion, -tät",
+          "<strong class=\"is-s\">das:</strong> -chen, -lein, -ment, -um, Verben als Nomen"
+        ]
+      },
+      {
+        "head": "2 · Komposita & Plural",
+        "items": [
+          "<em>der Tisch + <strong class=\"is-r\">die</strong> Lampe → <strong class=\"is-r\">die</strong> Tischlampe</em>.",
+          "5 Pluralmuster: <em>-(e)n, -e, -er, -s, ∅/Umlaut</em> (Artikel im Plural Nom./Akk. immer <strong>die</strong>)."
+        ]
+      }
+    ]
+  },
+  "a1-kasus-training": {
+    "kicker": "Formel & Gesamtsystem · Nominativ · Akkusativ · Dativ (A1–A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">Wer? (Nom.)</span></strong><em>Subjekt</em></span><span class=\"gvp-eq-op\">→</span><span class=\"gvp-eq-part\"><strong><span class=\"is-s\">Wem? (Dat.)</span></strong><em>Person / Empfänger</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part is-p2\"><strong>Wen/Was? (Akk.)</strong><em>Sache</em></span>",
+    "desc": "Das Kasus-Dreieck klärt alle drei Fälle im Satz — Dativ-Formel „m – m – r – n“ und feste Reihenfolge bei Nomen vs. Pronomen.",
+    "cols": [
+      {
+        "head": "1 · Artikel-Schlüssel",
+        "items": [
+          "<strong>Akkusativ:</strong> nur maskulin ändert sich (<em>der → den</em>).",
+          "<strong>Dativ (m–m–r–n):</strong> <em>dem · dem · der · den (+ -n am Nomen)</em>."
+        ]
+      },
+      {
+        "head": "2 · Reihenfolge im Satz",
+        "items": [
+          "2 Nomen: <strong class=\"is-s\">Dativ</strong> vor <strong class=\"is-r\">Akkusativ</strong> (<em>dem Freund das Buch</em>).",
+          "2 Pronomen: <strong class=\"is-r\">Akkusativ</strong> vor <strong class=\"is-s\">Dativ</strong> (<em>es ihm</em>)."
+        ]
+      }
+    ]
+  },
+  "a1-personalpronomen": {
+    "kicker": "Formel & Gesamtsystem · Personalpronomen (Nom. · Akk. · Dat.)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">ich / du / er</span></strong><em>Nominativ</em></span><span class=\"gvp-eq-op\">→</span><span class=\"gvp-eq-part is-p2\"><strong>mich / dich / ihn</strong><em>Akkusativ</em></span><span class=\"gvp-eq-op\">→</span><span class=\"gvp-eq-part\"><strong><span class=\"is-s\">mir / dir / ihm</span></strong><em>Dativ</em></span>",
+    "desc": "Personalpronomen ersetzen Personen UND Dinge nach ihrem grammatischen Artikel (der → er, die → sie, das → es).",
+    "cols": [
+      {
+        "head": "1 · Merkhilfen",
+        "items": [
+          "<strong>wir → uns</strong> und <strong>ihr → euch</strong> sind in Akk. & Dat. identisch.",
+          "<strong>sie (Sg.) → ihr</strong> · <strong>sie (Pl.) → ihnen</strong> · <strong>Sie → Ihnen</strong> (groß!)."
+        ]
+      },
+      {
+        "head": "2 · Sachen ersetzen",
+        "items": [
+          "<em>der Kaffee → er / ihn / ihm</em> · <em>die Tasche → sie / sie / ihr</em> · <em>das Buch → es / es / ihm</em>."
+        ]
+      }
+    ]
+  },
+  "a1-possessiv": {
+    "kicker": "Formel & Gesamtsystem · Possessivartikel (2-Schritte-Prinzip)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">1. Besitzer → Stamm</span></strong><em>sein- / ihr- / unser-</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part is-p2\"><strong>2. Nomen → Endung</strong><em>wie kein- (- / -e / -en / -em / -er)</em></span>",
+    "desc": "Stamm und Endung werden getrennt bestimmt: Erst wer etwas besitzt, dann Genus & Kasus des Nomens dahinter.",
+    "cols": [
+      {
+        "head": "1 · Häufigste Falle",
+        "items": [
+          "<strong>er/es → <span class=\"is-h\">sein-</span></strong> (<em>Lukas liebt seine Schwester</em>).",
+          "<strong>sie (Sg.) → <span class=\"is-r\">ihr-</span></strong> (<em>Mia liebt ihren Bruder</em>)."
+        ]
+      },
+      {
+        "head": "2 · Sonderform euer",
+        "items": [
+          "Vor Endungen fällt das zweite „e“ weg: <em>euer Buch → <strong class=\"is-a\">eure</strong> Tasche, <strong class=\"is-a\">euren</strong> Vater</em>."
+        ]
+      }
+    ]
+  },
+  "a2-welche-diese": {
+    "kicker": "Formel & Gesamtsystem · welche- & diese- (A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">welch-</span> / <span class=\"is-r\">dies-</span></strong><em>Stamm</em></span><span class=\"gvp-eq-op\">+</span><span class=\"gvp-eq-part\"><strong><span class=\"is-a\">Endung wie der / die / das</span></strong><em>-er · -es · -e · -en · -em</em></span>",
+    "desc": "Fragewort „welch-“ und Hinweiswort „dies-“ (sowie „jed-“) übernehmen exakt die Endungen des bestimmten Artikels.",
+    "cols": [
+      {
+        "head": "1 · Frage = Antwort",
+        "items": [
+          "<em>de<strong class=\"is-h\">r</strong> Rock → Welch<strong class=\"is-h\">er</strong>? Dies<strong class=\"is-h\">er</strong>!</em>",
+          "<em>de<strong class=\"is-r\">n</strong> Kuchen → Welch<strong class=\"is-r\">en</strong>? Dies<strong class=\"is-r\">en</strong>!</em>",
+          "<em>de<strong class=\"is-s\">m</strong> Bus → Mit welch<strong class=\"is-s\">em</strong>? Mit dies<strong class=\"is-s\">em</strong>!</em>"
+        ]
+      },
+      {
+        "head": "2 · Ohne Nomen",
+        "items": [
+          "Ist das Nomen aus dem Kontext klar, stehen <em>welcher / dieser</em> allein als Pronomen."
+        ]
+      }
+    ]
+  },
+  "a2-reflexiv": {
+    "kicker": "Formel & Gesamtsystem · Reflexivpronomen (Akkusativ vs. Dativ)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">1 Objekt → Akk.</span></strong><em>mich · dich · sich</em></span><span class=\"gvp-eq-op\">vs.</span><span class=\"gvp-eq-part is-p2\"><strong>2 Objekte → Dat.</strong><em>mir · dir · sich</em></span>",
+    "desc": "Subjekt und Objekt sind dieselbe Person — nur bei „ich“ (mich → mir) und „du“ (dich → dir) unterscheiden sich Akkusativ und Dativ!",
+    "cols": [
+      {
+        "head": "1 · Die 2-Objekte-Regel",
+        "items": [
+          "Kein 2. Objekt: <em>Ich wasche <strong class=\"is-h\">mich</strong>.</em>",
+          "Mit 2. Objekt (Körperteil/Sache): <em>Ich wasche <strong class=\"is-r\">mir</strong> die Hände.</em>"
+        ]
+      },
+      {
+        "head": "2 · 3. Person & Perfekt",
+        "items": [
+          "Für <em>er/sie/es/sie/Sie</em> immer <strong>sich</strong> (niemals ihn/ihr).",
+          "Perfekt aller reflexiven Verben IMMER mit <strong>haben</strong>!"
+        ]
+      }
+    ]
+  },
+  "a2-praepositionen": {
+    "kicker": "Formel & Gesamtsystem · Feste Präpositionen A1–A2 (Akk. & Dat.)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-p2\"><strong>Akkusativ (FUDOGE)</strong><em>für · um · durch · ohne · gegen</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-s\">Dativ (7 Kernpräp.)</span></strong><em>aus · bei · mit · nach · seit · von · zu</em></span>",
+    "desc": "Feste Präpositionen bestimmen den Kasus automatisch — bei Orten unterscheidet man klar Wohin? (nach/in/zu) und Woher? (aus/von).",
+    "cols": [
+      {
+        "head": "1 · Kurzformen",
+        "items": [
+          "Dativ: <em>beim (bei dem), vom (von dem), zum (zu dem), zur (zu der)</em>.",
+          "Akkusativ: <em>fürs (für das), ums (um das)</em>."
+        ]
+      },
+      {
+        "head": "2 · Wohin? ↔ Woher?",
+        "items": [
+          "<strong>nach / in</strong> (Wohin?) ↔ <strong>aus</strong> (Woher?)",
+          "<strong>zu</strong> (Personen/Arzt/Arbeit) ↔ <strong>von</strong> (Woher?)"
+        ]
+      }
+    ]
+  },
+  "a2-verben-akk-dat": {
+    "kicker": "Formel & Gesamtsystem · Verben mit Dativ & Akkusativ (A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part\"><strong><span class=\"is-s\">Reine Dativ-Verben</span></strong><em>helfen · danken · gehören</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">2 Objekte:</span> <span class=\"is-s\">Dativ (Person)</span> + <span class=\"is-r\">Akkusativ (Sache)</span></strong><em>geben · schenken · erklären</em></span>",
+    "desc": "Das Verb entscheidet, welche Ergänzungen ein Satz braucht: reine Dativ-Verben oder Verben mit Empfänger (Dativ) + Sache (Akkusativ).",
+    "cols": [
+      {
+        "head": "1 · Reine Dativ-Verben",
+        "items": [
+          "<em>helfen, danken, gehören, passen, stehen, schmecken, gefallen, antworten, gratulieren</em>."
+        ]
+      },
+      {
+        "head": "2 · Wortstellung",
+        "items": [
+          "<strong>N-D-A:</strong> 2 Nomen → Dativ vor Akkusativ.",
+          "<strong>P-A-D:</strong> 2 Pronomen → Akkusativ vor Dativ (<em>es mir</em>)."
+        ]
+      }
+    ]
+  },
+  "a1-zeitangaben": {
+    "kicker": "Formel & Gesamtsystem · Zeitangaben: um · am · im & Uhrzeit (A1)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">um</span></strong><em>Uhrzeit</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part\"><strong><span class=\"is-s\">am</span></strong><em>Tag · Datum · Wochenende</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part is-p2\"><strong>im</strong><em>Monat · Jahreszeit</em></span>",
+    "desc": "Von der kleinsten zur größten Zeiteinheit: um (Uhr) → am (Tag) → im (Monat/Jahreszeit). Ausnahmen: in der Nacht & Jahreszahlen ohne „in“.",
+    "cols": [
+      {
+        "head": "1 · Wichtige Ausnahmen",
+        "items": [
+          "<strong>in der Nacht</strong> (nicht „am Nacht“!).",
+          "Jahreszahlen: <strong>2026</strong> oder <strong>im Jahr 2026</strong> (niemals „in 2026“!)."
+        ]
+      },
+      {
+        "head": "2 · Dauer & Uhrzeit",
+        "items": [
+          "<strong>vor + Dat.</strong> (Vergangenheit) vs. <strong>in + Dat.</strong> (Zukunft) · <strong>seit + Dat.</strong> (Präsens!).",
+          "<strong>halb drei = 14:30</strong> (halbe Stunde VOR 3!)."
+        ]
+      }
+    ]
+  },
+  "a1-zahlen": {
+    "kicker": "Formel & Gesamtsystem · Kardinal- & Ordinalzahlen (A1)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-h\">24 = vier·und·zwanzig</span></strong><em>Einer VOR Zehner (ab 21)</em></span><span class=\"gvp-eq-op\">·</span><span class=\"gvp-eq-part is-p2\"><strong>1.–19. (+ -te) · ab 20. (+ -ste)</strong><em>am / im → + -n!</em></span>",
+    "desc": "Ab 21 liest das Deutsche von rechts nach links (Einer + und + Zehner). Daten und Stockwerke nutzen immer Ordinalzahlen mit Punkt.",
+    "cols": [
+      {
+        "head": "1 · 4 unregelmäßige Ordinalzahlen",
+        "items": [
+          "<strong>1. der erste</strong> · <strong>3. der dritte</strong> · <strong>7. der siebte</strong> · <strong>8. der achte</strong>."
+        ]
+      },
+      {
+        "head": "2 · Datum & Jahre",
+        "items": [
+          "<em>Heute ist der dritte Mai</em> (Nom.) vs. <em>Am dritten Mai</em> (Dat. + -n!).",
+          "Bis 1999 in Hundertern (<em>1998 = neunzehnhundert…</em>), ab 2000 mit <em>zweitausend</em>."
+        ]
+      }
+    ]
+  },
+  "a2-wechselpraep": {
+    "kicker": "Formel & Gesamtsystem · Die 9 Wechselpräpositionen (A2)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-p2\"><strong>Wohin? (Bewegung →) = Akkusativ</strong><em>legen · stellen · setzen · hängen</em></span><span class=\"gvp-eq-op\">vs.</span><span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-s\">Wo? (Ruhe ●) = Dativ</span></strong><em>liegen · stehen · sitzen · hängen</em></span>",
+    "desc": "Die 9 Wechselpräpositionen (in, an, auf, über, unter, vor, hinter, neben, zwischen) wechseln den Kasus je nach Bewegung oder Position.",
+    "cols": [
+      {
+        "head": "1 · Die 9 Präpositionen",
+        "items": [
+          "<strong>in · an · auf · über · unter · vor · hinter · neben · zwischen</strong>",
+          "Kurzformen: <em>ins (in das), ans (an das)</em> vs. <em>im (in dem), am (an dem)</em>."
+        ]
+      },
+      {
+        "head": "2 · Häufige Denkregel",
+        "items": [
+          "Verb-Objekt (z. B. <em>den Stuhl</em> bei <em>stellen</em>) und Präposition (<em>an den Tisch</em>) sind unabhängig — 2× Akkusativ ist völlig normal!"
+        ]
+      }
+    ]
+  },
+  "a2-positions-direktional": {
+    "kicker": "Formel & Gesamtsystem · Positions- & Direktionaladverbien (hin · her)",
+    "formulaHtml": "<span class=\"gvp-eq-part is-aux\"><strong><span class=\"is-s\">her- (ZUM Sprecher ←)</span></strong><em>herein · heraus · hierher</em></span><span class=\"gvp-eq-op\">vs.</span><span class=\"gvp-eq-part is-p2\"><strong>hin- (WEG vom Sprecher →)</strong><em>hinein · hinaus · dorthin</em></span>",
+    "desc": "Entscheidend ist der Blickwinkel des Sprechers (her = zu mir, hin = weg von mir) sowie Position (Wo?: draußen) vs. Richtung (Wohin?: raus).",
+    "cols": [
+      {
+        "head": "1 · Wo? (Position) vs. Wohin?",
+        "items": [
+          "<strong>Wo?</strong> drinnen, draußen, oben, unten, da, dort.",
+          "<strong>Wohin?</strong> rein, raus, rauf, runter, dahin, dorthin."
+        ]
+      },
+      {
+        "head": "2 · Häufige Falle",
+        "items": [
+          "✗ <em>Ich gehe draußen.</em> → ✓ <em>Ich gehe <strong class=\"is-r\">raus</strong></em> (aber: <em>Ich bin <strong class=\"is-s\">draußen</strong></em>)."
+        ]
+      }
+    ]
+  }
+};
+
+  function renderFormulaHero(topicId, esc) {
+    const h = FORMULA_HEROES[topicId];
+    if (!h) return '';
+    const colCnt = (h.cols && h.cols.length) || 2;
+    return (
+      '<div class="gvp-system-hero gvp-hero-compact">' +
+        '<span class="gvp-formula-kicker">' + esc(h.kicker) + '</span>' +
+        '<div class="gvp-formula-eq gvp-eq-md">' + h.formulaHtml + '</div>' +
+        '<p class="gvp-formula-desc">' + esc(h.desc) + '</p>' +
+        (h.cols && h.cols.length
+          ? '<div class="gvp-sys-grid' + (colCnt === 2 ? ' is-two' : '') + '">' +
+              h.cols.map(c =>
+                '<div class="gvp-sys-col">' +
+                  '<div class="gvp-sys-head">' + esc(c.head) + '</div>' +
+                  '<ul class="gvp-sys-list">' + c.items.map(it => '<li>' + it + '</li>').join('') + '</ul>' +
+                '</div>'
+              ).join('') +
+            '</div>'
+          : '') +
+      '</div>'
+    );
+  }
+
   function renderModalverben(g, data, esc, opts) {
     const tabIdx = Math.min(Math.max(st.modalTab || 0, 0), data.tabs.length - 1);
     const totalUeb = (opts && opts.totalUeb) || 0;
@@ -1804,6 +2213,7 @@ window.DLGramVisual = (function () {
           '<span class="badge tabular-nums">' + (tabIdx + 1) + ' / ' + data.tabs.length + ' Schritte</span>' +
         '</div>' +
 
+        renderFormulaHero(g.id, esc) +
         '<div class="gv-scene-tabs" role="tablist">' +
           data.tabs.map((label, idx) =>
             '<button type="button" class="gv-scene-tab' + (idx === tabIdx ? ' is-active' : '') + '" data-gvm-tab="' + idx + '">' +
@@ -2057,6 +2467,7 @@ window.DLGramVisual = (function () {
           '<span class="badge tabular-nums">' + (tabIdx + 1) + ' / ' + data.tabs.length + ' Schritte</span>' +
         '</div>' +
 
+        renderFormulaHero(g.id, esc) +
         '<div class="gv-scene-tabs" role="tablist">' +
           data.tabs.map((label, idx) =>
             '<button type="button" class="gv-scene-tab' + (idx === tabIdx ? ' is-active' : '') + '" data-gvs-tab="' + idx + '">' +
@@ -2197,6 +2608,7 @@ window.DLGramVisual = (function () {
           '<span class="badge tabular-nums">' + (tabIdx + 1) + ' / ' + data.tabs.length + ' Schritte</span>' +
         '</div>' +
 
+        renderFormulaHero(g.id, esc) +
         '<div class="gv-scene-tabs" role="tablist">' +
           data.tabs.map((label, idx) =>
             '<button type="button" class="gv-scene-tab' + (idx === tabIdx ? ' is-active' : '') + '" data-gvb-tab="' + idx + '">' +
@@ -2543,6 +2955,7 @@ window.DLGramVisual = (function () {
           '<span class="badge tabular-nums">' + (sIdx + 1) + ' / ' + data.scenes.length + ' Szenen</span>' +
         '</div>' +
 
+        renderFormulaHero(g.id, esc) +
         '<div class="gv-scene-tabs" role="tablist">' +
           data.scenes.map((item, idx) =>
             '<button type="button" class="gv-scene-tab' + (idx === sIdx ? ' is-active' : '') + '" data-gv-scene="' + idx + '">' +
