@@ -343,7 +343,7 @@ window.DLAssistant = (function () {
         openPanel('tip');
       } else {
         let dismissed = false;
-        try { dismissed = sessionStorage.getItem(DISMISS_ONBOARD_KEY) === '1'; } catch (e) {}
+        try { dismissed = localStorage.getItem(DISMISS_ONBOARD_KEY) === '1'; } catch (e) {}
         openPanel((getProfile() || dismissed) ? 'plan' : 'onboard');
       }
     };
@@ -353,7 +353,7 @@ window.DLAssistant = (function () {
     };
     backdrop.onclick = () => {
       if (activeTab === 'onboard') {
-        try { sessionStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
+        try { localStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
       }
       closePanel();
     };
@@ -825,7 +825,7 @@ window.DLAssistant = (function () {
     if (bClose) {
       bClose.onclick = () => {
         if (isOb) {
-          try { sessionStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
+          try { localStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
         }
         closePanel();
       };
@@ -885,7 +885,7 @@ window.DLAssistant = (function () {
     const bSkip = document.getElementById('btnCoachSkip');
     if (bSkip) {
       bSkip.onclick = () => {
-        try { sessionStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
+        try { localStorage.setItem(DISMISS_ONBOARD_KEY, '1'); } catch (e) {}
         closePanel();
       };
     }
@@ -968,11 +968,12 @@ window.DLAssistant = (function () {
     }
     if (key !== lastNudgedKey) {
       lastNudgedKey = key;
-      const meta = AREA_META[key] || AREA_META.hub;
       if (['grammatik', 'raetsel', 'lesen', 'schreiben'].includes(key)) {
-        setMood('thinking', 6500);
+        setMood('thinking', 4500);
       }
-      showBubble(meta.de + ' →', 'Mẹo học ' + meta.vi, 7000);
+      // Keep An non-intrusive: highlight the subtle corner dot instead of popping a bubble over content
+      const dot = document.getElementById('coachFabDot');
+      if (dot) dot.hidden = false;
     }
   }
 
@@ -1017,28 +1018,13 @@ window.DLAssistant = (function () {
 
     setTimeout(() => {
       const prof = getProfile();
-      let dismissed = false;
-      try { dismissed = sessionStorage.getItem(DISMISS_ONBOARD_KEY) === '1'; } catch (e) {}
-      if (!prof && !dismissed) {
-        onboardStep = 0;
-        openPanel('onboard');
-      } else if (prof) {
+      if (prof) {
         refreshActivity();
-        const curKey = resolveAreaKey(currentView);
-        if (curKey !== 'hub') {
-          lastNudgedKey = '';
-          onViewChange(currentView);
-        } else {
-          const fname = getDisplayName();
-          if (getUser() || fname) {
-            showBubble(
-              fname ? 'Hallo, ' + fname + '! Weiterlernen?' : 'Hallo! Weiterlernen?',
-              'Xem tiến độ & gợi ý học hôm nay',
-              6000
-            );
-          }
-        }
       }
+      // Never auto-open the blocking welcome modal or cover content with a floating bubble on page load.
+      // An remains 1 click away in the bottom-right corner with a subtle indicator dot.
+      const dot = document.getElementById('coachFabDot');
+      if (dot) dot.hidden = false;
     }, 650);
   }
 
