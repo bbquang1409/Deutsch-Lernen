@@ -1086,8 +1086,8 @@ window.DL_WORTSCHATZ["A2"] = [
       {
         "art": "das",
         "word": "Pfund, -e",
-        "def": "eine Maßeinheit, etwa 500 Gramm",
-        "vn": "pao (~500g)"
+        "def": "500 Gramm (Gewichtseinheit)",
+        "vn": "500 g (nửa cân)"
       },
       {
         "art": "",
@@ -1705,7 +1705,7 @@ window.DL_WORTSCHATZ["A2"] = [
       },
       {
         "art": "die",
-        "word": "Speisekarte, -en",
+        "word": "Speisekarte, -n",
         "def": "die Liste der Gerichte in einem Restaurant",
         "vn": "thực đơn"
       },
@@ -3968,7 +3968,7 @@ window.DL_WORTSCHATZ["A2"] = [
       {
         "art": "",
         "word": "nichts",
-        "def": "keine Sache",
+        "def": "kein einziges Ding",
         "vn": "không có gì"
       },
       {

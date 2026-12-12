@@ -114,8 +114,22 @@ window.DLRWModule = (function () {
     return a;
   }
 
+  function canSeeC1() {
+    return !!(window.DLTracking && window.DLTracking.canAccessC1 && window.DLTracking.canAccessC1());
+  }
+  function isUgsRegister(reg) {
+    return /\bugs\.?\b|umgangssprachlich/i.test(String(reg || ''));
+  }
+  function renderUgsHint(it) {
+    if (!isUgsRegister(it && it.register)) return '';
+    return '<div class="rw-ugs-hint">⚠ Umgangssprache (ugs.) — nicht für formelle Briefe oder Prüfungsaufsätze verwenden.</div>';
+  }
+
   function getTopics() { return window.DL_REDEWENDUNGEN_TOPICS || []; }
-  function getAllItems() { return window.DL_REDEWENDUNGEN || []; }
+  function getAllItems() {
+    const all = window.DL_REDEWENDUNGEN || [];
+    return canSeeC1() ? all : all.filter(it => it.level !== 'C1');
+  }
 
   function getTopicItems(topicId) {
     return getAllItems().filter(it => it.topic === topicId);
@@ -572,6 +586,7 @@ window.DLRWModule = (function () {
               '<h2 class="fc-term">' + esc(it.term) + '</h2>' +
               (st.cardFlipped
                 ? '<p class="fc-def-plain">' + esc(it.defDe) + '</p>' +
+                  renderUgsHint(it) +
                   (it.examples && it.examples.length
                     ? '<div class="fc-ex-list">' +
                         it.examples.map((ex, ei) =>
@@ -1049,6 +1064,7 @@ window.DLRWModule = (function () {
         '</div>' +
       '</div>' +
       '<p class="rw-def">' + esc(it.defDe) + '</p>' +
+      renderUgsHint(it) +
       (showVn && it.meaningVi ? '<div class="fc-vn-main">' + esc(it.meaningVi) + '</div>' : '') +
       (it.examples && it.examples.length
         ? '<div class="rw-examples">' +

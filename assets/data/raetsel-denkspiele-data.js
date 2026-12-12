@@ -13,7 +13,7 @@ window.DL_RAETSEL_DENK = {
       level: 'A1–A2',
       title: 'Alltag, Essen & Artikel-Spürsinn',
       groups: [
-        { name: 'Im Frühstückskorb', tier: 1, words: ['Brötchen', 'Butter', 'Marmelade', 'Käse'], note: 'Klassische Lebensmittel auf dem deutschen Frühstückstisch.' },
+        { name: 'Im Frühstückskorb', tier: 1, words: ['Joghurt', 'Butter', 'Marmelade', 'Käse'], note: 'Klassische Lebensmittel auf dem deutschen Frühstückstisch.' },
         { name: 'Verkehrsmittel', tier: 2, words: ['Straßenbahn', 'U-Bahn', 'Fahrrad', 'Fähre'], note: 'Öffentliche und private Verkehrsmittel.' },
         { name: 'Unregelmäßige Verben (e → i)', tier: 3, words: ['sprechen', 'helfen', 'essen', 'nehmen'], note: 'Vokalwechsel im Präsens (du sprichst, hilfst, isst, nimmst).' },
         { name: 'Wörter mit Artikel „das“ (auf -chen)', tier: 4, words: ['Mädchen', 'Häuschen', 'Tischchen', 'Kätzchen'], note: 'Alle Verkleinerungen auf „-chen“ sind im Deutschen immer Neutrum (das).' }
@@ -48,7 +48,7 @@ window.DL_RAETSEL_DENK = {
       groups: [
         { name: 'Am Bahnhof', tier: 1, words: ['Gleis', 'Verspätung', 'Anschluss', 'Fahrkarte'], note: 'Zentrale Begriffe beim Zugfahren.' },
         { name: 'Rund um Briefe & Pakete', tier: 2, words: ['Briefmarke', 'Absender', 'Empfänger', 'Umschlag'], note: 'Alles, was man beim Verschicken von Post braucht.' },
-        { name: 'Gegenteile von „groß / stark“', tier: 3, words: ['winzig', 'schwach', 'schmal', 'niedrig'], note: 'Adjektive für geringe Größe, Kraft oder Höhe.' },
+        { name: 'Wörter für „klein, schwach, gering“', tier: 3, words: ['winzig', 'schwach', 'schmal', 'niedrig'], note: 'Adjektive für geringe Größe, Kraft, Breite oder Höhe.' },
         { name: 'Wechselpräpositionen', tier: 4, words: ['zwischen', 'hinter', 'neben', 'unter'], note: 'Antworten auf „Wo?“ mit Dativ und auf „Wohin?“ mit Akkusativ.' }
       ]
     },
@@ -60,7 +60,7 @@ window.DL_RAETSEL_DENK = {
       title: 'Beruf, Verben & Wortbildung',
       groups: [
         { name: 'Rund um die Bewerbung', tier: 1, words: ['Lebenslauf', 'Anschreiben', 'Zeugnis', 'Vorstellungsgespräch'], note: 'Die vier wichtigsten Stationen einer Bewerbung.' },
-        { name: 'Wörter mit Endung „-ung“ (immer die)', tier: 2, words: ['Erfahrung', 'Entscheidung', 'Bewerbung', 'Fortbildung'], note: 'Nomen auf „-ung“ sind ausnahmslos feminin (die).' },
+        { name: 'Wörter mit Endung „-ung“ (immer die)', tier: 2, words: ['Erfahrung', 'Entscheidung', 'Wohnung', 'Fortbildung'], note: 'Nomen auf „-ung“ sind ausnahmslos feminin (die).' },
         { name: 'Reine Dativverben', tier: 3, words: ['danken', 'gehören', 'gefallen', 'vertrauen'], note: 'Diese Verben verlangen im Deutschen immer den Dativ.' },
         { name: 'Untrennbare Vorsilben (kein „ge-“ im Partizip II)', tier: 4, words: ['verstehen', 'bezahlen', 'entscheiden', 'erklären'], note: 'Verben mit ver-, be-, ent-, er- bilden das Partizip II ohne „ge-“.' }
       ]
@@ -118,8 +118,8 @@ window.DL_RAETSEL_DENK = {
       groups: [
         { name: 'Wissenschaftliche Methoden', tier: 1, words: ['Hypothese', 'Erhebung', 'Auswertung', 'Nachweis'], note: 'Kernbegriffe aus Studium und Forschung.' },
         { name: 'Konjunktiv-I-Formen (Indirekte Rede)', tier: 2, words: ['sei', 'habe', 'könne', 'werde'], note: 'Typisch für Nachrichten und Zitate in der Presse.' },
-        { name: 'Redewendungen mit „Kopf“', tier: 3, words: ['Kopfsache', 'Dickkopf', 'Hitzkopf', 'Kopfzerbrechen'], note: 'Bildhafte Ausdrücke rund um Denken, Charakter und Sorgen.' },
-        { name: 'Verben der Meinungsäußerung (Skepsis)', tier: 4, words: ['bezweifeln', 'hinterfragen', 'widerlegen', 'anzweifeln'], note: 'Präzise B2/C1-Verben für kritische Distanz.' }
+        { name: 'Wörter mit „Kopf“', tier: 3, words: ['Kopfsache', 'Dickkopf', 'Hitzkopf', 'Kopfzerbrechen'], note: 'Zusammengesetzte Nomen rund um Denken, Charakter und Sorgen.' },
+        { name: 'Verben der Meinungsäußerung (Skepsis)', tier: 4, words: ['bezweifeln', 'hinterfragen', 'misstrauen', 'anzweifeln'], note: 'Präzise B2/C1-Verben für kritische Distanz und Zweifel.' }
       ]
     },
     {
@@ -128,7 +128,7 @@ window.DL_RAETSEL_DENK = {
       title: 'C1-Präzision & Modalpartikeln',
       groups: [
         { name: 'Modalpartikeln (Tönung im Gespräch)', tier: 1, words: ['doch', 'halt', 'eben', 'wohl'], note: 'Verändern die emotionale Färbung einer Aussage, ohne den Sachinhalt zu ändern.' },
-        { name: 'Funktionsverbgefüge mit „treffen“', tier: 2, words: ['Entscheidung', 'Maßnahme', 'Vereinbarung', 'Vorbereitung'], note: 'Eine Entscheidung / Maßnahme / Vereinbarung / Vorbereitung treffen.' },
+        { name: 'Funktionsverbgefüge mit „treffen“', tier: 2, words: ['Entscheidung', 'Maßnahme', 'Vereinbarung', 'Vorbereitungen'], note: 'Eine Entscheidung / Maßnahme / Vereinbarung sowie Vorbereitungen treffen.' },
         { name: 'Verben für „steigern / erhöhen“', tier: 3, words: ['ankurbeln', 'ausweiten', 'intensivieren', 'forcieren'], note: 'Gehobener Wortschatz für Wirtschaft & Politik.' },
         { name: 'Adjektive auf „-bar“ (= kann man …)', tier: 4, words: ['nachvollziehbar', 'umsetzbar', 'vermeidbar', 'erkennbar'], note: 'Entsprechen einem Passiv mit „können“ (kann vermieden werden = vermeidbar).' }
       ]

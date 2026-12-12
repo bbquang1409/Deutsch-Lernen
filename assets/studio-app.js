@@ -692,8 +692,9 @@
       results.push({ kind: 'Grammatik', level: 'A2–B2', title: 'Trennbare Präfixe (10 Grundrichtungen)', sub: 'Visuelle Übersicht, Raum-Diagramme & Vergleich', action: () => go('gram-praefixe') });
     }
     if ('redewendungen ausdrücke umgangssprache idiome'.includes(q) || q.includes('redewendung')) {
-      const rwCnt = (window.DL_REDEWENDUNGEN || []).length;
-      results.push({ kind: 'Wortschatz', level: 'B1–C1', title: 'Redewendungen & Ausdrücke', sub: rwCnt + ' Redewendungen in 9 Themen mit Lernkarten', action: () => go('wort-redewendungen') });
+      const rwList = window.DL_REDEWENDUNGEN || [];
+      const rwCnt = canSeeC1() ? rwList.length : rwList.filter(it => it.level !== 'C1').length;
+      results.push({ kind: 'Wortschatz', level: canSeeC1() ? 'B1–C1' : 'B1–B2', title: 'Redewendungen & Ausdrücke', sub: rwCnt + ' Redewendungen in 9 Themen mit Lernkarten', action: () => go('wort-redewendungen') });
     }
     const gramVisible = canSeeC1() ? GRAM : GRAM.filter(g => g.level !== 'C1');
     for (const g of gramVisible) {
@@ -1882,7 +1883,7 @@
       { view: 'wort-redemittel', levels: ['B2', 'C1'], badge: 'B2–C1 · 64 Sätze', title: 'Redemittel für Diskussionen', sub: 'Meinung äußern, zustimmen, widersprechen, begründen' },
       { view: 'wort-umgang', levels: ['B2', 'C1'], badge: 'B2–C1 · 64 Paare', title: 'Umgangssprache vs. Gehoben', sub: 'Alltagssprache direkt neben Beruf & Prüfungssprache' },
       { view: 'wort-leiter', levels: ['B1', 'B2', 'C1'], badge: 'B1→B2→C1 · 129 Stufen', title: 'Wortschatz-Leiter', sub: 'Ausdruck systematisch von B1 über B2 bis C1 steigern' },
-      { view: 'wort-redewendungen', levels: ['B1', 'B2', 'C1'], badge: 'B1–C1 · ' + (window.DL_REDEWENDUNGEN || []).length + ' Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: '9 Themen mit De–De-Lernkarten, Beispielen & Quiz' }
+      { view: 'wort-redewendungen', levels: ['B1', 'B2', 'C1'], badge: (canSeeC1() ? 'B1–C1' : 'B1–B2') + ' · ' + (canSeeC1() ? (window.DL_REDEWENDUNGEN || []).length : (window.DL_REDEWENDUNGEN || []).filter(it => it.level !== 'C1').length) + ' Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: '9 Themen mit De–De-Lernkarten, Beispielen & Quiz' }
     ];
     const shownExtras = extras.filter(ex => ex.levels.includes(st.wortLevel));
 
@@ -2745,7 +2746,7 @@
 
   function renderSonstiges() {
     const items = [
-      { view: 'wort-redewendungen', tile: 'RW', badge: 'B1–C1 · ' + (window.DL_REDEWENDUNGEN || []).length + ' Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: '9 Themen mit De–De-Lernkarten, Kontextbeispielen, Quiz & Übersetzung auf Klick.' },
+      { view: 'wort-redewendungen', tile: 'RW', badge: (canSeeC1() ? 'B1–C1' : 'B1–B2') + ' · ' + (canSeeC1() ? (window.DL_REDEWENDUNGEN || []).length : (window.DL_REDEWENDUNGEN || []).filter(it => it.level !== 'C1').length) + ' Ausdrücke', title: 'Redewendungen & Ausdrücke', sub: '9 Themen mit De–De-Lernkarten, Kontextbeispielen, Quiz & Übersetzung auf Klick.' },
       { view: 'wort-leiter', tile: '↑', badge: 'B1–B2 · 129 Stufen', title: 'Wortschatz-Leiter', sub: 'Ausdruck systematisch von der Grundform zu gehobenen Synonymen steigern.' },
       { view: 'wort-umgang', tile: '⇄', badge: 'B2 · 64 Satzpaare', title: 'Umgangssprache vs. Gehoben', sub: 'Alltagssprache direkt im Vergleich zu Beruf & Prüfungssprache mit Audio.' },
       { view: 'wort-redemittel', tile: '💬', badge: 'B2 · 64 Sätze', title: 'Redemittel für Diskussionen', sub: 'Meinung äußern, zustimmen, widersprechen, begründen — sortiert nach Sprechfunktion.' }

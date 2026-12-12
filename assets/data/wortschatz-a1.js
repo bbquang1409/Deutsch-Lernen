@@ -737,7 +737,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "nichts",
-        "def": "keine Sache",
+        "def": "kein einziges Ding",
         "vn": "không gì cả"
       },
       {
@@ -1278,7 +1278,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "der",
         "word": "Hunger (Sg.)",
-        "def": "Ich möchte essen.",
+        "def": "das Gefühl, dass man essen möchte",
         "vn": "cơn đói"
       },
       {
@@ -1326,7 +1326,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "schmecken",
-        "def": "Wie ist der Geschmack?",
+        "def": "einen guten oder bestimmten Geschmack haben",
         "vn": "có vị, ngon"
       },
       {
@@ -1362,7 +1362,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "der",
         "word": "Durst (Sg.)",
-        "def": "Ich möchte trinken.",
+        "def": "das Gefühl, dass man trinken möchte",
         "vn": "cơn khát"
       },
       {
@@ -1579,7 +1579,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "(sich) treffen",
-        "def": "Ich sehe meinen Freund am Wochenende.",
+        "def": "mit jemandem an einem Ort zusammenkommen",
         "vn": "gặp nhau"
       },
       {
@@ -1597,7 +1597,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "haben",
-        "def": "Ich habe hier keine Angehörigen.",
+        "def": "etwas besitzen oder jemanden in der Familie/im Leben haben",
         "vn": "có"
       },
       {
@@ -1789,25 +1789,25 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "sehen",
-        "def": "Ich sehe meinen Freund nur am Wochenende.",
+        "def": "mit den Augen wahrnehmen oder jemanden treffen",
         "vn": "gặp, thấy"
       },
       {
         "art": "",
         "word": "kennen",
-        "def": "Kennst du viele Leute hier?",
+        "def": "eine Person oder Sache schon wissen oder persönlich kennen",
         "vn": "biết, quen"
       },
       {
         "art": "",
         "word": "mögen",
-        "def": "Magst du deinen Bruder?",
+        "def": "jemanden oder etwas sympathisch oder gut finden",
         "vn": "thích"
       },
       {
         "art": "",
         "word": "lieben",
-        "def": "Ich liebe meine Schwester.",
+        "def": "ein sehr starkes, positives Gefühl für jemanden haben",
         "vn": "yêu"
       },
       {
@@ -1837,7 +1837,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "leben",
-        "def": "Wo leben Sie?",
+        "def": "am Leben sein oder an einem Ort sein Leben verbringen",
         "vn": "sống"
       },
       {
@@ -1855,13 +1855,13 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "der",
         "word": "Glückwunsch, ¨-e",
-        "def": "Herzlichen Glückwunsch!",
+        "def": "gute Wünsche zu einem besonderen Ereignis (z. B. Geburtstag)",
         "vn": "lời chúc mừng"
       },
       {
         "art": "",
         "word": "gratulieren",
-        "def": "Ich gratuliere dir zum Geburtstag.",
+        "def": "jemandem zu einem besonderen Ereignis alles Gute wünschen",
         "vn": "chúc mừng"
       },
       {
@@ -2505,7 +2505,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "die",
         "word": "Hilfe, -n",
-        "def": "Hilfe! Können Sie mir helfen?",
+        "def": "Unterstützung, wenn jemand etwas allein nicht schafft",
         "vn": "sự giúp đỡ"
       },
       {
@@ -2571,19 +2571,19 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "gut gehen",
-        "def": "Wie geht es dir? – Gut.",
+        "def": "sich gesund und wohl fühlen",
         "vn": "(tình trạng) tốt"
       },
       {
         "art": "",
         "word": "besser gehen",
-        "def": "Es geht mir schon besser.",
+        "def": "sich wieder gesünder oder wohler fühlen als vorher",
         "vn": "đỡ hơn"
       },
       {
         "art": "",
         "word": "schlecht gehen",
-        "def": "Mir geht es schlecht.",
+        "def": "sich krank, traurig oder nicht wohl fühlen",
         "vn": "(tình trạng) tệ"
       },
       {
@@ -2703,7 +2703,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "aussehen (wie)",
-        "def": "Du siehst schlecht aus.",
+        "def": "einen bestimmten äußeren Eindruck machen",
         "vn": "trông như thế nào"
       },
       {
@@ -3119,13 +3119,13 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "der",
         "word": "Name, -n",
-        "def": "Mein Name ist ...",
+        "def": "das Wort, mit dem man eine Person oder Sache bezeichnet",
         "vn": "tên"
       },
       {
         "art": "",
         "word": "heißen",
-        "def": "Wie heißen Sie? – Ich heiße ...",
+        "def": "einen bestimmten Namen haben",
         "vn": "tên là"
       },
       {
@@ -3167,19 +3167,19 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "geboren",
-        "def": "Wann sind Sie geboren? – Am 31.10.1993.",
+        "def": "an einem bestimmten Tag oder Ort auf die Welt gekommen",
         "vn": "được sinh ra"
       },
       {
         "art": "das",
         "word": "Alter (nur Sg.)",
-        "def": "Wie alt sind Sie?",
+        "def": "die Zahl der Lebensjahre einer Person",
         "vn": "tuổi"
       },
       {
         "art": "",
         "word": "alt",
-        "def": "Ich bin 28 Jahre alt.",
+        "def": "eine bestimmte Zahl von Jahren gelebt habend; nicht jung",
         "vn": "(nhiều) tuổi"
       },
       {
@@ -3233,7 +3233,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "der",
         "word": "Beruf, -e",
-        "def": "Was sind Sie von Beruf?",
+        "def": "die gelernte Arbeit, mit der man Geld verdient",
         "vn": "nghề nghiệp"
       },
       {
@@ -3347,19 +3347,19 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "sein",
-        "def": "Ich bin aus der Türkei.",
+        "def": "existieren, sich an einem Ort befinden oder eine Eigenschaft haben",
         "vn": "là, thì"
       },
       {
         "art": "",
         "word": "kommen",
-        "def": "Woher kommen Sie? – Ich komme aus Dakar.",
+        "def": "aus einem Land stammen oder sich zu einem Ort bewegen",
         "vn": "đến từ"
       },
       {
         "art": "",
         "word": "wohnen",
-        "def": "Wo wohnen Sie? – In Bonn.",
+        "def": "in einer Wohnung, einem Haus oder einer Stadt leben",
         "vn": "sống, ở"
       },
       {
@@ -3671,7 +3671,7 @@ window.DL_WORTSCHATZ["A1"] = [
       },
       {
         "art": "die",
-        "word": "Bankkauffrau, -leute",
+        "word": "Bankkauffrau, -en",
         "def": "arbeitet bei der Bank",
         "vn": "nhân viên ngân hàng (nữ)"
       },
@@ -4473,199 +4473,199 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "ein/e, kein/e",
-        "def": "Haben Sie ein Hobby?",
+        "def": "unbestimmter Artikel (eine nicht genau bekannte Sache) / Negationsartikel",
         "vn": "mạo từ không xác định / phủ định"
       },
       {
         "art": "",
         "word": "mein/e, dein/e, sein/e, ihr/e, unser/e, euer/eure",
-        "def": "Sein Hobby ist Schwimmen. Seine Frau schwimmt nicht gern.",
+        "def": "Possessivartikel: zeigt, wem etwas gehört",
         "vn": "tính từ sở hữu (của tôi/bạn/anh ấy...)"
       },
       {
         "art": "",
         "word": "dieser, dieses, diese",
-        "def": "Dieser Mann ist einfach toll.",
+        "def": "Demonstrativartikel: zeigt auf eine bestimmte, nahe Person oder Sache",
         "vn": "cái này, người này"
       },
       {
         "art": "",
         "word": "jed-",
-        "def": "Jedes Kind mag Schokolade.",
+        "def": "alle Personen oder Sachen einer Gruppe einzeln betrachtet",
         "vn": "mỗi (một)"
       },
       {
         "art": "",
         "word": "alle",
-        "def": "Alle Kinder mögen Spaghetti.",
+        "def": "die gesamte Menge von Personen oder Sachen ohne Ausnahme",
         "vn": "tất cả"
       },
       {
         "art": "",
         "word": "an",
-        "def": "Ich bin gern am Meer oder an einem See.",
+        "def": "Präposition für Ort (direkt neben/an einer Grenze) oder Zeit (Tag/Tageszeit)",
         "vn": "ở, bên (tiếp xúc thẳng đứng)"
       },
       {
         "art": "",
         "word": "auf",
-        "def": "Sitzt du gut auf dem Stuhl?",
+        "def": "Präposition für Ort: oben auf einer Fläche liegend oder stehend",
         "vn": "trên (bề mặt nằm ngang)"
       },
       {
         "art": "",
         "word": "aus",
-        "def": "Sophia kommt aus Graz.",
+        "def": "Präposition für Herkunft (Land/Stadt) oder Bewegung von innen nach außen",
         "vn": "từ, xuất phát từ"
       },
       {
         "art": "",
         "word": "durch",
-        "def": "Ich fahre immer durch die Schweiz nach Italien.",
+        "def": "Präposition für Bewegung quer von einer Seite zur anderen",
         "vn": "xuyên qua"
       },
       {
         "art": "",
         "word": "hinter",
-        "def": "Das Rathaus ist hinter der Kirche.",
+        "def": "Präposition für Ort: auf der Rückseite von etwas",
         "vn": "phía sau"
       },
       {
         "art": "",
         "word": "in",
-        "def": "Wohnst du in der Stadt oder auf dem Land?",
+        "def": "Präposition für Ort: im Inneren eines Raums, Gebäudes oder Landes",
         "vn": "trong, ở (bên trong)"
       },
       {
         "art": "",
         "word": "neben",
-        "def": "Die Apotheke ist gleich neben dem Supermarkt.",
+        "def": "Präposition für Ort: direkt links oder rechts von etwas",
         "vn": "bên cạnh"
       },
       {
         "art": "",
         "word": "über",
-        "def": "Über uns wohnt Familie Brax.",
+        "def": "Präposition für Ort: höher als etwas, ohne Kontakt",
         "vn": "phía trên"
       },
       {
         "art": "",
         "word": "unter",
-        "def": "Unter uns wohnen die Altuns.",
+        "def": "Präposition für Ort: tiefer als etwas",
         "vn": "phía dưới"
       },
       {
         "art": "",
         "word": "von ... nach",
-        "def": "Von Mannheim nach Paris braucht man drei Stunden.",
+        "def": "Präpositionspaar für eine Strecke vom Startort zum Zielort",
         "vn": "từ ... đến (nơi chốn)"
       },
       {
         "art": "",
         "word": "vor",
-        "def": "Ich warte vor dem Kino auf dich.",
+        "def": "Präposition für Ort (an der Vorderseite) oder Zeit (früher als)",
         "vn": "phía trước"
       },
       {
         "art": "",
         "word": "zwischen",
-        "def": "Der „Thalys“ fährt zwischen Köln und Paris.",
+        "def": "Präposition für Ort oder Zeit in der Mitte von zwei Punkten",
         "vn": "giữa (hai điểm)"
       },
       {
         "art": "",
         "word": "zu",
-        "def": "Zum Bahnhof brauchen Sie zehn Minuten zu Fuß.",
+        "def": "Präposition für Richtung zu einer Person, einem Gebäude oder Ort",
         "vn": "đến, tới (một nơi)"
       },
       {
         "art": "",
         "word": "ab",
-        "def": "Ab 8 ist das Geschäft geöffnet.",
+        "def": "Präposition für den Beginn eines Zeitraums",
         "vn": "kể từ (mốc thời gian)"
       },
       {
         "art": "",
         "word": "bis",
-        "def": "Wir haben bis 22 Uhr auf.",
+        "def": "Präposition für das Ende eines Zeitraums oder einer Strecke",
         "vn": "cho đến"
       },
       {
         "art": "",
         "word": "nach",
-        "def": "Es ist 10 nach 9.",
+        "def": "Präposition für Zeit (später als) oder Richtung zu Städten/Ländern ohne Artikel",
         "vn": "sau (giờ)"
       },
       {
         "art": "",
         "word": "um",
-        "def": "Um 9 muss ich arbeiten.",
+        "def": "Präposition für eine genaue Uhrzeit",
         "vn": "vào lúc"
       },
       {
         "art": "",
         "word": "von ... bis",
-        "def": "Ich arbeite von 7 bis 15 Uhr.",
+        "def": "Präpositionspaar für einen Zeitraum mit Anfangs- und Endpunkt",
         "vn": "từ ... đến (thời gian)"
       },
       {
         "art": "",
         "word": "bei",
-        "def": "Er arbeitet bei der BASF.",
+        "def": "Präposition für Ort (in der Nähe von, bei einer Person oder Firma)",
         "vn": "làm việc tại"
       },
       {
         "art": "",
         "word": "für",
-        "def": "Das Geschenk ist für meinen Freund.",
+        "def": "Präposition für Zweck, Empfänger oder Zeitdauer",
         "vn": "dành cho"
       },
       {
         "art": "",
         "word": "gegen",
-        "def": "Haben Sie etwas gegen Fieber?",
+        "def": "Präposition für Widerstand, Schutz vor etwas oder ungefähre Uhrzeit",
         "vn": "chống lại, phòng chống"
       },
       {
         "art": "",
         "word": "mit",
-        "def": "Ich kann mit Musik sehr gut lernen.",
+        "def": "Präposition für Begleitung, Mittel oder Verkehrsmittel",
         "vn": "cùng với, bằng"
       },
       {
         "art": "",
         "word": "ohne",
-        "def": "Ohne Kaffee kann ich nicht arbeiten.",
+        "def": "Präposition: etwas fehlt oder ist nicht dabei",
         "vn": "không có, thiếu"
       },
       {
         "art": "",
         "word": "etwas",
-        "def": "Hörst du etwas ?",
+        "def": "eine unbestimmte, nicht genau genannte Sache oder Menge",
         "vn": "một cái gì đó"
       },
       {
         "art": "",
         "word": "nichts",
-        "def": "Ich höre nichts .",
+        "def": "kein einziges Ding",
         "vn": "không gì cả"
       },
       {
         "art": "",
         "word": "alles",
-        "def": "Ich höre alles , jedes Wort.",
+        "def": "jede Sache zusammen; die ganze Menge",
         "vn": "tất cả, mọi thứ"
       },
       {
         "art": "",
         "word": "mehr",
-        "def": "Die Spaghetti schmecken gut. Kann ich noch etwas mehr haben?",
+        "def": "eine größere Menge als vorher (Komparativ von viel)",
         "vn": "thêm nữa"
       },
       {
         "art": "",
         "word": "welch-",
-        "def": "Ich habe keinen Wein mehr. Hast du noch welchen ?",
+        "def": "Indefinitpronomen als Ersatz für ein Nomen im Sinne von „etwas davon“",
         "vn": "cái nào đó (thay thế danh từ)"
       },
       {
@@ -4677,7 +4677,7 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "man",
-        "def": "In Deutschland isst man abends oft kalt.",
+        "def": "unpersönliches Pronomen für Menschen allgemein (wie „die Leute“)",
         "vn": "người ta (chủ ngữ chung)"
       },
       {
@@ -4779,31 +4779,31 @@ window.DL_WORTSCHATZ["A1"] = [
       {
         "art": "",
         "word": "aber",
-        "def": "Ich liebe Musik, aber ich spiele nicht.",
+        "def": "Konnektor für einen Gegensatz oder eine Einschränkung",
         "vn": "nhưng"
       },
       {
         "art": "",
         "word": "dann",
-        "def": "Ich lerne noch die Wörter, dann komme ich zu dir.",
+        "def": "Adverb für die zeitliche Reihenfolge: danach, als Nächstes",
         "vn": "sau đó"
       },
       {
         "art": "",
         "word": "denn",
-        "def": "Er kann nicht kommen, denn er ist krank.",
+        "def": "Konnektor zur Angabe eines Grundes (Position 0)",
         "vn": "vì (giải thích lý do)"
       },
       {
         "art": "",
         "word": "oder",
-        "def": "Kommst du zu mir oder treffen wir uns in der Stadt?",
+        "def": "Konnektor für eine Alternative zwischen zwei Möglichkeiten",
         "vn": "hoặc"
       },
       {
         "art": "",
         "word": "und",
-        "def": "Ich komme zu dir und dann gehen wir zusammen in die Stadt.",
+        "def": "Konnektor, der zwei Wörter oder Sätze miteinander verbindet",
         "vn": "và"
       }
     ]
