@@ -2760,17 +2760,17 @@ window.DLGramVisual = (function () {
               '<div class="gvp-sys-col">' +
                 '<div class="gvp-sys-head">1 · Hilfsverb (Pos. 2)</div>' +
                 '<ul class="gvp-sys-list">' +
-                  '<li><strong class="is-h">haben</strong> (~90 %): Aktionen, Verben mit Objekt, reflexive Verben</li>' +
-                  '<li><strong class="is-s">sein</strong>: Bewegung A → B (<em>gehen, fahren</em>), Zustandswechsel (<em>aufstehen</em>) + <em>sein, bleiben, passieren</em></li>' +
+                  '<li><strong class="is-h">haben</strong> <span class="gvp-nw">(~90&nbsp;%)</span>: Aktionen, Objekte, reflexive Verben</li>' +
+                  '<li><strong class="is-s">sein</strong>: Bewegung A&nbsp;→&nbsp;B (<em>gehen, fahren</em>), Zustandswechsel + <em>sein, bleiben, passieren</em></li>' +
                 '</ul>' +
               '</div>' +
               '<div class="gvp-sys-col">' +
                 '<div class="gvp-sys-head">2 · Partizip II (Satzende)</div>' +
                 '<ul class="gvp-sys-list">' +
-                  '<li>Regelmäßig: <strong class="is-r">ge-</strong> + Stamm + <strong class="is-a">-t</strong> (<em>gelernt</em>)</li>' +
-                  '<li>Unregelmäßig: <strong class="is-r">ge-</strong> + Stamm* + <strong class="is-a">-en</strong> (<em>gegangen, gelesen</em>)</li>' +
-                  '<li>Trennbar: <strong class="is-a">Präfix</strong> + <strong class="is-r">-ge-</strong> + … (<em>eingekauft</em>)</li>' +
-                  '<li>Untrennbar (<em>be-, ver-, er-</em>) &amp; <em>-ieren</em>: <strong>ohne ge-</strong> (<em>besucht, studiert</em>)</li>' +
+                  '<li>Regelmäßig: <span class="gvp-nw"><strong class="is-r">ge-</strong> + Stamm + <strong class="is-a">-t</strong></span> (<em>gelernt</em>)</li>' +
+                  '<li>Unregelmäßig: <span class="gvp-nw"><strong class="is-r">ge-</strong> + Stamm* + <strong class="is-a">-en</strong></span> (<em>gegangen</em>)</li>' +
+                  '<li>Trennbar: <span class="gvp-nw"><strong class="is-a">Präfix</strong> + <strong class="is-r">-ge-</strong> + …</span> (<em>eingekauft</em>)</li>' +
+                  '<li>Untrennbar &amp; <span class="gvp-nw"><em>-ieren</em></span>: <strong>ohne ge-</strong> (<em>besucht, studiert</em>)</li>' +
                 '</ul>' +
               '</div>' +
               '<div class="gvp-sys-col">' +
@@ -2778,8 +2778,8 @@ window.DLGramVisual = (function () {
                 '<ul class="gvp-sys-list">' +
                   '<li><strong>Aussage:</strong> Ich <strong class="is-h">habe</strong> gestern <strong class="is-r">gelernt</strong>.</li>' +
                   '<li><strong>Inversion:</strong> <strong class="is-a">Gestern</strong> <strong class="is-h">habe</strong> ich <strong class="is-r">gelernt</strong>.</li>' +
-                  '<li><strong>W-Frage:</strong> <strong class="is-a">Was</strong> <strong class="is-h">hast</strong> du gestern <strong class="is-r">gelernt</strong>?</li>' +
-                  '<li><strong>Ja/Nein-Frage:</strong> <strong class="is-h">Hast</strong> du gestern <strong class="is-r">gelernt</strong>? <em>(Pos. 1!)</em></li>' +
+                  '<li><strong>W-Frage:</strong> <strong class="is-a">Was</strong> <strong class="is-h">hast</strong> du <strong class="is-r">gelernt</strong>?</li>' +
+                  '<li><strong>Ja/Nein:</strong> <strong class="is-h">Hast</strong> du <strong class="is-r">gelernt</strong>? <em>(Pos.&nbsp;1!)</em></li>' +
                 '</ul>' +
               '</div>' +
             '</div>' +

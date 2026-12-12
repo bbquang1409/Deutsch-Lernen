@@ -1334,20 +1334,18 @@
 
       body =
         '<div class="work-top">' +
-          '<span class="kicker">Kernprinzip &amp; Formel · ' + esc(g.level) + '</span>' +
+          '<span class="kicker">Kernregel &amp; Struktur · ' + esc(g.level) + '</span>' +
           '<span class="badge">' + (mIdx + 1) + ' / ' + modes.length + ' Muster</span>' +
         '</div>' +
-        '<div class="gvp-system-hero" style="margin-bottom:14px">' +
-          '<span class="gvp-formula-kicker">Formel &amp; Kernregel · ' + esc(m.label) + '</span>' +
-          '<div class="gvp-b1-formula">' + esc(g.sub) + '</div>' +
-          '<p class="gvp-b1-rule">' + esc(m.rule) + '</p>' +
-        '</div>' +
-        '<div style="text-align:center">' +
+        '<div style="text-align:center;margin-bottom:12px">' +
           '<div class="pill-bar" role="tablist">' +
             modes.map((md, i) =>
               '<button type="button" class="' + (i === mIdx ? 'is-active' : '') + '" data-gmode="' + i + '">' + esc(md.label) + '</button>'
             ).join('') +
           '</div>' +
+        '</div>' +
+        '<div class="gvp-b1-rule-strip">' +
+          '<strong>' + esc(m.label) + ':</strong> ' + esc(m.rule) +
         '</div>' +
         '<div class="verstehen-stage">' +
           '<div class="sentence-strip">' +
