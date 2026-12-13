@@ -270,7 +270,7 @@
     title: 'Infinitivkonstruktionen (um/ohne/anstatt … zu)',
     sub: 'Subjektgleichheit vs. Nebensatz mit damit / ohne dass / anstatt dass',
     verstehen: {
-      legend: 'Dunkelblau = Infinitivklammer · Hellblau = Konnektor',
+      legend: 'Dunkelblau = Infinitivklammer · Hellblau = Bindewort',
       modes: [
         {
           label: 'Gleiches Subjekt → … zu + Inf.',
@@ -859,7 +859,7 @@
     praxis: [
       {
         who: 'Datenreihe exakt auswerten (Goethe/TestDaF C1)',
-        context: 'Anteil erneuerbarer Energien im Strommix: 2018 = 20 % · 2020 = 20 % · 2022 = 20 % · 2025 = 40 %.',
+        context: 'Anteil erneuerbarer Energien im Strommix: 2018 = 20 %, 2020 = 20 %, 2022 = 20 %, 2025 = 40 %.',
         prompt: 'Welcher Satz gibt diese gesamte Entwicklung mathematisch UND sprachlich exakt wieder?',
         options: [
           'Zwischen 2018 und 2022 stagnierte der Anteil bei 20 %, bevor er sich bis 2025 verdoppelte.',

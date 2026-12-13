@@ -1061,7 +1061,7 @@ window.DLGramVisual = (function () {
             pos1Role: 'Zeit → Pos. 1',
             verb: 'kaufe',
             midParts: [
-              { text: 'ich', role: 'Subjekt → Pos. 3', isSubj: true },
+              { text: 'ich', role: 'Subjekt (hinter dem Verb)', isSubj: true },
               { text: 'im Supermarkt', role: 'Ort' }
             ],
             end: 'ein.',
@@ -1075,7 +1075,7 @@ window.DLGramVisual = (function () {
             pos1Role: 'Ort → Pos. 1',
             verb: 'kaufe',
             midParts: [
-              { text: 'ich', role: 'Subjekt → Pos. 3', isSubj: true },
+              { text: 'ich', role: 'Subjekt (hinter dem Verb)', isSubj: true },
               { text: 'am Samstag', role: 'Zeit' }
             ],
             end: 'ein.',
@@ -1139,7 +1139,7 @@ window.DLGramVisual = (function () {
         {
           bad: 'Am Samstag ich kaufe im Supermarkt ein.',
           good: 'Am Samstag kaufe ich im Supermarkt ein.',
-          why: 'Auf Position 1 darf nur EIN Satzglied stehen — sonst rutscht das Verb falsch auf Position 3!'
+          why: 'Auf Position 1 darf nur EIN Satzglied stehen — das konjugierte Verb muss immer auf Position 2 bleiben!'
         },
         {
           bad: 'Ich einkaufe heute im Supermarkt.',
@@ -1590,7 +1590,7 @@ window.DLGramVisual = (function () {
         "head": "1 · Position 2 & Inversion",
         "items": [
           "Auf Pos. 1 steht genau <strong>EIN</strong> Satzglied (Subjekt, Zeit oder Ort).",
-          "Rückt <strong class=\"is-a\">Zeit/Ort</strong> auf Pos. 1, rutscht das <u>Subjekt</u> direkt hinter das Verb (Pos. 3)."
+          "Rückt <strong class=\"is-a\">Zeit/Ort</strong> auf Pos. 1, rutscht das <u>Subjekt</u> direkt hinter das Verb ins Mittelfeld."
         ]
       },
       {

@@ -763,7 +763,7 @@
         {
           label: 'Reine Dativ-Verben',
           slots: [
-            { t: 'helfen · danken · gefallen · gehören · passen · schmecken', role: 'verb' },
+            { t: 'helfen, danken, gefallen, gehören, passen, schmecken', role: 'verb' },
             { t: '→', role: '' },
             { t: 'dem Freund / mir', role: 'mark' }
           ],
@@ -772,7 +772,7 @@
         {
           label: 'Typische Akkusativ-Verben',
           slots: [
-            { t: 'fragen · anrufen · besuchen · suchen · treffen · bezahlen', role: 'verb' },
+            { t: 'fragen, anrufen, besuchen, suchen, treffen, bezahlen', role: 'verb' },
             { t: '→', role: '' },
             { t: 'den Freund / mich', role: 'mark' }
           ],
@@ -847,7 +847,7 @@
         {
           label: 'Immer Akkusativ (FUDGO)',
           slots: [
-            { t: 'für · um · durch · gegen · ohne', role: 'conj' },
+            { t: 'für, um, durch, gegen, ohne', role: 'conj' },
             { t: '+', role: '' },
             { t: 'den Park / einen Freund', role: 'mark' }
           ],
@@ -856,7 +856,7 @@
         {
           label: 'Immer Dativ',
           slots: [
-            { t: 'aus · bei · mit · nach · seit · von · zu', role: 'conj' },
+            { t: 'aus, bei, mit, nach, seit, von, zu', role: 'conj' },
             { t: '+', role: '' },
             { t: 'dem Arzt / der Arbeit / dem Bahnhof', role: 'mark' }
           ],

@@ -254,7 +254,7 @@
               { t: 'wird', role: 'verb' },
               { t: 'reisen · wird gefragt.', role: 'mark' }
             ],
-            rule: '1) + Nomen/Adj. = Vollverb (Veränderung) · 2) + Infinitiv = Futur I · 3) + Partizip II = Passiv · 4) würde + Infinitiv = Konjunktiv II.'
+            rule: 'Vier Funktionen von „werden“: (1) + Nomen/Adjektiv = Vollverb (Veränderung), (2) + Infinitiv = Futur I, (3) + Partizip II = Passiv, (4) würde + Infinitiv = Konjunktiv II.'
           }
         ],
         trap: 'Häufige Falle: Nach „lassen“ steht der Infinitiv IMMER OHNE „zu“! Falsch: „Ich lasse meine Haare zu schneiden.“ Richtig: „Ich lasse mir die Haare schneiden.“ Und im Perfekt mit 2. Verb: „Ich habe mein Auto reparieren lassen“ (nicht „gelassen“!).'
@@ -525,7 +525,7 @@
       title: 'Umformung (Präposition ↔ Adverb ↔ Konnektor) & Kommaregeln',
       sub: 'Nominal ↔ Adverbial ↔ Nebensatz sicher umformen + 6 goldene Kommaregeln',
       verstehen: {
-        legend: 'Türkis = Struktur-Auslöser · Blau = Verbposition',
+        legend: 'Türkis = Signalwort · Blau = Verbposition',
         modes: [
           {
             label: 'Kausal: 3 Stilebenen',
@@ -657,7 +657,7 @@
         desc: 'Ergänze hin-, her- oder die passende Kurzform.',
         items: [
           { kind: 'mc', prompt: 'Du bist im Zimmer, jemand klopft an der Tür: „Kommen Sie bitte ___!“', options: ['hinein', 'herein', 'hinauf'], answer: 1, explain: 'Zum Sprecher ins Zimmer → herein.' },
-          { kind: 'mc', prompt: 'Du stehst vor dem Kino und sagst: „Los, gehen wir ___!“', options: ['hinein', 'herein', 'heraus'], answer: 0, explain: 'Weg von draußen ins Kino hinein → hinein.' },
+          { kind: 'mc', prompt: 'Du stehst vor dem Kino und sagst: „Los, gehen wir ___!“', options: ['hinein', 'herein', 'heraus'], answer: 0, explain: 'Bewegung vom Sprecher weg (von draußen ins Kino) → „hinein“ (hin- = weg vom Sprecher).' },
           { kind: 'mc', prompt: 'Du stehst auf dem Balkon im 3. Stock und rufst nach unten: „Komm ___!“', options: ['hinauf', 'herauf', 'hinunter'], answer: 1, explain: 'Zu dir nach oben → herauf.' },
           { kind: 'mc', prompt: 'Du stehst unten und schaust nach oben: „Ich klettere jetzt ___!“', options: ['hinauf', 'herauf', 'herunter'], answer: 0, explain: 'Weg von dir nach oben → hinauf.' },
           { kind: 'mc', prompt: '„Wo kommst du denn ___?“ — „Aus dem Urlaub.“', options: ['hin', 'her', 'da'], answer: 1, explain: 'Herkunft → wo … her?' },
@@ -915,7 +915,7 @@
             headers: ['Wechsel', 'Beispiele (Infinitiv)', 'du', 'er / sie / es'],
             rows: [
               ['a → ä', 'fahren · schlafen · tragen', 'fährst · schläfst · trägst', 'fährt · schläft · trägt'],
-              ['e → i', 'sprechen · essen · helfen · geben · nehmen', 'sprichst · isst · hilfst · gibst · nimmst', 'spricht · isst · hilft · gibt · nimmt'],
+              ['e → i', 'sprechen, essen, helfen, geben, nehmen', 'sprichst, isst, hilfst, gibst, nimmst', 'spricht, isst, hilft, gibt, nimmt'],
               ['e → ie', 'lesen · sehen · empfehlen', 'liest · siehst · empfiehlst', 'liest · sieht · empfiehlt'],
               ['au → äu', 'laufen · saufen', 'läufst', 'läuft']
             ]
@@ -1057,13 +1057,13 @@
 
     'c1-umformung-komma': [
       {
-        title: '3-Spalten-Umformung: Präposition ↔ Adverb ↔ Konnektor',
+        title: '3-Spalten-Umformung: Präposition ↔ Adverb ↔ Bindewort',
         points: [
           'Nominalstil (Präposition + Nomen) macht Texte kompakt und wissenschaftlich; Nebensätze wirken lebendiger.'
         ],
         tables: [
           {
-            headers: ['Relation', 'Präposition + Nomen', 'Adverb (Pos. 1)', 'Nebensatz-Konnektor'],
+            headers: ['Relation', 'Präposition + Nomen', 'Adverb (Pos. 1)', 'Nebensatzwort'],
             rows: [
               ['Kausal (Grund)', 'wegen / aufgrund + Gen.', 'deshalb / daher / folglich', 'weil / da'],
               ['Konzessiv (Gegengrund)', 'trotz + Gen.', 'trotzdem / dennoch', 'obwohl / obgleich'],
@@ -1439,9 +1439,9 @@
             headers: ['Prüfpunkt', 'Worauf achten?', 'Typisches B2-Beispiel'],
             rows: [
               ['1. Relativpronomen', 'Bezugswort (Genus/Numerus) + Kasus im Relativsatz (auch Genitiv!)', 'Die Firma, deren Produkte gefragt sind, sitzt in Graz.'],
-              ['2. Präposition vs. Konnektor', 'Steht danach ein Nomen (Präp.) oder ein Verb am Ende (Konnektor)?', 'Trotz der schwierigen Lage … vs. Obwohl die Lage schwierig ist …'],
+              ['2. Präposition vs. Bindewort', 'Steht danach ein Nomen (Präp.) oder ein Verb am Ende (Nebensatz)?', 'Trotz der schwierigen Lage … vs. Obwohl die Lage schwierig ist …'],
               ['3. Indirekte Rede', 'Nach „betonte / erklärte / teilte mit“ oft Konjunktiv I (ohne dass)', 'Die Leiterin betonte, man müsse die Regeln beachten.'],
-              ['4. Zweiteilige Konnektoren', 'Beide Teile müssen exakt zusammenpassen!', 'weder … noch · sowohl … als auch · je … desto · zwar … aber']
+              ['4. Zweiteilige Bindewörter', 'Beide Teile müssen exakt zusammenpassen!', 'weder … noch, sowohl … als auch, je … desto, zwar … aber']
             ]
           }
         ]
@@ -1457,7 +1457,7 @@
             headers: ['Häufige Falle', 'Korrekte B2-Form', 'Merksatz'],
             rows: [
               ['Die Firma, dessen Produkte …', 'Die Firma, deren Produkte …', 'die Firma (feminin!) → Genitiv „deren“'],
-              ['Obwohl der schwierigen Lage …', 'Trotz der schwierigen Lage …', 'Nomen ohne Verb = Präposition (trotz + Gen.), kein Konnektor!'],
+              ['Obwohl der schwierigen Lage …', 'Trotz der schwierigen Lage …', 'Nomen ohne Verb = Präposition (trotz + Gen.), kein Nebensatzwort!'],
               ['Je mehr man übt, desto man lernt.', 'Je mehr man übt, desto schneller lernt man.', 'desto + Komparativ + Verb (Pos. 2) + Subjekt!'],
               ['Er sagte, er hat keine Zeit.', 'Er sagte, er habe keine Zeit.', 'Indirekte Rede in formellen B2-Texten → Konjunktiv I']
             ]

@@ -143,7 +143,35 @@
     setTimeout(() => { if (toastToken === tok) el.hidden = true; }, 3200);
   }
 
-  function speakDe(text) {
+  let activeNativeAudio = null;
+
+  function _lookupNativeAudioUrl(text) {
+    const map = window.DL_NATIVE_AUDIO;
+    if (!map) return null;
+    const raw = String(text || '').trim();
+    if (!raw) return null;
+    // Strip parenthetical notes, plural suffix after comma, and leading German article
+    const cleaned = raw
+      .replace(/\([^)]*\)/g, '')
+      .split(',')[0]
+      .replace(/^(der\/die|die\/der|der|die|das|ein|eine|sich)\s+/i, '')
+      .replace(/^[„“"'’.\s]+|[„“"'’.,!?;:\s]+$/g, '')
+      .trim();
+    if (!cleaned) return null;
+    // Direct exact match or first option before slash ("gut / schlecht" -> "gut")
+    const candidates = [cleaned];
+    if (cleaned.includes('/')) {
+      candidates.push(cleaned.split('/')[0].trim());
+    }
+    const base = window.DL_NATIVE_AUDIO_BASE || 'assets/audio/wortschatz/';
+    for (const c of candidates) {
+      const file = map[c.toLowerCase()];
+      if (file) return base + file;
+    }
+    return null;
+  }
+
+  function _speakViaTts(text) {
     if (!('speechSynthesis' in window)) {
       showToast('Sprachausgabe wird in diesem Browser nicht unterstützt.');
       return;
@@ -155,6 +183,36 @@
       u.rate = 0.92;
       window.speechSynthesis.speak(u);
     } catch (e) {}
+  }
+
+  function speakDe(text) {
+    if (activeNativeAudio) {
+      try { activeNativeAudio.pause(); activeNativeAudio.currentTime = 0; } catch (e) {}
+      activeNativeAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    const nativeUrl = _lookupNativeAudioUrl(text);
+    if (nativeUrl) {
+      try {
+        const audio = new Audio(nativeUrl);
+        activeNativeAudio = audio;
+        let fellBack = false;
+        const fallback = () => {
+          if (fellBack) return;
+          fellBack = true;
+          if (activeNativeAudio === audio) activeNativeAudio = null;
+          _speakViaTts(text);
+        };
+        audio.addEventListener('error', fallback, { once: true });
+        audio.addEventListener('ended', () => { if (activeNativeAudio === audio) activeNativeAudio = null; }, { once: true });
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(fallback);
+        return;
+      } catch (e) {}
+    }
+    _speakViaTts(text);
   }
 
   function normDe(s) {
@@ -1289,7 +1347,9 @@
 
     if (st.gramTab === 'verstehen') {
       const praxisCount = window.DLSatzbauPraxis ? window.DLSatzbauPraxis.countForTopic(g.id) : 0;
-      if (window.DLGramVisual && window.DLGramVisual.hasTopic(g.id)) {
+      if (window.DLGramDidaktik && window.DLGramDidaktik.hasTopic(g.id)) {
+        body = window.DLGramDidaktik.render(g, esc, { totalUeb: totalV1Items + g.regel.length });
+      } else if (window.DLGramVisual && window.DLGramVisual.hasTopic(g.id)) {
         const isSpatialVisual = g.id === 'a2-wechselpraep' || g.id === 'a2-positions-direktional';
         body = window.DLGramVisual.render(g, esc, {
           totalUeb: totalV1Items + g.regel.length,
@@ -1302,7 +1362,7 @@
       const mIdx = Math.min(gramContrastIdx, modes.length - 1);
       const m = modes[mIdx];
 
-      const roleTag = r => (r === 'verb' ? 'Verb' : r === 'mark' ? 'Fokus' : r === 'conj' ? 'Auslöser' : '');
+      const roleTag = r => (r === 'verb' ? 'Verb' : r === 'mark' ? 'Fokus' : r === 'conj' ? 'Signalwort' : '');
       const hasVerb = m.slots.some(s => s.role === 'verb');
       const hasMark = m.slots.some(s => s.role === 'mark');
       const hasConj = m.slots.some(s => s.role === 'conj');
@@ -1310,9 +1370,9 @@
       const hasKlammer = verbSlots.length >= 2;
 
       const legendParts = [];
-      if (hasVerb) legendParts.push('<span class="role-dot is-verb"><i></i>Verb / Prädikat</span>');
+      if (hasVerb) legendParts.push('<span class="role-dot is-verb"><i></i>Verb</span>');
       if (hasMark) legendParts.push('<span class="role-dot is-mark"><i></i>' + esc(g.verstehen.legend.replace(/^[^=]+=\s*/i, '') || 'Grammatik-Fokus') + '</span>');
-      if (hasConj) legendParts.push('<span class="role-dot is-conj"><i></i>Auslöser / Konnektor</span>');
+      if (hasConj) legendParts.push('<span class="role-dot is-conj"><i></i>Signalwort / Bindewort</span>');
 
       const compareHtml = modes.length > 1
         ? '<div class="compare-head">Direktvergleich · Alle Muster auf einen Blick</div>' +
@@ -1596,7 +1656,13 @@
 
     if (st.gramTab === 'verstehen') {
       if (slotAnimInt) { clearInterval(slotAnimInt); slotAnimInt = null; }
-      if (window.DLGramVisual && window.DLGramVisual.hasTopic(g.id)) {
+      if (window.DLGramDidaktik && window.DLGramDidaktik.hasTopic(g.id)) {
+        window.DLGramDidaktik.bind($('app'), render, () => {
+          st.gramTab = 'regel';
+          save();
+          render();
+        });
+      } else if (window.DLGramVisual && window.DLGramVisual.hasTopic(g.id)) {
         window.DLGramVisual.wire($('app'), g, render, speakDe, () => {
           st.gramTab = 'praxis';
           gramPraxisMode = 'satzbau';

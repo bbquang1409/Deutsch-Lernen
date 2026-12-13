@@ -51,7 +51,7 @@
             { t: 'besten', role: 'mark' },
             { t: 'Kaffee.', role: '' }
           ],
-          rule: 'Prädikativ/adverbial: „am …-(e)sten“ (am lautesten, am liebsten). Vor einem Nomen: bestimmter Artikel + Superlativ + Adjektivendung (der beste Film).'
+          rule: 'Nach dem Verb (ohne Nomen): „am …-(e)sten“ (am lautesten, am liebsten). Vor einem Nomen: bestimmter Artikel + Superlativ + Adjektivendung (der beste Film).'
         }
       ],
       trap: 'Häufige Falle: „als“ steht nur nach dem Komparativ (schneller als), „wie“ bei Gleichheit (so schnell wie). Und es heißt „mehr“ / „am meisten“ (nicht: vieler) sowie „höher“ ohne c (nicht: hocher).'
@@ -469,7 +469,7 @@
     title: 'Infinitiv mit und ohne zu',
     sub: 'Modalverben/gehen/lassen ohne zu · hoffen/versuchen/um…zu mit zu',
     verstehen: {
-      legend: 'Dunkelblau = Infinitiv-Konstruktion · Hellblau = Auslöser',
+      legend: 'Dunkelblau = Infinitiv-Konstruktion · Hellblau = Signalwort',
       modes: [
         {
           label: 'OHNE „zu“',
@@ -1016,10 +1016,10 @@
     title: 'Konnektoren-Komplettkurs (Pos. 0 · 1 · Nebensatz · Doppelkonnektoren)',
     sub: 'aber/denn vs. deshalb/trotzdem vs. weil/sodass',
     verstehen: {
-      legend: 'Hellblau = Konnektor · Dunkelblau = konjugiertes Verb',
+      legend: 'Hellblau = Bindewort · Dunkelblau = konjugiertes Verb',
       modes: [
         {
-          label: 'Position 0 (und · aber · oder · denn · sondern)',
+          label: 'Position 0 (und, aber, oder, denn, sondern)',
           slots: [
             { t: 'Ich wollte kommen,', role: '' },
             { t: 'aber', role: 'conj' },
@@ -1027,10 +1027,10 @@
             { t: 'hatte', role: 'verb' },
             { t: 'Verspätung.', role: '' }
           ],
-          rule: 'ADUSO-Konnektoren stehen auf Position 0 → danach folgt normaler Hauptsatz (Subjekt Pos. 1 + Verb Pos. 2).'
+          rule: 'ADUSO-Bindewörter stehen auf Position 0 → danach folgt ein normaler Hauptsatz (Subjekt Pos. 1 + Verb Pos. 2).'
         },
         {
-          label: 'Position 1 (deshalb · trotzdem · dann · sonst)',
+          label: 'Position 1 (deshalb, trotzdem, dann, sonst)',
           slots: [
             { t: 'Mein Zug hatte Verspätung,', role: '' },
             { t: 'deshalb', role: 'conj' },
@@ -1040,14 +1040,14 @@
           rule: 'Konjunktionaladverbien (deshalb, darum, trotzdem, außerdem, sonst) besetzen Position 1 → direkt danach steht das Verb (Inversion)!'
         },
         {
-          label: 'Nebensatz (weil · obwohl · sodass · während)',
+          label: 'Nebensatz (weil, obwohl, sodass, während)',
           slots: [
             { t: 'Es war so laut,', role: '' },
             { t: 'sodass', role: 'conj' },
             { t: 'ich nichts', role: '' },
             { t: 'verstand.', role: 'verb' }
           ],
-          rule: 'Subjunktionen (weil, obwohl, sodass, während, seitdem) schicken das konjugierte Verb ganz ans Ende.'
+          rule: 'Nebensatzwörter (weil, obwohl, sodass, während, seitdem) schicken das konjugierte Verb ganz ans Ende.'
         }
       ],
       trap: 'Häufige Falle: „deshalb“ und „trotzdem“ werden oft wie „denn“ behandelt! Falsch: „… deshalb ich gehe nach Hause.“ Richtig: „… deshalb gehe ich nach Hause.“ Und „sondern“ braucht immer eine Negation davor („nicht A, sondern B“).'
@@ -1069,7 +1069,7 @@
         prompt: 'Der Vortrag war sehr interessant, ___ die Zeit schnell verging.',
         options: ['deshalb', 'denn', 'sodass'],
         answer: 2,
-        explain: 'Das Verb „verging“ steht am Satzende → hier passt nur der Nebensatz-Konnektor „sodass“ (Folge).'
+        explain: 'Das Verb „verging“ steht am Satzende → hier passt nur das Nebensatzwort „sodass“ (Folge).'
       }
     ],
     praxis: [
@@ -1238,7 +1238,7 @@
     title: 'TeKaMoLo (Satzgliedstellung)',
     sub: 'Temporal · Kausal · Modal · Lokal im Mittelfeld',
     verstehen: {
-      legend: 'Dunkelblau = Te · Ka · Mo · Lo im Mittelfeld',
+      legend: 'Dunkelblau = Te-Ka-Mo-Lo im Mittelfeld',
       modes: [
         {
           label: 'Grundregel: Te – Ka – Mo – Lo',
@@ -1628,7 +1628,7 @@
         prompt: '„Leider kann ich erst um 20 Uhr kommen, ___ ich bis 19 Uhr arbeiten muss.“',
         options: ['denn', 'weil', 'deshalb'],
         answer: 1,
-        explain: 'Das konjugierte Verb „muss“ steht am Satzende → Nebensatz-Konnektor „weil“ (nicht „denn“!).'
+        explain: 'Das konjugierte Verb „muss“ steht am Satzende → Nebensatzwort „weil“ (nicht „denn“!).'
       },
       {
         prompt: '„Wenn ich am Nachmittag nicht arbeiten müsste, ___ ich dir sofort beim Kochen helfen.“',

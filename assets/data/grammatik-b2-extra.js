@@ -64,11 +64,11 @@
         explain: 'Passiv Perfekt verwendet immer das Hilfsverb „sein“ und „worden“ (ohne „ge-“): „sind geprüft worden“.'
       },
       {
-        prompt: 'Welcher Satz hat dieselbe Bedeutung wie „Diese Datei kann nicht geöffnet werden“?',
+        prompt: 'Welcher Satz hat dieselbe Bedeutung wie „Das Dokument kann nicht geöffnet werden“?',
         options: [
-          'Diese Datei lässt sich nicht öffnen.',
-          'Diese Datei ist nicht zu öffnen müssen.',
-          'Diese Datei wird nicht öffnen gelassen.'
+          'Das Dokument lässt sich nicht öffnen.',
+          'Das Dokument ist nicht zu öffnen müssen.',
+          'Das Dokument wird nicht öffnen gelassen.'
         ],
         answer: 0,
         explain: '„sich lassen + Infinitiv“ ist die elegante Passiversatzform für „können + Passiv“.'
@@ -848,10 +848,10 @@
     title: 'Konnektoren B2+ (konzessiv · konsekutiv · konditional)',
     sub: 'obgleich · infolgedessen · sodass · sofern · falls · vorausgesetzt',
     verstehen: {
-      legend: 'Dunkelblau = Konnektor & Verbposition',
+      legend: 'Dunkelblau = Bindewort & Verbposition',
       modes: [
         {
-          label: 'Subjunktion (Nebensatz → Verb am Ende)',
+          label: 'Nebensatzwort (Nebensatz → Verb am Ende)',
           slots: [
             { t: 'Obgleich', role: 'conj' },
             { t: 'die Kosten hoch', role: '' },
@@ -859,7 +859,7 @@
             { t: 'lohnt sich', role: 'verb' },
             { t: 'die Investition.', role: '' }
           ],
-          rule: 'Subjunktionen (obgleich, obwohl, sodass, sofern, falls, vorausgesetzt dass) leiten einen Nebensatz mit Verb am Ende ein.'
+          rule: 'Nebensatzwörter (obgleich, obwohl, sodass, sofern, falls, vorausgesetzt dass) leiten einen Nebensatz mit Verb am Ende ein.'
         },
         {
           label: 'Konjunktionaladverb (Pos. 1 → Verb auf Pos. 2)',
@@ -895,7 +895,7 @@
         prompt: 'Die Software wurde gründlich überarbeitet, ___ sie jetzt deutlich stabiler läuft.',
         options: ['sodass', 'folglich', 'dennoch'],
         answer: 0,
-        explain: 'Das Verb „läuft“ steht am Satzende (Nebensatz) und drückt eine Folge aus → Subjunktion „sodass“.'
+        explain: 'Das Verb „läuft“ steht am Satzende (Nebensatz) und drückt eine Folge aus → Nebensatzwort „sodass“.'
       },
       {
         prompt: 'Wir können den Liefertermin einhalten, ___ alle Bauteile bis Mittwoch eintreffen.',
@@ -920,7 +920,7 @@
       {
         who: 'Warnung vor Fristablauf',
         context: 'Das Prüfungsamt informiert Studierende: Wer sich bis Freitag nicht anmeldet, darf im Juli nicht mitschreiben.',
-        prompt: 'Welcher Satz nutzt den richtigen Konnektor für eine negative Konsequenz bei Nichterfüllung?',
+        prompt: 'Welcher Satz nutzt das richtige Bindewort für eine negative Konsequenz bei Nichterfüllung?',
         options: [
           'Bitte melden Sie sich bis Freitag an; andernfalls ist eine Teilnahme im Juli nicht möglich.',
           'Bitte melden Sie sich bis Freitag an; demzufolge ist eine Teilnahme im Juli nicht möglich.',
@@ -1242,7 +1242,7 @@
             { t: '(= Bevor der Vertrag', role: '' },
             { t: 'abgeschlossen wird)', role: 'verb' }
           ],
-          rule: 'bevor ↔ vor + D · nachdem ↔ nach + D · während ↔ während + G · sobald ↔ sofort nach + D · bis ↔ bis zu + D.'
+          rule: 'Zeitliche Umformung: bevor ↔ vor + Dativ; nachdem ↔ nach + Dativ; während ↔ während + Genitiv; sobald ↔ sofort nach + Dativ; bis ↔ bis zu + Dativ.'
         },
         {
           label: 'Kausal & Konzessiv: weil / obwohl',
@@ -1252,7 +1252,7 @@
             { t: '(= Obwohl die Konkurrenz stark', role: '' },
             { t: 'ist)', role: 'verb' }
           ],
-          rule: 'weil/da ↔ wegen / aufgrund + G · obwohl ↔ trotz + G · damit/um zu ↔ zur / zwecks + G · wenn ↔ bei + D.'
+          rule: 'Logische Umformung: weil/da ↔ wegen/aufgrund + Genitiv; obwohl ↔ trotz + Genitiv; damit/um zu ↔ zur/zwecks + Genitiv; wenn ↔ bei + Dativ.'
         },
         {
           label: 'Nominalisierung von Verben (-ung / Infinitiv)',
@@ -1864,7 +1864,7 @@
             { t: 'nahm', role: 'verb' },
             { t: 'er an der Sitzung teil.', role: '' }
           ],
-          rule: 'In B2-Lückentexten verrät die Verbposition sofort die Wortart: Verb am Ende → Subjunktion/Relativpronomen; Verb auf Pos. 2 → Konjunktionaladverb/Präpositionalgruppe.'
+          rule: 'In B2-Lückentexten verrät die Verbposition sofort die Wortart: Verb am Ende → Nebensatzwort oder Relativpronomen; Verb auf Pos. 2 → Adverb oder Präpositionalgruppe.'
         },
         {
           label: 'Schritt 2: Kasus & Rektion prüfen',

@@ -724,7 +724,7 @@ window.DL_GRAMMATIK = [
     title: 'obwohl & trotzdem',
     sub: 'Gegengrund (Nebensatz) vs. Folge (Hauptsatz)',
     verstehen: {
-      legend: 'Dunkelblau = Verb · Hellblau = Konnektor',
+      legend: 'Dunkelblau = Verb · Hellblau = Bindewort',
       modes: [
         {
           label: 'obwohl (Nebensatz)',
@@ -1375,7 +1375,7 @@ window.DL_GRAMMATIK = [
       {
         who: 'Produktbewertung schreiben',
         context: 'Ein Laptop ist sehr leicht (Plus) und hat einen starken Akku (Plus).',
-        prompt: 'Welcher Konnektor passt inhaltlich?',
+        prompt: 'Welches Bindewort-Paar passt inhaltlich?',
         options: [
           'Der Laptop ist entweder sehr leicht oder hat einen starken Akku.',
           'Der Laptop ist sowohl sehr leicht als auch mit einem starken Akku ausgestattet.',
