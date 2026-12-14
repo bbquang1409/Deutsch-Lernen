@@ -728,7 +728,7 @@
           'Es ist kalt, ich ziehe sich eine Jacke an.'
         ],
         answer: 1,
-        explain: 'Mit dem Akkusativ-Objekt „eine Jacke“ steht „ich“ im Dativ → „mir“.'
+        explain: '„Ich“ ist das Subjekt (Nominativ). Was ziehe ich an? Eine Jacke (Akkusativ). Wem ziehe ich sie an? Mir (Dativ). Ich ziehe mich an. → Ich ziehe mir eine Jacke an.'
       },
       {
         who: 'Im Büro',

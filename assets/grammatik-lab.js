@@ -123,7 +123,7 @@ window.DLGramLab = (function () {
         },
         {
           btn: 'Nebensatz: weil',
-          tag: 'Subjunktion (Verb wandert ans Ende!)',
+          tag: 'Konjunktion (Verb wandert ans Ende!)',
           p0: 'weil', p1: 'es', p2: '—', mid: 'heute stark', end: 'regnet.',
           note: 'Nach „weil, dass, obwohl, wenn, während, sodass“ springt das konjugierte Verb ganz ans Satzende.'
         },
@@ -138,6 +138,60 @@ window.DLGramLab = (function () {
           tag: 'Präposition + Nomen (kein 2. Verb!)',
           p0: '—', p1: 'Wegen des Regens', p2: 'bleibe', mid: 'ich heute zu Hause.', end: '—',
           note: '„wegen / trotz / während“ sind Präpositionen + Nomen im Genitiv — sie bilden keinen Nebensatz und brauchen kein zweites Verb.'
+        }
+      ]
+    },
+    dass_ob: {
+      title: 'Satzbau mit „dass“ und „ob“ · Verb am Satzende',
+      sub: 'Vergleiche den normalen Hauptsatz mit einem dass-Satz (Fakt) und einem ob-Satz (indirekte Ja/Nein-Frage).',
+      steps: [
+        {
+          btn: 'Hauptsatz (Ausgangslage)',
+          tag: 'Verb auf Position 2',
+          p0: '—', p1: 'Der Kurs', p2: 'findet', mid: 'morgen', end: 'statt.',
+          note: 'Im Hauptsatz steht das konjugierte Verb „findet“ auf Position 2 und die Vorsilbe „statt“ am Ende.'
+        },
+        {
+          btn: 'Mit „dass“ (Fakt / Meinung)',
+          tag: 'Nebensatz → Verb ans Ende',
+          p0: 'dass', p1: 'der Kurs', p2: '—', mid: 'morgen', end: 'stattfindet.',
+          note: 'Ich weiß, dass der Kurs morgen stattfindet. Nach „dass“ schließen sich Vorsilbe und Verb am Satzende zusammen.'
+        },
+        {
+          btn: 'Mit „ob“ (Ja/Nein-Frage)',
+          tag: 'Indirekte Frage → Verb ans Ende',
+          p0: 'ob', p1: 'der Kurs', p2: '—', mid: 'morgen', end: 'stattfindet.',
+          note: 'Ich weiß nicht, ob der Kurs morgen stattfindet. „ob“ benutzt man immer, wenn etwas unsicher ist oder eine Ja/Nein-Frage indirekt wird.'
+        },
+        {
+          btn: 'W-Frage indirekt (wann)',
+          tag: 'Fragewort leitet Nebensatz ein',
+          p0: 'wann', p1: 'der Kurs', p2: '—', mid: 'morgen', end: 'stattfindet.',
+          note: 'Ich frage, wann der Kurs morgen stattfindet. Bei W-Fragen bleibt das Fragewort (wann, wo, wer) stehen — kein „ob“!'
+        }
+      ]
+    },
+    obwohl_trotzdem: {
+      title: 'Gegensatz ausdrücken: obwohl · trotzdem · trotz',
+      sub: 'Gleicher Gegensatz, drei verschiedene Verbpositionen.',
+      steps: [
+        {
+          btn: 'Nebensatz: obwohl',
+          tag: 'Konjunktion → Verb am Satzende',
+          p0: 'obwohl', p1: 'es', p2: '—', mid: 'stark', end: 'regnet.',
+          note: 'Wir gehen spazieren, obwohl es stark regnet. Nach „obwohl“ wandert das Verb „regnet“ ans Ende.'
+        },
+        {
+          btn: 'Position 1: trotzdem',
+          tag: 'Adverb auf Pos. 1 → Verb auf Pos. 2',
+          p0: '—', p1: 'Trotzdem', p2: 'gehen', mid: 'wir spazieren.', end: '—',
+          note: 'Es regnet stark. Trotzdem gehen wir spazieren. „Trotzdem“ steht auf Position 1, das Verb folgt sofort davor.'
+        },
+        {
+          btn: 'Präposition: trotz + Genitiv',
+          tag: 'Kein Nebensatz, kein zweites Verb',
+          p0: '—', p1: 'Trotz des Regens', p2: 'gehen', mid: 'wir spazieren.', end: '—',
+          note: 'Nach der Präposition „trotz“ steht ein Nomen im Genitiv (trotz des Regens) — das ganze Satzglied besetzt Position 1.'
         }
       ]
     },
@@ -360,24 +414,47 @@ window.DLGramLab = (function () {
     }
   };
 
+  const LAB_BY_TOPIC = {
+    'a2-perfekt': { kind: 'timeline', key: 'zeitformen' },
+    'b1-satzbildung': { kind: 'timeline', key: 'zeitformen' },
+    'c1-futur2-doppelinfinitiv': { kind: 'timeline', key: 'zeitformen' },
+    'b1-nebensatz-2': { kind: 'timeline', key: 'temporal' },
+    'b1-weil-denn': { kind: 'syntax', key: 'konnektoren' },
+    'b1-konnektoren': { kind: 'syntax', key: 'konnektoren' },
+    'b1-nebensatz-1': { kind: 'syntax', key: 'dass_ob' },
+    'b1-obwohl-trotzdem': { kind: 'syntax', key: 'obwohl_trotzdem' },
+    'a1-satzstruktur': { kind: 'syntax', key: 'satzstruktur' },
+    'a1-modalverben': { kind: 'syntax', key: 'satzstruktur' },
+    'b2-komplexer-satzbau': { kind: 'syntax', key: 'satzstruktur' },
+    'b1-tekamolo': { kind: 'syntax', key: 'tekamolo' },
+    'b2-wort-es': { kind: 'syntax', key: 'wort_es' },
+    'b1-passiv': { kind: 'syntax', key: 'passiv' },
+    'b2-passiv-plus': { kind: 'syntax', key: 'passiv' },
+    'b1-relativsatz': { kind: 'syntax', key: 'relativ' },
+    'b2-relativsatz-b2': { kind: 'syntax', key: 'relativ' },
+    'a1-nom-akk': { kind: 'compass', key: 'kasus' },
+    'a1-kasus-training': { kind: 'compass', key: 'kasus' },
+    'a2-verben-akk-dat': { kind: 'compass', key: 'kasus' },
+    'b1-genitiv': { kind: 'compass', key: 'kasus' },
+    'b2-indefinitpronomen': { kind: 'compass', key: 'kasus' },
+    'a2-wechselpraep': { kind: 'compass', key: 'wechsel' },
+    'b1-wechselpraep-b1': { kind: 'compass', key: 'wechsel' },
+    'a2-positions-direktional': { kind: 'compass', key: 'hin_her' },
+    'b1-lassen-werden': { kind: 'compass', key: 'lassen_werden' },
+    'a1-negation': { kind: 'compass', key: 'negation' },
+    'b1-konjunktiv2': { kind: 'compass', key: 'konjunktiv' },
+    'b2-konjunktiv2': { kind: 'compass', key: 'konjunktiv' },
+    'b2-konjunktiv2-verg': { kind: 'compass', key: 'konjunktiv' },
+    'b2-konjunktiv1-presse': { kind: 'compass', key: 'konjunktiv' },
+    'b2-indirekte-rede': { kind: 'compass', key: 'konjunktiv' },
+    'c1-konjunktiv2-c1': { kind: 'compass', key: 'konjunktiv' },
+    'b1-adjektivdeklination': { kind: 'compass', key: 'adjdek' },
+    'b2-adjektive-b2': { kind: 'compass', key: 'adjdek' },
+    'b1-adjektive-nomen': { kind: 'compass', key: 'adjdek' }
+  };
+
   function pickLabType(g) {
-    const id = g.id;
-    if (id === 'a2-perfekt' || id === 'b1-satzbildung' || id === 'c1-futur2-doppelinfinitiv') return { kind: 'timeline', key: 'zeitformen' };
-    if (id === 'b1-nebensatz-2') return { kind: 'timeline', key: 'temporal' };
-    if (/konnektor|weil-denn|obwohl|nebensatz-1|zweiteilig|umformung/.test(id)) return { kind: 'syntax', key: 'konnektoren' };
-    if (id === 'a1-satzstruktur' || id === 'a1-modalverben' || id === 'b2-komplexer-satzbau') return { kind: 'syntax', key: 'satzstruktur' };
-    if (id === 'b1-tekamolo') return { kind: 'syntax', key: 'tekamolo' };
-    if (id === 'b2-wort-es') return { kind: 'syntax', key: 'wort_es' };
-    if (/passiv/.test(id)) return { kind: 'syntax', key: 'passiv' };
-    if (/relativsatz/.test(id)) return { kind: 'syntax', key: 'relativ' };
-    if (/nom-akk|kasus|verben-akk-dat|genitiv|indefinit/.test(id)) return { kind: 'compass', key: 'kasus' };
-    if (/wechselpraep/.test(id)) return { kind: 'compass', key: 'wechsel' };
-    if (id === 'a2-positions-direktional') return { kind: 'compass', key: 'hin_her' };
-    if (id === 'b1-lassen-werden') return { kind: 'compass', key: 'lassen_werden' };
-    if (id === 'a1-negation') return { kind: 'compass', key: 'negation' };
-    if (/konjunktiv|indirekte-rede/.test(id)) return { kind: 'compass', key: 'konjunktiv' };
-    if (/adjektivdeklination|adjektive-b2|adjektive-nomen/.test(id)) return { kind: 'compass', key: 'adjdek' };
-    return null;
+    return LAB_BY_TOPIC[g.id] || null;
   }
 
   function renderTimeline(cfg, esc) {

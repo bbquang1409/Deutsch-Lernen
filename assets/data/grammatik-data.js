@@ -1399,7 +1399,7 @@ window.DL_GRAMMATIK = [
     ],
     test: [
       {
-        prompt: '1. Wir können ___ mit dem Zug fahren ___ das Auto nehmen.',
+        prompt: 'Wir haben zwei Möglichkeiten: Wir können ___ mit dem Zug fahren ___ das Auto nehmen.',
         options: ['weder / noch', 'entweder / oder', 'zwar / aber'],
         answer: 1
       },

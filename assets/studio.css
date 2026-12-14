@@ -9691,6 +9691,7 @@ button, input, textarea, select { font: inherit; }
   color: var(--ink-primary, #142b50);
   font-size: 15px;
   line-height: 1.55;
+  padding-bottom: 84px;
 }
 .gd-topbar {
   display: flex;
@@ -9757,11 +9758,10 @@ button, input, textarea, select { font: inherit; }
 /* ── LIVE ANIMATED STAGE ── */
 .gd-stage {
   --gd-dur: 900ms;
-  padding: 20px 18px 22px;
+  padding: 30px 20px 24px;
   background: #f4f8ff;
-  border-radius: 12px;
-  border: 1px solid #d9e6fa;
-  min-height: 120px;
+  border-radius: 10px;
+  min-height: 136px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9799,7 +9799,7 @@ button, input, textarea, select { font: inherit; }
   gap: 3px;
 }
 .gd-tok-word {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink-primary, #142b50);
@@ -9851,35 +9851,45 @@ button, input, textarea, select { font: inherit; }
 .gd-tok.is-conj .gd-tok-tag { color: #0f766e; }
 .gd-tok.is-morph .gd-tok-tag { color: #b45309; }
 
-/* Real motion keyframes */
-.gd-tok.anim-drop {
+/* Real motion keyframes — animate word cleanly, reveal tag after landing so tag never overlaps neighbors */
+.gd-tok.anim-drop .gd-tok-word {
   animation: gdDrop var(--gd-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.gd-tok.anim-fly-end {
-  animation: gdFlyEnd calc(var(--gd-dur) * 1.25) cubic-bezier(0.16, 1, 0.3, 1) both;
+.gd-tok.anim-fly-end .gd-tok-word {
+  animation: gdFlyEnd calc(var(--gd-dur) * 1.2) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.gd-tok.anim-jump-before {
-  animation: gdJumpBefore calc(var(--gd-dur) * 1.15) cubic-bezier(0.16, 1, 0.3, 1) both;
+.gd-tok.anim-fly-end .gd-tok-tag,
+.gd-tok.anim-jump-before .gd-tok-tag {
+  animation: gdTagAppear calc(var(--gd-dur) * 0.45) ease calc(var(--gd-dur) * 0.85) both;
 }
-.gd-tok.anim-slide-left {
+.gd-tok.anim-jump-before .gd-tok-word {
+  animation: gdJumpBefore calc(var(--gd-dur) * 1.1) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.gd-tok.anim-slide-left .gd-tok-word {
   animation: gdSlideLeft var(--gd-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.gd-tok.anim-slide-right {
+.gd-tok.anim-slide-right .gd-tok-word {
   animation: gdSlideRight var(--gd-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.gd-tok.anim-slide-front {
+.gd-tok.anim-slide-front .gd-tok-word {
   animation: gdSlideFront calc(var(--gd-dur) * 1.1) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.gd-tok.anim-morph-in {
+.gd-tok.anim-morph-in .gd-tok-word {
   animation: gdMorphIn var(--gd-dur) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.gd-tok.anim-stay {
+.gd-tok.anim-stay .gd-tok-word {
   animation: gdStayPulse var(--gd-dur) ease both;
 }
 .gd-stage.is-final *,
 .gd-stage.is-final {
   animation: none !important;
   transition: none !important;
+  opacity: 1 !important;
+}
+
+@keyframes gdTagAppear {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes gdFadeIn {
@@ -10104,11 +10114,11 @@ button, input, textarea, select { font: inherit; }
 .gd-step-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 12px;
   flex-wrap: wrap;
   margin-top: 16px;
-  padding-top: 12px;
+  padding: 12px 96px 0 0;
   border-top: 1px solid var(--border-subtle, #e6eef9);
 }
 .gd-ex-top {

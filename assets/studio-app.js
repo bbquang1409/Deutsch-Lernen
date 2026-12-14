@@ -97,6 +97,7 @@
   let gramUebPick = {};
   let gramUebFill = {};
   let gramUebGraded = {};
+  let gramUebRevealed = {};
   let gramPraxisIdx = 0;
   let gramPraxisMode = 'satzbau';
   let gramPraxisPick = {};
@@ -219,7 +220,7 @@
     return String(s || '')
       .normalize('NFC')
       .toLocaleLowerCase('de')
-      .replace(/[„“”"'’.,!?;:()–—]/g, ' ')
+      .replace(/[„“”"'’.,!?;:()–—/]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
       .replace(/ß/g, 'ss')
@@ -384,6 +385,7 @@
     gramUebPick = {};
     gramUebFill = {};
     gramUebGraded = {};
+    gramUebRevealed = {};
     gramPraxisIdx = 0;
     gramPraxisPick = {};
     gramTestSet = found ? buildGramTestSet(found) : [];
@@ -1362,17 +1364,34 @@
       const mIdx = Math.min(gramContrastIdx, modes.length - 1);
       const m = modes[mIdx];
 
-      const roleTag = r => (r === 'verb' ? 'Verb' : r === 'mark' ? 'Fokus' : r === 'conj' ? 'Signalwort' : '');
+      const slotTag = (sl, si, all) => {
+        if (sl.role === 'verb') {
+          const isEnd = si === all.length - 1 && (all.some(x => x.role === 'conj') || all.filter(x => x.role === 'verb').length >= 2);
+          return isEnd ? 'Verb · Satzende' : 'Verb';
+        }
+        if (sl.role === 'mark') return 'Fokus';
+        if (sl.role === 'conj') return 'Konjunktion';
+        if (sl.t && /,\s*$/.test(sl.t) && sl.t.trim().split(/\s+/).length >= 2) return 'Hauptsatz';
+        if (si === 0) return 'Position 1';
+        if (si === 1) return 'Position 2';
+        return si === all.length - 1 ? 'Satzende' : 'Mittelfeld';
+      };
       const hasVerb = m.slots.some(s => s.role === 'verb');
       const hasMark = m.slots.some(s => s.role === 'mark');
       const hasConj = m.slots.some(s => s.role === 'conj');
       const verbSlots = m.slots.filter(s => s.role === 'verb');
-      const hasKlammer = verbSlots.length >= 2;
+      const verbIdx = m.slots.reduce((acc, s, i) => { if (s.role === 'verb') acc.push(i); return acc; }, []);
+      const betweenVerbs = verbIdx.length >= 2 ? m.slots.slice(verbIdx[0], verbIdx[verbIdx.length - 1] + 1) : [];
+      const crossesClause = betweenVerbs.some((s, bi) =>
+        (bi < betweenVerbs.length - 1 && /,/.test(s.t || '')) ||
+        (bi > 0 && bi < betweenVerbs.length - 1 && (s.role === 'conj' || /\b(und|oder|aber|denn|sondern)\b/i.test(s.t || '')))
+      );
+      const hasKlammer = verbSlots.length >= 2 && !crossesClause;
 
       const legendParts = [];
       if (hasVerb) legendParts.push('<span class="role-dot is-verb"><i></i>Verb</span>');
       if (hasMark) legendParts.push('<span class="role-dot is-mark"><i></i>' + esc(g.verstehen.legend.replace(/^[^=]+=\s*/i, '') || 'Grammatik-Fokus') + '</span>');
-      if (hasConj) legendParts.push('<span class="role-dot is-conj"><i></i>Signalwort / Bindewort</span>');
+      if (hasConj) legendParts.push('<span class="role-dot is-conj"><i></i>Konjunktion</span>');
 
       const compareHtml = modes.length > 1
         ? '<div class="compare-head">Direktvergleich · Alle Muster auf einen Blick</div>' +
@@ -1411,7 +1430,7 @@
         '<div class="verstehen-stage">' +
           '<div class="sentence-strip">' +
             m.slots.map((sl, si) => {
-              const tg = roleTag(sl.role) || ('Pos. ' + (si + 1));
+              const tg = slotTag(sl, si, m.slots);
               return '<span class="slot' + (sl.role ? ' is-' + sl.role : '') + '" data-slotidx="' + si + '" style="animation-delay:' + (si * 60) + 'ms">' +
                 '<span class="slot-tag">' + esc(tg) + '</span>' +
                 '<span class="slot-txt">' + esc(sl.t) + '</span>' +
@@ -1456,6 +1475,8 @@
         const blk = v1Blocks[bi];
         const bk = g.id + '_b' + bi;
         const graded = !!gramUebGraded[bk];
+        const revealed = !!gramUebRevealed[bk];
+        const showSol = graded || revealed;
         let okCnt = 0;
 
         const itemsHtml = blk.items.map((it, ii) => {
@@ -1469,17 +1490,33 @@
               '<div style="display:flex;flex-wrap:wrap;gap:7px">' +
                 shuffledEntries(it.options, ik + it.prompt).map(({ opt, oi }) => {
                   let cls = 'btn btn-sm';
-                  if (graded) {
+                  if (showSol) {
                     if (oi === it.answer) cls += ' is-good';
-                    else if (oi === picked && oi !== it.answer) cls += ' is-bad';
+                    else if (graded && oi === picked && oi !== it.answer) cls += ' is-bad';
                   } else if (oi === picked) cls += ' btn-primary';
                   return '<button type="button" class="' + cls + '" data-umc="' + ik + '" data-uoi="' + oi + '" style="' +
-                    (graded && oi === it.answer ? 'background:var(--status-good-bg);border-color:var(--status-good-border);color:var(--status-good-ink)' :
+                    (showSol && oi === it.answer ? 'background:var(--status-good-bg);border-color:var(--status-good-border);color:var(--status-good-ink)' :
                      graded && oi === picked && oi !== it.answer ? 'background:var(--status-bad-bg);border-color:var(--status-bad-border);color:var(--status-bad-ink)' : '') +
                   '">' + esc(opt) + '</button>';
                 }).join('') +
               '</div>' +
-              (graded && it.explain ? '<div style="margin-top:7px;font-size:12px;color:#365077">' + esc(it.explain) + '</div>' : '') +
+              (showSol && it.explain ? '<div style="margin-top:7px;font-size:12px;color:#365077">' + esc(it.explain) + '</div>' : '') +
+            '</div>';
+          }
+          if (Array.isArray(it.blanks) && it.blanks.length > 1) {
+            const partsOk = it.blanks.map((b, bj) => normDe(gramUebFill[ik + '_b' + bj] || '') === normDe(b));
+            const allOk = partsOk.every(Boolean);
+            if (graded && allOk) okCnt++;
+            return '<div class="luecke-item">' +
+              '<div class="luecke-prompt">' + (ii + 1) + '. ' + esc(it.prompt) + '</div>' +
+              '<div class="luecke-row" style="flex-wrap:wrap;gap:8px">' +
+                it.blanks.map((b, bj) => {
+                  const bVal = gramUebFill[ik + '_b' + bj] || '';
+                  return '<input type="text" class="text-input' + (graded ? (partsOk[bj] ? ' is-good' : ' is-bad') : '') + '" style="flex:1 1 130px;max-width:210px" data-ufill="' + ik + '_b' + bj + '" value="' + esc(bVal) + '" placeholder="Lücke ' + (bj + 1) + ' …">';
+                }).join('') +
+                (showSol && !allOk ? '<span style="font-size:12.5px;font-weight:700;color:var(--status-bad-ink)">Lösung: ' + esc(it.blanks.join(' … ')) + '</span>' : '') +
+              '</div>' +
+              (showSol && it.explain ? '<div style="margin-top:6px;font-size:12px;color:#365077">' + esc(it.explain) + '</div>' : '') +
             '</div>';
           }
           const val = gramUebFill[ik] || '';
@@ -1489,21 +1526,29 @@
             '<div class="luecke-prompt">' + (ii + 1) + '. ' + esc(it.prompt) + '</div>' +
             '<div class="luecke-row">' +
               '<input type="text" class="text-input' + (graded ? (matchFill ? ' is-good' : ' is-bad') : '') + '" data-ufill="' + ik + '" value="' + esc(val) + '" placeholder="Antwort eingeben …">' +
-              (graded && !matchFill ? '<span style="font-size:12.5px;font-weight:700;color:var(--status-bad-ink)">Lösung: ' + esc(it.answer.split('|')[0]) + '</span>' : '') +
+              (showSol && !matchFill ? '<span style="font-size:12.5px;font-weight:700;color:var(--status-bad-ink)">Lösung: ' + esc(it.answer.split('|')[0]) + '</span>' : '') +
             '</div>' +
-            (graded && it.explain ? '<div style="margin-top:6px;font-size:12px;color:#365077">' + esc(it.explain) + '</div>' : '') +
+            (showSol && it.explain ? '<div style="margin-top:6px;font-size:12px;color:#365077">' + esc(it.explain) + '</div>' : '') +
           '</div>';
         }).join('');
+
+        const scoreBanner = graded && !revealed
+          ? '<div class="feedback ' + (okCnt >= Math.ceil(blk.items.length * 0.8) ? 'is-good' : 'is-bad') + '"><strong>Ergebnis: ' + okCnt + ' / ' + blk.items.length + ' richtig.</strong></div>'
+          : graded && revealed
+            ? '<div class="feedback"><strong>Selbst beantwortet: ' + okCnt + ' / ' + blk.items.length + ' richtig · Lösungen angezeigt.</strong></div>'
+            : revealed
+              ? '<div class="feedback"><strong>Lösungen angezeigt · noch nicht selbst beantwortet.</strong></div>'
+              : '';
 
         body =
           '<div class="work-top">' +
             '<span class="kicker">' + esc(blk.title) + ' · ' + blk.items.length + ' Aufgaben</span>' +
-            '<span class="badge">' + v1Blocks.length + ' Übungsblöcke · ' + totalV1Items + ' Aufgaben gesamt</span>' +
+            '<span class="badge">' + v1Blocks.length + (v1Blocks.length === 1 ? ' Übungsblock' : ' Übungsblöcke') + ' · ' + totalV1Items + ' Aufgaben gesamt</span>' +
           '</div>' +
           subBar +
           (blk.desc ? '<p style="margin:0 0 12px;font-size:13.5px;color:#526b91">' + esc(blk.desc) + '</p>' : '') +
           itemsHtml +
-          (graded ? '<div class="feedback ' + (okCnt >= Math.ceil(blk.items.length * 0.8) ? 'is-good' : 'is-bad') + '"><strong>Ergebnis: ' + okCnt + ' / ' + blk.items.length + ' richtig.</strong></div>' : '') +
+          scoreBanner +
           '<div class="work-foot">' +
             '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
               '<button type="button" class="btn btn-primary" id="btnCheckUeb">Alle prüfen</button>' +
@@ -1763,6 +1808,9 @@
               if (it.kind === 'mc') {
                 isOk = gramUebPick[ik] === it.answer;
                 solText = it.options[it.answer] || '';
+              } else if (Array.isArray(it.blanks) && it.blanks.length > 1) {
+                isOk = it.blanks.every((b, bj) => normDe(gramUebFill[ik + '_b' + bj] || '') === normDe(b));
+                solText = it.blanks.join(' … ');
               } else {
                 const val = gramUebFill[ik] || '';
                 isOk = String(it.answer).split('|').some(alt => normDe(val) === normDe(alt));
@@ -1787,24 +1835,21 @@
         const slv = $('btnSolveUeb');
         if (slv) {
           slv.onclick = () => {
-            blk.items.forEach((it, ii) => {
-              const ik = bk + '_' + ii;
-              if (it.kind === 'mc') gramUebPick[ik] = it.answer;
-              else gramUebFill[ik] = String(it.answer).split('|')[0];
-            });
-            gramUebGraded[bk] = true;
+            gramUebRevealed[bk] = true;
             render();
           };
         }
         const rst = $('btnResetUeb');
         if (rst) {
           rst.onclick = () => {
-            blk.items.forEach((_, ii) => {
+            blk.items.forEach((it, ii) => {
               const ik = bk + '_' + ii;
               delete gramUebPick[ik];
               delete gramUebFill[ik];
+              if (Array.isArray(it.blanks)) it.blanks.forEach((_, bj) => delete gramUebFill[ik + '_b' + bj]);
             });
             delete gramUebGraded[bk];
+            delete gramUebRevealed[bk];
             render();
           };
         }
