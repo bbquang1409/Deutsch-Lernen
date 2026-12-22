@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>telc Deutsch B1 · Hörverstehen Teil 1 · Kurzcheck (5 Abschnitte)</title>
+<style>
+:root {
+  --az-1: #f9fbff; --az-2: #edf3fc; --az-3: #e5effb; --az-6: #dce6f4; --az-7: #c5d7ee;
+  --brand-deep: #294e91; --brand-mid: #3b6dbb; --ink: #142b50; --muted: #4a638a;
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --good-bg: #e3f4ec; --good-ink: #175e42; --bad-bg: #fce8ea; --bad-ink: #9e2b39;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15.5px; line-height: 1.6; color: var(--ink); background: var(--az-2); padding: 18px 14px 48px; }
+.sheet { max-width: 780px; margin: 0 auto; background: #fff; border: 1px solid var(--az-6); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px -6px rgba(29,76,147,0.1); }
+.hero { background: var(--grad-hero); color: #fff; padding: 24px 28px; }
+.hero h1 { margin: 0 0 6px; font-size: 22px; }
+.hero p { margin: 0; color: #dbeaff; font-size: 14.5px; }
+.body { padding: 22px 28px; }
+.item { padding: 18px 0; border-top: 1px solid var(--az-6); }
+.item:first-child { border-top: 0; padding-top: 0; }
+.item-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.nr { display: inline-block; background: var(--az-3); color: var(--brand-deep); font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-right: 8px; }
+.play-btn { -webkit-appearance: none; appearance: none; border: 0; background: var(--brand-deep); color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; min-height: 40px; border-radius: 8px; cursor: pointer; }
+.play-btn:disabled { background: #a8bddc; cursor: not-allowed; }
+.stmt { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+.btns { display: flex; }
+.tf { -webkit-appearance: none; appearance: none; border: 1px solid var(--az-7); background: #fff; color: var(--ink); font-family: inherit; font-size: 14.5px; font-weight: 700; min-width: 112px; min-height: 44px; border-radius: 8px; cursor: pointer; margin-right: 10px; }
+.tf.selected { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+.actions { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--az-6); display: flex; flex-wrap: wrap; }
+.btn-main { -webkit-appearance: none; appearance: none; border: 0; background: var(--grad-hero); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px 22px; border-radius: 8px; cursor: pointer; margin: 0 10px 10px 0; }
+.btn-sec { -webkit-appearance: none; appearance: none; border: 1px solid var(--az-7); background: #fff; color: var(--brand-deep); font-family: inherit; font-size: 14.5px; font-weight: 700; padding: 11px 18px; border-radius: 8px; cursor: pointer; margin: 0 10px 10px 0; }
+.hidden { display: none !important; }
+.res-box { margin-top: 18px; padding: 16px 18px; background: var(--az-1); border-left: 4px solid var(--brand-deep); }
+textarea { width: 100%; min-height: 110px; font-family: inherit; font-size: 13.5px; padding: 10px; border: 1px solid var(--az-7); border-radius: 8px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<article class="sheet">
+  <header class="hero">
+    <h1>Hörverstehen · Kurzcheck (5 einzelne Abschnitte)</h1>
+    <p>Stadtführung in Wien (Österreich) · Jeder Abschnitt hat seinen eigenen Startknopf und kann genau <strong>einmal (1×)</strong> abgespielt werden.</p>
+  </header>
+  <div class="body">
+    <div style="margin-bottom:16px;"><label for="stuName" style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:5px;">Vor- und Nachname</label><input id="stuName" type="text" placeholder="Ihr Name" style="width:100%;max-width:340px;padding:9px 12px;font-size:16px;border:1px solid var(--az-7);border-radius:8px;font-family:inherit;"></div>
+    <div id="itemsWrap"></div>
+    <div class="actions">
+      <button class="btn-main" id="btnSubmit" onclick="submitCheck()">Abgeben &amp; auswerten</button>
+      <button class="btn-sec hidden" id="btnCopy" onclick="copyRes()">Bericht kopieren (Zalo)</button>
+      <button class="btn-sec hidden" id="btnTeacher" onclick="unlockKey()">Lehrkraft-Ansicht</button>
+      <button class="btn-sec hidden" id="btnReset" onclick="resetCheck()">Neu starten</button>
+    </div>
+    <div id="resBox" class="res-box hidden"></div>
+    <textarea id="copyArea" class="hidden" readonly></textarea>
+  </div>
+</article>
+
+<audio id="a1" src="audio/s1.mp3" preload="metadata" playsinline></audio>
+<audio id="a2" src="audio/s2.mp3" preload="metadata" playsinline></audio>
+<audio id="a3" src="audio/s3.mp3" preload="metadata" playsinline></audio>
+<audio id="a4" src="audio/s4.mp3" preload="metadata" playsinline></audio>
+<audio id="a5" src="audio/s5.mp3" preload="metadata" playsinline></audio>
+
+<script>
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbyqe0Zie9x328b-Tdm0PPPAHqdBhrA-NZJeJCmv7zBO2pO8w0etcqi6dOgcbVkcKXrQhQ/exec";
+var ITEMS = [
+  { id: 1, text: "Die Stadtführerin heißt Sabine Moser und führt die Gruppe durch die Wiener Neustadt.", ans: "-" },
+  { id: 2, text: "Auf dem Weg zur Hofburg geht die Gruppe durch kleine Seitengassen.", ans: "+" },
+  { id: 3, text: "Die Wiener Kaffeehauskultur gehört seit 2011 zum UNESCO-Kulturerbe.", ans: "+" },
+  { id: 4, text: "Eine „Melange“ ist ein schwarzer Kaffee ohne Milch, der mit Mineralwasser serviert wird.", ans: "-" },
+  { id: 5, text: "Am Montag kann man das Uhrenmuseum bis 18 Uhr besuchen.", ans: "-" }
+];
+var answers = {};
+var plays = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+var ended = { 1: false, 2: false, 3: false, 4: false, 5: false };
+var submitted = false;
+var showKey = false;
+
+function getPlaying() {
+  for (var i = 1; i <= 5; i++) {
+    var a = document.getElementById('a' + i);
+    if (a && !a.paused && !a.ended) return i;
+  }
+  return 0;
+}
+
+function initAud() {
+  for (var i = 1; i <= 5; i++) {
+    (function(idx) {
+      var a = document.getElementById('a' + idx);
+      a.addEventListener('playing', function() {
+        if (!a._cnt) { a._cnt = true; plays[idx] += 1; }
+        render();
+      });
+      a.addEventListener('pause', function() { a._cnt = false; render(); });
+      a.addEventListener('ended', function() { a._cnt = false; ended[idx] = true; render(); });
+    })(i);
+  }
+}
+
+function playSeg(idx) {
+  var running = getPlaying();
+  if (running && running !== idx) { alert("Bitte hören Sie zuerst Abschnitt " + running + " zu Ende."); return; }
+  if (!showKey && ended[idx]) return;
+  var a = document.getElementById('a' + idx);
+  if (ended[idx] || plays[idx] === 0) { try { a.currentTime = 0; } catch (e) {} }
+  var p = a.play();
+  if (p && typeof p.catch === 'function') p.catch(function() { alert("Audio konnte nicht gestartet werden. Bitte erneut tippen."); });
+}
+
+function pick(idx, val) {
+  if (submitted) return;
+  answers[idx] = val;
+  render();
+}
+
+function render() {
+  var html = '';
+  for (var i = 0; i < ITEMS.length; i++) {
+    var it = ITEMS[i];
+    var a = document.getElementById('a' + it.id);
+    var isPlay = a && !a.paused && !a.ended;
+    var btnTxt = isPlay ? "Läuft …" : (ended[it.id] ? (showKey ? "Erneut abspielen" : "Abgespielt") : (plays[it.id] > 0 && a.currentTime > 0 ? "▶ Fortsetzen" : "▶ Abschnitt " + it.id + " hören"));
+    var dis = isPlay || (!showKey && ended[it.id]);
+    html += '<div class="item"><div class="item-top"><span class="nr">Abschnitt ' + it.id + '</span><button class="play-btn"' + (dis ? ' disabled' : '') + ' onclick="playSeg(' + it.id + ')">' + btnTxt + '</button></div>';
+    html += '<p class="stmt">' + it.id + '. ' + it.text + '</p>';
+    html += '<div class="btns">';
+    html += '<button class="tf ' + (answers[it.id] === '+' ? 'selected' : '') + '"' + (submitted ? ' disabled' : '') + ' onclick="pick(' + it.id + ',\'+\')">+ Richtig</button>';
+    html += '<button class="tf ' + (answers[it.id] === '-' ? 'selected' : '') + '"' + (submitted ? ' disabled' : '') + ' onclick="pick(' + it.id + ',\'-\')">– Falsch</button>';
+    html += '</div></div>';
+  }
+  document.getElementById('itemsWrap').innerHTML = html;
+}
+
+function sendToSheet(ok) {
+  if (!SHEET_URL || typeof fetch !== 'function') return;
+  var list = [];
+  for (var i = 0; i < ITEMS.length; i++) {
+    var it = ITEMS[i];
+    list.push(it.id + ':' + (answers[it.id] || '-'));
+  }
+  var stu = (document.getElementById('stuName').value || '').trim() || 'Teilnehmer';
+  var payload = {
+    studentName: stu,
+    testName: 'HV1 Kurzcheck (Wien · 5 Abschnitte)',
+    autoTotal: (ok * 5) + ' / 25',
+    lesen: '—',
+    sb: '—',
+    hoeren: ok + '/5 (' + (ok * 5) + '/25)',
+    timeText: 'Kurzcheck',
+    audioLog: [1,2,3,4,5].map(function(n){ return 'S' + n + ':' + plays[n] + 'x'; }).join(' | '),
+    answersText: list.join(' '),
+    briefWords: 0,
+    briefText: ''
+  };
+  try {
+    fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function() {
+      var st = document.getElementById('sheetStatus');
+      if (st) st.textContent = '✓ Ergebnis wurde automatisch an die Lehrkraft gesendet.';
+    }).catch(function() {
+      var st = document.getElementById('sheetStatus');
+      if (st) st.textContent = 'Hinweis: Automatisches Senden fehlgeschlagen – bitte per Zalo kopieren.';
+    });
+  } catch (e) {}
+}
+
+function submitCheck() {
+  submitted = true;
+  var ok = 0;
+  for (var i = 0; i < ITEMS.length; i++) if (answers[ITEMS[i].id] === ITEMS[i].ans) ok++;
+  document.getElementById('btnSubmit').classList.add('hidden');
+  document.getElementById('btnCopy').classList.remove('hidden');
+  document.getElementById('btnTeacher').classList.remove('hidden');
+  document.getElementById('btnReset').classList.remove('hidden');
+  var box = document.getElementById('resBox');
+  box.classList.remove('hidden');
+  box.innerHTML = '<strong>Ergebnis: ' + ok + ' / 5 richtig (' + (ok * 5) + ' / 25 Punkte · ' + Math.round(ok / 5 * 100) + '%)</strong><br><span id="sheetStatus" style="color:#175e42;font-weight:600;">Wird an die Lehrkraft übermittelt …</span>';
+  sendToSheet(ok);
+  render();
+}
+
+function copyRes() {
+  var ok = 0, list = [];
+  for (var i = 0; i < ITEMS.length; i++) {
+    var it = ITEMS[i], g = answers[it.id] || '-';
+    if (g === it.ans) ok++;
+    list.push(it.id + ':' + g);
+  }
+  var txt = "=== HV1 KURZCHECK (WIEN · 5 ABSCHNITTE) ===\nErgebnis: " + ok + "/5 (" + (ok*5) + "/25 Pkt.)\nGewählt: " + list.join(" ") + "\nPlays: " + [1,2,3,4,5].map(function(n){return n+":"+plays[n]+"x";}).join(" ");
+  var ta = document.getElementById('copyArea');
+  ta.value = txt; ta.classList.remove('hidden'); ta.focus(); ta.select();
+  try { document.execCommand('copy'); alert("Bericht kopiert!"); } catch (e) { alert("Bitte Text im Feld kopieren."); }
+}
+
+function unlockKey() {
+  var c = prompt("Code:");
+  if (c && c.trim() === "telc2027") {
+    showKey = true;
+    var lines = ['<strong>Lösungsschlüssel:</strong>'];
+    for (var i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i], g = answers[it.id] || '—';
+      lines.push(it.id + '. gewählt: <b>' + g + '</b> | richtig: <b>' + it.ans + '</b>');
+    }
+    document.getElementById('resBox').innerHTML += '<br><br>' + lines.join('<br>');
+    render();
+  }
+}
+
+function resetCheck() {
+  answers = {}; plays = {1:0,2:0,3:0,4:0,5:0}; ended = {1:false,2:false,3:false,4:false,5:false};
+  submitted = false; showKey = false;
+  document.getElementById('btnSubmit').classList.remove('hidden');
+  document.getElementById('btnCopy').classList.add('hidden');
+  document.getElementById('btnTeacher').classList.add('hidden');
+  document.getElementById('btnReset').classList.add('hidden');
+  document.getElementById('resBox').classList.add('hidden');
+  document.getElementById('copyArea').classList.add('hidden');
+  render();
+}
+
+initAud();
+render();
+</script>
+</body>
+</html>
